@@ -1,0 +1,225 @@
+name: Nova JIT tests [kind]
+
+on:
+  workflow_call: 
+    inputs:
+      ref:
+        description: "git reference to checkout"
+        type: "string"
+        default: ""
+    outputs:
+      jit_status:
+        description: "Nova JIT job status: success, failure, or cancelled"
+        value: ${{ jobs.all-steps.outputs.jit_status }}
+  
+  push:
+    branches:
+      - main
+    paths:
+      - 'cmd/nova/**'
+      - 'charts/**'
+      - 'pkg/apis/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+      - 'systest/nova/**'
+      - 'pkg/e2etest/nova/**'
+      - 'Dockerfile.nova-**'
+      - 'k8s-versions.env'
+      - 'Makefile'
+
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+
+# This will cancel all in Nova JIT tests [kind] workflows for given branch/tag
+concurrency:
+  group: ${{ github.workflow }}-jit-${{ inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  all-steps:
+    timeout-minutes: 60
+    runs-on:
+      group: Default Larger Runners
+      labels: ubuntu-latest-8-cores
+    outputs:
+      job_status: ${{ job.status }}
+      jit_status: ${{ steps.set-jit-status.outputs.status }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+        ref: ${{ inputs.ref || github.ref }}
+    - uses: ./.github/actions/setup-go-build
+
+    - name: Debug effective ref and commit
+      run: |
+        echo "==== GitHub context ===="
+        echo "github.ref        = $GITHUB_REF"
+        echo "github.ref_name   = $GITHUB_REF_NAME"
+        echo "github.sha        = $GITHUB_SHA"
+        echo
+        echo "==== Git (checked out) ===="
+        echo "branch            = $(git branch --show-current)"
+        echo "full commit       = $(git rev-parse HEAD)"
+        echo "short commit      = $(git rev-parse --short HEAD)"
+        echo "commit subject    = $(git log -1 --pretty=%s)"
+        echo
+        echo "==== Inputs ===="
+        echo "inputs.ref        = '${{ inputs.ref }}'"
+
+    - name: Set k8s version environment Variable
+      run: |
+        source k8s-versions.env
+        echo "NOVA_E2E_K8S_VERSION=${K8S_VERSION}" >> $GITHUB_ENV
+    
+    - name: Set up Docker
+      uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Install kubectl plugin
+      # dir where plugin is copied must be added to $PATH
+      run: |
+        rm -f /usr/local/bin/kubectl-nova
+        make novactl
+        ./novactl-* kubectl-install
+      env:
+        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+
+    - name: Setup Docker Images Cache
+      uses: ./.github/actions/setup-docker-cache
+
+    - name: Get NOVA_IMAGE_TAG
+      id: get-image-tag
+      run: |
+        echo "image_tag=$(make get-nova-image-tag)" >> $GITHUB_OUTPUT
+
+    # Set up the kind clusters (cp, workload-1, workload-2), build and
+    # load the Nova images, install the control plane and agents, and
+    # preload the testdata images. The regular systests now run in the
+    # E2E kind pool pipeline (e2e_kind.yaml); this setup only exists
+    # so the JIT tests, which create/delete kind clusters on the host,
+    # have the fixed legacy topology to run against.
+    - name: Set up kind clusters and Nova
+      id: setup
+      run: |
+        export PATH=$PATH:/usr/local/bin
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        ./systest/nova/setup_e2e_test_novactl.sh
+
+    # When setup fails (e.g. the control-plane Helm install times out), dump
+    # the state of the control-plane pods in the cp cluster before teardown,
+    # so the root cause (image pull error, crash loop, ...) is in the log.
+    - name: Diagnose control plane on setup failure
+      if: ${{ failure() && steps.setup.outcome == 'failure' }}
+      continue-on-error: true
+      env:
+        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+      run: |
+        export KUBECONFIG=./kubeconfig-cp
+        echo "=== pods ==="
+        kubectl -n elotl get pods -o wide || true
+        echo "=== deployments ==="
+        kubectl -n elotl get deploy,statefulset,job || true
+        echo "=== pod describe ==="
+        kubectl -n elotl describe pods || true
+        echo "=== events ==="
+        kubectl -n elotl get events --sort-by=.lastTimestamp || true
+        echo "=== kube-controller-manager logs ==="
+        kubectl -n elotl logs deploy/kube-controller-manager --all-containers --tail=200 || true
+        echo "=== apiserver logs ==="
+        kubectl -n elotl logs deploy/apiserver --all-containers --tail=200 || true
+        echo "=== image pull secret (registry only) ==="
+        kubectl -n elotl get secret elotl -o jsonpath='{.type}{"\n"}' || true
+        kubectl -n elotl get secret elotl -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d | jq -r '.auths | keys[]' || true
+        registry_host=$(make -s --no-print-directory print-NOVA_IMAGE_REGISTRY_HOST)
+        echo "=== verify DOCKER_PULL_* credentials against ${registry_host} ==="
+        if [ -z "${NOVA_DOCKER_USERNAME}" ] || [ -z "${NOVA_DOCKER_PASSWORD}" ]; then
+          echo "DOCKER_PULL_USERNAME/PASSWORD are empty"
+        else
+          export DOCKER_CONFIG="$(mktemp -d)"
+          echo "${NOVA_DOCKER_PASSWORD}" | docker login "${registry_host}" -u "${NOVA_DOCKER_USERNAME}" --password-stdin \
+            && echo "docker login with DOCKER_PULL_* credentials: OK" \
+            || echo "docker login with DOCKER_PULL_* credentials: FAILED"
+          rm -rf "${DOCKER_CONFIG}"
+        fi
+
+    - name: Run Nova JIT tests
+      id: jit-systests
+      # Skip when the setup above failed: the JIT tests need the fixed
+      # cp/workload-1/workload-2 kind topology, so running them would
+      # just produce a guaranteed, confusing failure.
+      if: ${{ always() && steps.setup.outcome == 'success' }}
+      run: |
+        env \
+          IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}" \
+          NOVA_KUBECONFIG="${HOME}/.nova/nova/nova-kubeconfig" \
+          ./systest/nova/run_tests_jit.sh
+
+    - name: Set JIT status
+      id: set-jit-status
+      if: always()
+      run: |
+        if [ "${{ steps.jit-systests.outcome }}" == "success" ]; then
+          echo "status=success" >> $GITHUB_OUTPUT
+        elif [ "${{ steps.jit-systests.outcome }}" == "failure" ]; then
+          echo "status=failure" >> $GITHUB_OUTPUT
+        else
+          echo "status=cancelled" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Save nova-scheduler logs after Nova JIT
+      run: |
+        KUBECONFIG="./kubeconfig-cp" kubectl logs -n elotl deployment/nova-scheduler
+      if: ${{ always() }}
+
+    - name: Save nova-agent kind-workload-1 logs after Nova JIT
+      run: |
+        KUBECONFIG="./kubeconfig-workload-1" kubectl logs -n elotl deployment/nova-agent
+        KUBECONFIG="./kubeconfig-workload-1" kubectl get all -A
+      if: ${{ always() }}
+
+    - name: Save nova-agent kind-workload-2 logs after Nova JIT
+      run: |
+        KUBECONFIG="./kubeconfig-workload-2" kubectl logs -n elotl deployment/nova-agent
+        KUBECONFIG="./kubeconfig-workload-2" kubectl get all -A
+      if: ${{ always() }}
+
+    - name: Display nova resources
+      if: ${{ always() }}
+      continue-on-error: true
+      run: |
+        rm -rf ~/.kube/cache ~/.kube/http-cache
+        KUBECONFIG="${HOME}/.nova/nova/nova-kubeconfig" kubectl get all -A
+
+    - name: Test kubectl nova commands
+      run: |
+        KUBECONFIG="${HOME}/.nova/nova/nova-kubeconfig":"./kubeconfig-cp" kubectl nova --context=nova --hosting-cluster-context=kind-cp --hosting-cluster-nova-namespace=elotl status
+        KUBECONFIG="./kubeconfig-cp" kubectl nova get kubeconfig --context=kind-cp --namespace=elotl > ./nova_kubeconfig.yaml
+        cat ./nova_kubeconfig.yaml
+        KUBECONFIG="./nova_kubeconfig.yaml" kubectl nova --context=nova get clusters
+        KUBECONFIG="./nova_kubeconfig.yaml" kubectl nova --context=nova get deployment
+        KUBECONFIG="./nova_kubeconfig.yaml" kubectl nova --context=nova get schedulegroup
+        KUBECONFIG="./nova_kubeconfig.yaml":"./kubeconfig-cp" kubectl nova --context=nova --hosting-cluster-context=kind-cp --hosting-cluster-nova-namespace=elotl status
+
+    - name: Uninstall Nova cp and agents
+      run: |
+        ./systest/nova/uninstall_e2e_test_novactl.sh
+      if: ${{ always() }}
+
+    - name: Delete clusters
+      # augment normal delete with workload-3, which was created by non-default test TestCreateCluster
+      run: |
+        ./systest/nova/teardown_kind_cluster.sh
+        kind delete cluster --name workload-3
+      if: ${{ always() }}

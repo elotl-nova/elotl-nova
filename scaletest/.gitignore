@@ -1,0 +1,6 @@
+# Ad-hoc / one-off recovery scripts (not part of the tracked toolkit)
+install_missed_agents.sh
+tmp_install.sh
+
+# Generated measurement output directories
+results-incremental-*/

@@ -1,0 +1,78 @@
+---
+jobs:
+  - name: api-intensive
+    jobIterations: 10
+    qps: 4
+    burst: 40
+    namespacedIterations: true
+    namespace: api-intensive
+    podWait: true
+    cleanup: true
+    waitWhenFinished: true
+    namespaceLabels:
+      groupBy: namespace
+      spreadSchedule: "yes"
+    objects:
+      - objectTemplate: templates/deployment.yaml
+        replicas: 1
+      - objectTemplate: templates/configmap.yaml
+        replicas: 1
+      - objectTemplate: templates/secret.yaml
+        replicas: 1
+      - objectTemplate: templates/service.yaml
+        replicas: 1
+
+  - name: api-intensive-patch
+    jobType: patch
+    jobIterations: 5
+    qps: 2
+    burst: 2
+    objects:
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_label.json
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/json-patch+json"
+        apiVersion: apps/v1
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_pod_2.yaml
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/apply-patch+yaml"
+        apiVersion: apps/v1
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_label.yaml
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/strategic-merge-patch+json"
+        apiVersion: apps/v1
+
+  - name: api-intensive-remove
+    qps: 2
+    burst: 2
+    jobType: delete
+    waitForDeletion: true
+    objects:
+      - kind: Deployment
+        labelSelector: {kube-burner-job: api-intensive}
+        apiVersion: apps/v1
+
+
+  - name: remove-services
+    qps: 2
+    burst: 2
+    jobType: delete
+    waitForDeletion: true
+    objects:
+      - kind: Service
+        labelSelector: {kube-burner-job: api-intensive}
+
+  - name: remove-configmaps-secrets
+    qps: 2
+    burst: 2
+    jobType: delete
+    objects:
+      - kind: ConfigMap
+        labelSelector: {kube-burner-job: api-intensive}
+      - kind: Secret
+        labelSelector: {kube-burner-job: api-intensive}
+      - kind: Namespace
+        labelSelector: {kube-burner-job: api-intensive}
+

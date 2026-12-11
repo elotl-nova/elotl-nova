@@ -1,0 +1,41 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: ${W2_NAME}
+  region: ${REGION}
+  version: "1.34"
+
+iam:
+  vpcResourceControllerPolicy: true
+
+managedNodeGroups:
+  - name: mng1
+    instanceType: t3.xlarge
+    desiredCapacity: 1
+    volumeSize: 100
+    privateNetworking: true
+    iam:
+      withAddonPolicies:
+        ebs: true
+        efs: true
+        fsx: true
+
+addons:
+  - name: aws-ebs-csi-driver
+    version: latest
+    useDefaultPodIdentityAssociations: true
+  - name: vpc-cni
+    version: latest
+    useDefaultPodIdentityAssociations: true
+  - name: kube-proxy
+    version: latest
+    useDefaultPodIdentityAssociations: true
+  - name: coredns
+    version: latest
+    useDefaultPodIdentityAssociations: true
+  - name: aws-efs-csi-driver
+    version: latest
+    useDefaultPodIdentityAssociations: true
+  - name: eks-pod-identity-agent
+    version: latest

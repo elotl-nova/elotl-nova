@@ -1,0 +1,10 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryRun
+metadata:
+  name: example-recovery-run
+  namespace: default
+spec:
+  alertSpec:
+    name: example-alert
+    labels:
+      app: example-app

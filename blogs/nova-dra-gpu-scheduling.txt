@@ -1,0 +1,18 @@
+Nova Adds Feature- and Topology-Awareness to its Resource-Aware Multi-Cluster Scheduling of K8s GPU Workloads using NVIDIA DRA
+
+9/23/2026
+
+Abstract
+
+Dynamic Resource Allocation (DRA) is a Kubernetes (K8s) 1.34 GA feature that provides a flexible way to request specialized resources such as GPUs. The NVIDIA DRA Driver for GPUs is an implementation of K8S DRA that supports specifying GPU resource requests with feature and topology constraints. Nova performs policy-driven workload placement and orchestration for a fleet of K8s workload clusters. Nova resource-aware cluster scheduling was recently updated to respect NVIDIA DRA GPU feature and topology constraints in cluster selection.
+
+DRA-Aware GPU Scheduling with Nova
+
+Without DRA, K8s workloads express GPU requirements via the device plugin API. An integer count is specified for a GPU resource (e.g., nvidia.com/gpu, amd.com/gpu, nvidia.com/mig-*) in the resources/limits section of a podspec container, and the pod's specified GPUs are allocated (if available) from a node in the K8s cluster. The Nova scheduler tracks the per-node availability of resources, along with node labels and taints, to allow Nova's resource-aware placement to consider these factors in choosing a target cluster for a workload.
+
+The NVIDIA DRA Driver for GPUs supports a wide variety of ways to specify GPU resource requests in terms of resource claims against resource slices. K8s workloads can express GPU requirements in terms of GPU count (example1, example2), class (example3), and attributes using CEL expressions (example4, example5, example6). In addition, K8s workloads can express alternative GPU preferences (example7), as well as GPU sharing (example8). The Nova v1.5.12 scheduler tracks the per-node availability of GPU slices, along with node attributes, to allow Nova's resource-aware placement to consider GPU DRA resource claims in choosing a target cluster for a workload.
+
+The NVIDIA DRA Driver for GPUs also supports topology-aware GPU placement. For single-node topology-aware placement, the resource claim constraints clause (example9) can be used to specify that all GPUs match a specified attribute related to topology (example10). For multi-node topology-aware placement, which is needed to specify Multi-Node NVLink (MNNVL) placement, ComputeDomains are used to represent secure GPU-to-GPU cross-node MNNVL communication as described here. Nova v1.5.12 supports matchAttribute constraints applied to DRA GPU requests and the use of ComputeDomain resource claims, to allow Nova's resource-aware placement to consider GPU DRA topology constraints in choosing a target cluster for a workload.
+
+Author:
+Anne Holler (Chief Scientist, Elotl)

@@ -1,0 +1,669 @@
+apiVersion: v1
+items:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-controller
+      namespace: karpenter
+      resourceVersion: "16697569"
+      uid: 7ce36728-d0cd-412d-b5a1-35543b5b483c
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps/status
+        verbs:
+          - get
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - create
+          - get
+          - patch
+          - update
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-webhook
+      namespace: karpenter
+      resourceVersion: "16697568"
+      uid: 2697c6dd-75c9-4257-9333-cb93f54981b4
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - karpenter-webhook-cert
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - get
+          - watch
+          - create
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:bootstrap-signer
+      namespace: kube-public
+      resourceVersion: "213"
+      uid: d2d54a03-75b4-4b29-afe8-af74f25ef4e7
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - cluster-info
+        resources:
+          - configmaps
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:22Z"
+      labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cainjector
+      name: cert-manager-cainjector:leaderelection
+      namespace: kube-system
+      resourceVersion: "3540"
+      uid: 2f3d729b-d465-4dbb-a33a-7d9a9a348f61
+    rules:
+      - apiGroups:
+          - ""
+        resourceNames:
+          - cert-manager-cainjector-leader-election
+          - cert-manager-cainjector-leader-election-core
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:22Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager:leaderelection
+      namespace: kube-system
+      resourceVersion: "3543"
+      uid: 4236a8ca-05e8-4e3b-9bb7-1bd52fd927b4
+    rules:
+      - apiGroups:
+          - ""
+        resourceNames:
+          - cert-manager-controller
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: eks-vpc-resource-controller-role
+      namespace: kube-system
+      resourceVersion: "286"
+      uid: 9b152b23-a30e-4843-b50b-4cf1183d07d8
+    rules:
+      - apiGroups:
+          - apps
+        resourceNames:
+          - vpc-resource-controller
+        resources:
+          - deployments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - amazon-vpc-cni
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:addon-manager
+      namespace: kube-system
+      resourceVersion: "269"
+      uid: d520d09a-39ba-416a-8162-09bd105522c3
+    rules:
+      - apiGroups:
+          - policy
+        resourceNames:
+          - ebs-csi-controller-pod-disruption-budget
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - coredns
+          - kube-proxy
+          - kube-proxy-config
+        resources:
+          - configmaps
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - apps
+        resourceNames:
+          - aws-node
+          - kube-proxy
+          - ebs-csi-node
+        resources:
+          - daemonsets
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - apps
+        resourceNames:
+          - coredns
+          - ebs-csi-controller
+        resources:
+          - deployments
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - kube-dns
+        resources:
+          - services
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - coredns
+          - aws-node
+          - kube-proxy
+          - ebs-csi-controller-sa
+          - ebs-csi-node-sa
+        resources:
+          - serviceaccounts
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:authenticator
+      namespace: kube-system
+      resourceVersion: "83"
+      uid: 856c13f8-d94a-41cf-be0e-84fc2d3c8089
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - aws-auth
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:certificate-controller
+      namespace: kube-system
+      resourceVersion: "88"
+      uid: 8ff60ee6-3865-43b0-a8ff-97f8616e0613
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:fargate-manager
+      namespace: kube-system
+      resourceVersion: "254"
+      uid: b4ea5fc4-e3f9-4ffb-acb2-281455be1e4e
+    rules:
+      - apiGroups:
+          - ""
+        resourceNames:
+          - aws-auth
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - patch
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - get
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:k8s-metrics
+      namespace: kube-system
+      resourceVersion: "98"
+      uid: 6bf72043-15f5-4fe2-9685-2cba9eb1ceba
+    rules:
+      - apiGroups:
+          - apps
+        resourceNames:
+          - aws-node
+        resources:
+          - daemonsets
+        verbs:
+          - get
+      - apiGroups:
+          - apps
+        resourceNames:
+          - vpc-resource-controller
+        resources:
+          - deployments
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:node-manager
+      namespace: kube-system
+      resourceVersion: "228"
+      uid: aea16c9d-dba8-4bf4-9a1d-7365a85322cf
+    rules:
+      - apiGroups:
+          - ""
+        resourceNames:
+          - aws-auth
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - get
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: extension-apiserver-authentication-reader
+      namespace: kube-system
+      resourceVersion: "207"
+      uid: 102afced-fbf2-440b-9ea1-b790dc1e828c
+    rules:
+      - apiGroups:
+          - ""
+        resourceNames:
+          - extension-apiserver-authentication
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system::leader-locking-kube-controller-manager
+      namespace: kube-system
+      resourceVersion: "211"
+      uid: 4cea4947-103d-4fa3-abd5-82f0290b6598
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - kube-controller-manager
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system::leader-locking-kube-scheduler
+      namespace: kube-system
+      resourceVersion: "212"
+      uid: ed2fbd40-ba96-484b-9fe2-af0fd97ac34b
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - kube-scheduler
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:bootstrap-signer
+      namespace: kube-system
+      resourceVersion: "208"
+      uid: 72eae0a5-0007-4ec0-9fbd-5367720ca079
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:cloud-provider
+      namespace: kube-system
+      resourceVersion: "209"
+      uid: ae1c0a9b-131f-47f1-9288-1d48f79a68f4
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:token-cleaner
+      namespace: kube-system
+      resourceVersion: "210"
+      uid: 22b2f5ae-6118-411d-a789-be5fdd34bea8
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: Role
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: vpc-resource-controller-leader-election-role
+      namespace: kube-system
+      resourceVersion: "278"
+      uid: 120ba939-da91-4a05-ae6e-7f15b0bc56e1
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resourceNames:
+          - cp-vpc-resource-controller
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

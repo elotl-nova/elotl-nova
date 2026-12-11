@@ -1,0 +1,84 @@
+name: Nova Plugin build dev
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'cmd/nova/cli/**'
+      - 'cmd/nova/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Makefile'
+      - 'charts/**'
+      - 'pkg/apis/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+
+  pull_request:
+    branches: [ "**" ]
+    paths:
+      - 'cmd/nova/cli/**'
+      - 'cmd/nova/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Makefile'
+      - 'charts/**'
+      - 'pkg/apis/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+
+# This will cancel all in Nova Plugin build dev workflows for given branch/tag
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  set-matrix:
+    name: Set build matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+            echo 'matrix={"include":[{"goos":"linux","goarch":"amd64"}]}' >> $GITHUB_OUTPUT
+          else
+            echo 'matrix={"goos":["linux","darwin"],"goarch":["amd64","arm64"]}' >> $GITHUB_OUTPUT
+          fi
+
+  releases-matrix:
+    name: Build Nova CLI bin
+    needs: set-matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.set-matrix.outputs.matrix) }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+    - uses: ./.github/actions/setup-go-build
+
+    - name: package Nova CLI
+      run: make novactl
+      env:
+        GOOS: ${{ matrix.goos }}
+        GOARCH: ${{ matrix.goarch }}
+        CGO_ENABLED: 0  # Faster builds for static binaries
+        # No NOVA_DOCKER_USERNAME/PASSWORD: they would be baked into the
+        # binary uploaded below, which anyone can download from a public repo.
+
+    - name: Archive Nova CLI binary
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: novactl-${{ matrix.goos }}-${{ matrix.goarch }}
+        path: novactl-*
+        overwrite: true
+        retention-days: 1

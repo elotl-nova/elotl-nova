@@ -1,0 +1,750 @@
+apiVersion: v1
+items:
+  - apiVersion: v1
+    kind: Node
+    metadata:
+      annotations:
+        node.alpha.kubernetes.io/ttl: "0"
+        volumes.kubernetes.io/controller-managed-attach-detach: "true"
+      creationTimestamp: "2021-12-01T00:09:46Z"
+      labels:
+        beta.kubernetes.io/arch: amd64
+        beta.kubernetes.io/instance-type: t3.medium
+        beta.kubernetes.io/os: linux
+        failure-domain.beta.kubernetes.io/region: us-east-1
+        failure-domain.beta.kubernetes.io/zone: us-east-1c
+        kubernetes.io/arch: amd64
+        kubernetes.io/hostname: ip-10-0-3-123.ec2.internal
+        kubernetes.io/os: linux
+        node.kubernetes.io/instance-type: t3.medium
+        topology.kubernetes.io/region: us-east-1
+        topology.kubernetes.io/zone: us-east-1c
+      name: ip-10-0-3-123.ec2.internal
+      resourceVersion: "21682380"
+      uid: 51d162b0-b843-4b71-922c-18cb7295b919
+    spec:
+      providerID: aws:///us-east-1c/i-0a46054eae28773ef
+    status:
+      addresses:
+        - address: 10.0.3.123
+          type: InternalIP
+        - address: ip-10-0-3-123.ec2.internal
+          type: Hostname
+        - address: ip-10-0-3-123.ec2.internal
+          type: InternalDNS
+      allocatable:
+        attachable-volumes-aws-ebs: "25"
+        cpu: 1930m
+        ephemeral-storage: "95551679124"
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3412472Ki
+        pods: "17"
+      capacity:
+        attachable-volumes-aws-ebs: "25"
+        cpu: "2"
+        ephemeral-storage: 104845292Ki
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3967480Ki
+        pods: "17"
+      conditions:
+        - lastHeartbeatTime: "2022-02-18T22:21:48Z"
+          lastTransitionTime: "2021-12-01T00:09:44Z"
+          message: kubelet has sufficient memory available
+          reason: KubeletHasSufficientMemory
+          status: "False"
+          type: MemoryPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:48Z"
+          lastTransitionTime: "2021-12-01T00:09:44Z"
+          message: kubelet has no disk pressure
+          reason: KubeletHasNoDiskPressure
+          status: "False"
+          type: DiskPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:48Z"
+          lastTransitionTime: "2021-12-01T00:09:44Z"
+          message: kubelet has sufficient PID available
+          reason: KubeletHasSufficientPID
+          status: "False"
+          type: PIDPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:48Z"
+          lastTransitionTime: "2021-12-01T00:10:16Z"
+          message: kubelet is posting ready status
+          reason: KubeletReady
+          status: "True"
+          type: Ready
+      daemonEndpoints:
+        kubeletEndpoint:
+          Port: 10250
+      images:
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          sizeBytes: 312076970
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          sizeBytes: 287782202
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:c84635e9c1caa9abd7ab2dbbbd253955badfc186e8d9046f6c53315e1023c554
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 273944739
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent@sha256:5bfe9bc3f7e6771eba5f80300f8c6147d5c16395cdac3757a2404ba212465aee
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-65-gf3e29e8
+          sizeBytes: 218260301
+        - names:
+            - public.ecr.aws/o3t3x3j4/elotl/nova-agent@sha256:5f9aa62384775ac5c6365cbfc01c0e6408bf0292ce4a87ddbac2d8ee7dd9a06f
+            - public.ecr.aws/o3t3x3j4/elotl/nova-agent:v0.0.4-65-g48ca5df
+          sizeBytes: 218258989
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent@sha256:42d3c581c91aa9d40822b5a58d7c356f210ccc53d172a9652311f1cbfcd8ddd4
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-gc1f3ed6
+          sizeBytes: 218257389
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent@sha256:de38c44fba18eab38f69f0e6ba0bda04aa844c0e29cc2aab6cb953729074d358
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-65-g77b29b2
+          sizeBytes: 218257373
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent@sha256:7de81a23d1337822ba146db223b58670f72c057ae7cbb7c98bba5e01cc4a5f53
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-g3415e81
+          sizeBytes: 218256789
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:91862e9d940b3c411e654b567e9e6fec6e9d3ecc3b332c52cf7d0840bec97dc8
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-gff863af
+          sizeBytes: 200591868
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8da30da76f27e2f51973198bd5e04edb08bf756d3a0b4285a1489c35a0e5c6a6
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 185001357
+        - names:
+            - nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+            - nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          sizeBytes: 136367454
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          sizeBytes: 127081652
+        - names:
+            - registry.k8s.io/kube-apiserver@sha256:de881fa0e51e86be2ac97991b3b30fabf3f7310e97c112202b0734263e3f6636
+            - registry.k8s.io/kube-apiserver:v1.34.3
+          sizeBytes: 125730365
+        - names:
+            - registry.k8s.io/kube-controller-manager@sha256:d05d7e5c66628a5c2311836387f50756debf0c416ee99e24f111539b55988d1a
+            - registry.k8s.io/kube-controller-manager:v1.34.3
+          sizeBytes: 119930742
+        - names:
+            - registry.k8s.io/kube-controller-manager@sha256:e57b115ded1b1b3b47b75832ea27a336f94d6df296a7524cae518e7faf6f9662
+            - registry.k8s.io/kube-controller-manager:v1.33.7
+          sizeBytes: 116351389
+        - names:
+            - nginx@sha256:f7988fb6c02e0ce69257d9bd9cf37ae20a60f1df7563c3a2a6abe24160306b8d
+            - nginx:stable
+          sizeBytes: 109129446
+        - names:
+            - quay.io/jetstack/cert-manager-controller@sha256:22543d32793abc0069680f80ee5be348dcbb3c74c85ba55835b4cf6c76fe18da
+            - quay.io/jetstack/cert-manager-controller:v1.3.1
+          sizeBytes: 64005402
+        - names:
+            - quay.io/jetstack/cert-manager-webhook@sha256:41eacd93a30b566b780a6ae525b2547d2a87f1ec5f067fc02840a220aeb0c3f7
+            - quay.io/jetstack/cert-manager-webhook:v1.3.1
+          sizeBytes: 50073287
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns@sha256:f7a695d2ca5d864c23c8ac0140178ca2119f857c96f67ef87718b9b4286fa398
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+          sizeBytes: 48207815
+        - names:
+            - quay.io/jetstack/cert-manager-cainjector@sha256:51c0df411b66aa175e9fc6840f3135d55b52c3781d0b3d4aa10862066d460193
+            - quay.io/jetstack/cert-manager-cainjector:v1.3.1
+          sizeBytes: 47694011
+        - names:
+            - alpine@sha256:21a3deaa0d32a8057914f36584b5288d2e5ecc984380bc0118285c70fa8c9300
+            - alpine:latest
+          sizeBytes: 5585772
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/pause@sha256:1cb4ab85a3480446f9243178395e6bee7350f0d71296daeb6a9fdd221e23aea6
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/pause:3.1-eksbuild.1
+          sizeBytes: 682696
+      nodeInfo:
+        architecture: amd64
+        bootID: 1e61fc35-d869-44a7-8ce2-c239335ac999
+        containerRuntimeVersion: docker://20.10.7
+        kernelVersion: 5.4.156-83.273.amzn2.x86_64
+        kubeProxyVersion: v1.20.11-eks-f17b81
+        kubeletVersion: v1.20.11-eks-f17b81
+        machineID: ec2f498af526af0023dd96dcabbac46a
+        operatingSystem: linux
+        osImage: Amazon Linux 2
+        systemUUID: ec2f498a-f526-af00-23dd-96dcabbac46a
+  - apiVersion: v1
+    kind: Node
+    metadata:
+      annotations:
+        node.alpha.kubernetes.io/ttl: "0"
+        volumes.kubernetes.io/controller-managed-attach-detach: "true"
+      creationTimestamp: "2021-12-01T00:19:55Z"
+      labels:
+        beta.kubernetes.io/arch: amd64
+        beta.kubernetes.io/instance-type: t3.medium
+        beta.kubernetes.io/os: linux
+        failure-domain.beta.kubernetes.io/region: us-east-1
+        failure-domain.beta.kubernetes.io/zone: us-east-1a
+        kubernetes.io/arch: amd64
+        kubernetes.io/hostname: ip-10-0-4-92.ec2.internal
+        kubernetes.io/os: linux
+        node.kubernetes.io/instance-type: t3.medium
+        topology.kubernetes.io/region: us-east-1
+        topology.kubernetes.io/zone: us-east-1a
+      name: ip-10-0-4-92.ec2.internal
+      resourceVersion: "21682723"
+      uid: 853c07d7-b8bf-402a-8f60-287e298c74bc
+    spec:
+      providerID: aws:///us-east-1a/i-0bbe04f2aca7eac4d
+    status:
+      addresses:
+        - address: 10.0.4.92
+          type: InternalIP
+        - address: 203.0.113.10
+          type: ExternalIP
+        - address: ip-10-0-4-92.ec2.internal
+          type: Hostname
+        - address: ip-10-0-4-92.ec2.internal
+          type: InternalDNS
+        - address: ec2-203-0-113-10.compute-1.amazonaws.com
+          type: ExternalDNS
+      allocatable:
+        attachable-volumes-aws-ebs: "25"
+        cpu: 1930m
+        ephemeral-storage: "95551679124"
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3412472Ki
+        pods: "17"
+      capacity:
+        attachable-volumes-aws-ebs: "25"
+        cpu: "2"
+        ephemeral-storage: 104845292Ki
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3967480Ki
+        pods: "17"
+      conditions:
+        - lastHeartbeatTime: "2022-02-18T22:22:59Z"
+          lastTransitionTime: "2021-12-01T00:19:53Z"
+          message: kubelet has sufficient memory available
+          reason: KubeletHasSufficientMemory
+          status: "False"
+          type: MemoryPressure
+        - lastHeartbeatTime: "2022-02-18T22:22:59Z"
+          lastTransitionTime: "2021-12-01T00:19:53Z"
+          message: kubelet has no disk pressure
+          reason: KubeletHasNoDiskPressure
+          status: "False"
+          type: DiskPressure
+        - lastHeartbeatTime: "2022-02-18T22:22:59Z"
+          lastTransitionTime: "2021-12-01T00:19:53Z"
+          message: kubelet has sufficient PID available
+          reason: KubeletHasSufficientPID
+          status: "False"
+          type: PIDPressure
+        - lastHeartbeatTime: "2022-02-18T22:22:59Z"
+          lastTransitionTime: "2021-12-01T00:20:26Z"
+          message: kubelet is posting ready status
+          reason: KubeletReady
+          status: "True"
+          type: Ready
+      daemonEndpoints:
+        kubeletEndpoint:
+          Port: 10250
+      images:
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          sizeBytes: 312076970
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          sizeBytes: 287782202
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:a0af4f7da27ca5d590854e4abec89f8927f870a41f64d14e37d318a6e1c28f81
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-90-g385bd30-dirty
+          sizeBytes: 285177661
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:8e87eda25a84d861ed7357c4a46ab5fc6ebee4f54ebb53b1b6eff3fa862f8de9
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-27-g931ef96
+          sizeBytes: 282347038
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:33565f7b0c606ed5aa44ac582bf84f55b0e1600483f601d07a15410c5414eeb9
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-22-gff863af
+          sizeBytes: 282309898
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:e4fd27849ec5ca22a657bd28a3af65b30ce1b83a5c4cb3ac25501a468ed804b4
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-22-g5ba68f8
+          sizeBytes: 282307274
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:f62f47e72673676e9c9044ceb80f9253f893fc41f4eda3f03a3312f588342d73
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-18-g59498d8-dirty
+          sizeBytes: 274921167
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:d8015734485c13dc4ffaf673bb5869d6ccb03c79c30f94dc66f56bbcbaf010ae
+          sizeBytes: 274913471
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:3a7fd19500ae8982e1c8563d95a1d8d810ddb19d4be90000265511d15e446754
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-62-g09272bf
+          sizeBytes: 274000181
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:fc1a2ec893b4b8af4452e3ff0b206c9fa51d076f51af70fc4e9a9320e2309627
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-10-g35d5928-dirty
+          sizeBytes: 273998885
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:82c2125d0c751879d7ec82de2c2e3bf8163fe8d193e02bc7d929d4c43b248969
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-17-g0414254-dirty
+          sizeBytes: 273982567
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:5bad8540a6deddec7ac5013da4f160c4b3c6cbb4d04873fd819f6f7517c8ff55
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-86-gda404c3-dirty
+          sizeBytes: 273972121
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:604a9bdd9ff4073ee2acfe0d44302bcfa1fc5eef5d4e10f3224858c1068856b6
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 273944739
+        - names:
+            - registry.k8s.io/etcd@sha256:4ad90a11b55313b182afc186b9876c8e891531b8db4c9bf1541953021618d0e2
+            - registry.k8s.io/etcd:3.6.1-0
+          sizeBytes: 253392289
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler@sha256:0ff9162dae0be42fad76502bf236582dcece6498c320806eff13c9c3f80196b1
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-66-g3415e81
+          sizeBytes: 217723553
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler@sha256:be4c14e9d32df1e63a8460283c68f76f64ce897538e6185d69f75a05800434b4
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-66-gc1f3ed6
+          sizeBytes: 217723553
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler@sha256:80bba342d8bd0dd0d27c2adffd2c26746b1ed15af4dc4d252f94ceac8a453cde
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-63-gbdea9f8
+          sizeBytes: 217714081
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler@sha256:64ae8485827cba52ce3584c466d593d9f6174c32f5b19d2c39c12fae8d48bf3f
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-64-g4f3e8fe
+          sizeBytes: 217711903
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/mcp-scheduler@sha256:f65bbd6c4b180836bb3009c6da35f5f26241d999a90395760a743a78e0617012
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/mcp-scheduler:v0.0.4-52-g538a414
+          sizeBytes: 217662697
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:c3ea574524e261bc6ede199c2b68cf9af71b8b226e2a5d0226d7fd2c1805e424
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-ge6db7cc
+          sizeBytes: 204453161
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:a0f337741ed570ba5fb026522702fc62400bb73a0e058dc53e5bf7e44381225e
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-90-g385bd30-dirty
+          sizeBytes: 204453161
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8c9794d586cbff03eaf038e5801635747fedcfa8499452b090e3a94cf741d1df
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g5ba68f8
+          sizeBytes: 200680154
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:6c75086a7e4c2054b2dbd521c18b240e2bc3a4292b535da943b548910ff3d617
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g5eb594c
+          sizeBytes: 200680154
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:fdf46d45b32df6b51a4de29b3216baafc486cf38f9f212bb4d087b52dea08868
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-27-g931ef96
+          sizeBytes: 200655062
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:91862e9d940b3c411e654b567e9e6fec6e9d3ecc3b332c52cf7d0840bec97dc8
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-gff863af
+          sizeBytes: 200591868
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:37e159aecdb94cabf03d0b77f4f514266a51f30ec000bd2f761519fb08ec3204
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-68-g0d4c812-dirty
+          sizeBytes: 196218993
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:99acacd02b7cdf7653ea0cbe934b1be1fda8760c7a6112160712163f9449dfaf
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:2f444c9673d113d51dd634f4433bc1c68d4680586ce89be9f9ed5bd7c4d6358d
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g8b5c0ec
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8ada1d07d7baf90fb733eed61213e247ca119d2bf10aa4296af3e03e509c7483
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-62-g09272bf
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:356a52f73069f064b0d84ed50218cea7299a9166297ff919f8ab4da9c395a5b8
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-10-g35d5928-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:fb11c1d0d979cc042094987d6d8f5b32133901c5003f55f24e5b88254eab4deb
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-18-g59498d8-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:cc0f9c94be604a42dfeaffe9dc0caebf09ae8a2785c989f5243de1ed1365f629
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-86-gda404c3-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:99372b8b9ea48f1719d4548a0f34949b2cffa576d20f60f9b482f274ca18096e
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-ge6db7cc-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:3a205f082e98bcbc00f7054b7656d562d7c417f5b391ca2759951bd3d114d272
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:17cfaea4f80f6966cea95f124b30a6a5c25766e86157ebc74218971b3b50a72a
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-g0414254-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:5817da8ab2e7ff51ec63c3e82908680c897dc25b40d3dd3ca28955f4ff8a9f94
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:f0f9f1d2b0c55de60ff869b14f80cebf303a2227d5333fcc452542efc5a6a233
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-56-g8db2fec-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:ddaf6fe6fe0d9aaee59b89cd8516c27c0ec5ec04b1d5ae9068f28ae4d434d16c
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8da30da76f27e2f51973198bd5e04edb08bf756d3a0b4285a1489c35a0e5c6a6
+          sizeBytes: 185001357
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:252a2898ceaaa866de337524dfc06761419d0f626307c0fc7507eb63e0ca0632
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 185001357
+        - names:
+            - nginx@sha256:2834dc507516af02784808c5f48b7cbe38b8ed5d0f4837f16e78d00deb7e7767
+            - nginx:stable
+          sizeBytes: 141504998
+        - names:
+            - nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+            - nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          sizeBytes: 136367454
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          sizeBytes: 127081652
+        - names:
+            - registry.k8s.io/kube-apiserver@sha256:de881fa0e51e86be2ac97991b3b30fabf3f7310e97c112202b0734263e3f6636
+            - registry.k8s.io/kube-apiserver:v1.34.3
+          sizeBytes: 125730365
+        - names:
+            - nginx@sha256:f7988fb6c02e0ce69257d9bd9cf37ae20a60f1df7563c3a2a6abe24160306b8d
+            - nginx:stable
+          sizeBytes: 109129446
+        - names:
+            - public.ecr.aws/karpenter/webhook@sha256:7d75747caeb1ca63da1d68925b961c7a61f40faa76aa678320b2d3e090d1713f
+          sizeBytes: 80132905
+        - names:
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-aggregated-apiserver@sha256:ea0bc47ad2c7a0ab6c1af588da125637f18b7b449eada82d48b60e319a310810
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-aggregated-apiserver:latest
+          sizeBytes: 74802364
+        - names:
+            - ubuntu@sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
+            - ubuntu:latest
+          sizeBytes: 72775208
+        - names:
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-scheduler@sha256:510e0372487c9ce9e4f9f2dc4f93e490f1fc8c1d7ea41ac1d5bd153e89d57ee9
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-scheduler:latest
+          sizeBytes: 65520645
+        - names:
+            - quay.io/jetstack/cert-manager-controller@sha256:fef465f62524ed89c27451752385ab69e5c35ea4bc48b62bf61f733916ea674c
+            - quay.io/jetstack/cert-manager-controller:v1.6.1
+          sizeBytes: 64075997
+      nodeInfo:
+        architecture: amd64
+        bootID: 35bc8d59-0ebd-4d82-b92e-f49690ebf609
+        containerRuntimeVersion: docker://20.10.7
+        kernelVersion: 5.4.156-83.273.amzn2.x86_64
+        kubeProxyVersion: v1.20.11-eks-f17b81
+        kubeletVersion: v1.20.11-eks-f17b81
+        machineID: ec241e11ede4ef9f9e9073e11cad595f
+        operatingSystem: linux
+        osImage: Amazon Linux 2
+        systemUUID: ec241e11-ede4-ef9f-9e90-73e11cad595f
+  - apiVersion: v1
+    kind: Node
+    metadata:
+      annotations:
+        node.alpha.kubernetes.io/ttl: "0"
+        volumes.kubernetes.io/controller-managed-attach-detach: "true"
+      creationTimestamp: "2021-12-01T00:17:53Z"
+      labels:
+        beta.kubernetes.io/arch: amd64
+        beta.kubernetes.io/instance-type: t3.medium
+        beta.kubernetes.io/os: linux
+        failure-domain.beta.kubernetes.io/region: us-east-1
+        failure-domain.beta.kubernetes.io/zone: us-east-1b
+        kubernetes.io/arch: amd64
+        kubernetes.io/hostname: ip-10-0-5-51.ec2.internal
+        kubernetes.io/os: linux
+        node.kubernetes.io/instance-type: t3.medium
+        topology.kubernetes.io/region: us-east-1
+        topology.kubernetes.io/zone: us-east-1b
+      name: ip-10-0-5-51.ec2.internal
+      resourceVersion: "21682350"
+      uid: 4befd524-2e18-4986-b94f-2655b26bd3c8
+    spec:
+      providerID: aws:///us-east-1b/i-0c9f1e97351ea512f
+    status:
+      addresses:
+        - address: 10.0.5.51
+          type: InternalIP
+        - address: 203.0.113.11
+          type: ExternalIP
+        - address: ip-10-0-5-51.ec2.internal
+          type: Hostname
+        - address: ip-10-0-5-51.ec2.internal
+          type: InternalDNS
+        - address: ec2-203-0-113-11.compute-1.amazonaws.com
+          type: ExternalDNS
+      allocatable:
+        attachable-volumes-aws-ebs: "25"
+        cpu: 1930m
+        ephemeral-storage: "95551679124"
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3412472Ki
+        pods: "17"
+      capacity:
+        attachable-volumes-aws-ebs: "25"
+        cpu: "2"
+        ephemeral-storage: 104845292Ki
+        hugepages-1Gi: "0"
+        hugepages-2Mi: "0"
+        memory: 3967480Ki
+        pods: "17"
+      conditions:
+        - lastHeartbeatTime: "2022-02-18T22:21:43Z"
+          lastTransitionTime: "2021-12-01T00:17:51Z"
+          message: kubelet has sufficient memory available
+          reason: KubeletHasSufficientMemory
+          status: "False"
+          type: MemoryPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:43Z"
+          lastTransitionTime: "2021-12-01T00:17:51Z"
+          message: kubelet has no disk pressure
+          reason: KubeletHasNoDiskPressure
+          status: "False"
+          type: DiskPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:43Z"
+          lastTransitionTime: "2021-12-01T00:17:51Z"
+          message: kubelet has sufficient PID available
+          reason: KubeletHasSufficientPID
+          status: "False"
+          type: PIDPressure
+        - lastHeartbeatTime: "2022-02-18T22:21:43Z"
+          lastTransitionTime: "2021-12-01T00:18:23Z"
+          message: kubelet is posting ready status
+          reason: KubeletReady
+          status: "True"
+          type: Ready
+      daemonEndpoints:
+        kubeletEndpoint:
+          Port: 10250
+      images:
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          sizeBytes: 312076970
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          sizeBytes: 287782202
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:ef7c6546802530bce74df0f6bc779b6284e80bfc3a05987eb2def3fd64823906
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-17-ge6db7cc
+          sizeBytes: 286102609
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:a0af4f7da27ca5d590854e4abec89f8927f870a41f64d14e37d318a6e1c28f81
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-90-g385bd30-dirty
+          sizeBytes: 285177661
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:7461a8ae9b083f061b420fbccbfe0b40c307b5e591996cb324c268ac13186fbc
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-68-g0d4c812-dirty
+          sizeBytes: 285116903
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:8e87eda25a84d861ed7357c4a46ab5fc6ebee4f54ebb53b1b6eff3fa862f8de9
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-27-g931ef96
+          sizeBytes: 282347038
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:f2edc69e590ed0b05a348383879e8c6949d3e8e3629b185df4e831864588ec74
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-22-g5eb594c
+          sizeBytes: 282309530
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:afc33ff19234e4fd90c4a966753b2b1d351b115cbd1bc97861969178b9f0e518
+          sizeBytes: 274922239
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:22a7d9294950e79252742b3f68c8a579c3e7b8c86314fd310fdfb85b9a918b12
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-18-g59498d8-dirty
+          sizeBytes: 274918319
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:2523690d84621167239e3556112161d3f6b5a17128f69c72d293f7d9364bb86f
+          sizeBytes: 274913471
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:5e2592fe4d8d67b2dad93c8821cd65cf918c2156114f31d5cf4c56626bfbb849
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-22-g8b5c0ec
+          sizeBytes: 274903029
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:e0295259d34ce7f7840a0455d6ebcc93c749721e619834a194851db787b5a2ae
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-17-ge6db7cc-dirty
+          sizeBytes: 274900255
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:1e38643b69c8a15fa1197b6c06704f9bb6a0340d3679795e1437fce9fe088932
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-56-g8db2fec-dirty
+          sizeBytes: 274010669
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:fc1a2ec893b4b8af4452e3ff0b206c9fa51d076f51af70fc4e9a9320e2309627
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.4-10-g35d5928-dirty
+          sizeBytes: 273998885
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:5bad8540a6deddec7ac5013da4f160c4b3c6cbb4d04873fd819f6f7517c8ff55
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-86-gda404c3-dirty
+          sizeBytes: 273972121
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:c84635e9c1caa9abd7ab2dbbbd253955badfc186e8d9046f6c53315e1023c554
+          sizeBytes: 273944739
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager@sha256:604a9bdd9ff4073ee2acfe0d44302bcfa1fc5eef5d4e10f3224858c1068856b6
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nodemanager:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 273944739
+        - names:
+            - registry.k8s.io/etcd@sha256:4ad90a11b55313b182afc186b9876c8e891531b8db4c9bf1541953021618d0e2
+            - registry.k8s.io/etcd:3.6.1-0
+          sizeBytes: 253392289
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/mcp-scheduler@sha256:f65bbd6c4b180836bb3009c6da35f5f26241d999a90395760a743a78e0617012
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/mcp-scheduler:v0.0.4-52-g538a414
+          sizeBytes: 217662697
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:c3ea574524e261bc6ede199c2b68cf9af71b8b226e2a5d0226d7fd2c1805e424
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-ge6db7cc
+          sizeBytes: 204453161
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:a0f337741ed570ba5fb026522702fc62400bb73a0e058dc53e5bf7e44381225e
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-90-g385bd30-dirty
+          sizeBytes: 204453161
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8c9794d586cbff03eaf038e5801635747fedcfa8499452b090e3a94cf741d1df
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g5ba68f8
+          sizeBytes: 200680154
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:6c75086a7e4c2054b2dbd521c18b240e2bc3a4292b535da943b548910ff3d617
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g5eb594c
+          sizeBytes: 200680154
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:fdf46d45b32df6b51a4de29b3216baafc486cf38f9f212bb4d087b52dea08868
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-27-g931ef96
+          sizeBytes: 200655062
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:37e159aecdb94cabf03d0b77f4f514266a51f30ec000bd2f761519fb08ec3204
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-68-g0d4c812-dirty
+          sizeBytes: 196218993
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:99acacd02b7cdf7653ea0cbe934b1be1fda8760c7a6112160712163f9449dfaf
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:2f444c9673d113d51dd634f4433bc1c68d4680586ce89be9f9ed5bd7c4d6358d
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-22-g8b5c0ec
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8ada1d07d7baf90fb733eed61213e247ca119d2bf10aa4296af3e03e509c7483
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-62-g09272bf
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:356a52f73069f064b0d84ed50218cea7299a9166297ff919f8ab4da9c395a5b8
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-10-g35d5928-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:fb11c1d0d979cc042094987d6d8f5b32133901c5003f55f24e5b88254eab4deb
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-18-g59498d8-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:cc0f9c94be604a42dfeaffe9dc0caebf09ae8a2785c989f5243de1ed1365f629
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-86-gda404c3-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:99372b8b9ea48f1719d4548a0f34949b2cffa576d20f60f9b482f274ca18096e
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-ge6db7cc-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:3a205f082e98bcbc00f7054b7656d562d7c417f5b391ca2759951bd3d114d272
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:17cfaea4f80f6966cea95f124b30a6a5c25766e86157ebc74218971b3b50a72a
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-17-g0414254-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:5817da8ab2e7ff51ec63c3e82908680c897dc25b40d3dd3ca28955f4ff8a9f94
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:f0f9f1d2b0c55de60ff869b14f80cebf303a2227d5333fcc452542efc5a6a233
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.4-56-g8db2fec-dirty
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:ddaf6fe6fe0d9aaee59b89cd8516c27c0ec5ec04b1d5ae9068f28ae4d434d16c
+          sizeBytes: 193253581
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:8da30da76f27e2f51973198bd5e04edb08bf756d3a0b4285a1489c35a0e5c6a6
+          sizeBytes: 185001357
+        - names:
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook@sha256:252a2898ceaaa866de337524dfc06761419d0f626307c0fc7507eb63e0ca0632
+            - 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/admission-webhook:v0.0.1-76-gad27f6d-dirty
+          sizeBytes: 185001357
+        - names:
+            - nginx@sha256:0d17b565c37bcbd895e9d92315a05c1c3c9a29f762b011a10c54a66cd53c9b31
+            - nginx:stable
+          sizeBytes: 141479488
+        - names:
+            - nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+            - nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          sizeBytes: 136367454
+        - names:
+            - bitnami/kubectl@sha256:939a26bcf691ddd606175e94fd39143c364c757f38b6e134f4cc36b580706945
+            - bitnami/kubectl:latest
+          sizeBytes: 132939756
+        - names:
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+            - 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          sizeBytes: 127081652
+        - names:
+            - registry.k8s.io/kube-controller-manager@sha256:d05d7e5c66628a5c2311836387f50756debf0c416ee99e24f111539b55988d1a
+            - registry.k8s.io/kube-controller-manager:v1.34.3
+          sizeBytes: 119930742
+        - names:
+            - registry.k8s.io/kube-controller-manager@sha256:e57b115ded1b1b3b47b75832ea27a336f94d6df296a7524cae518e7faf6f9662
+            - registry.k8s.io/kube-controller-manager:v1.33.7
+          sizeBytes: 116351389
+        - names:
+            - nginx@sha256:f7988fb6c02e0ce69257d9bd9cf37ae20a60f1df7563c3a2a6abe24160306b8d
+            - nginx:stable
+          sizeBytes: 109129446
+        - names:
+            - public.ecr.aws/karpenter/controller@sha256:5a0bd78e2f7ada324677e2eb82e53b648593e9de1acf0a8fc84138a1a6be753c
+          sizeBytes: 82082731
+        - names:
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-controller-manager@sha256:54ea832a4abf98336a765f8f4774baba122256c9f99912490d10c33bcd88aa15
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-controller-manager:latest
+          sizeBytes: 72573723
+        - names:
+            - quay.io/jetstack/cert-manager-controller@sha256:fef465f62524ed89c27451752385ab69e5c35ea4bc48b62bf61f733916ea674c
+            - quay.io/jetstack/cert-manager-controller:v1.6.1
+          sizeBytes: 64075997
+        - names:
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-webhook@sha256:a3c18cdcf9785c15423caacbcbe86987fbb670253b34cf3faad029b22e880126
+            - swr.ap-southeast-1.myhuaweicloud.com/karmada/karmada-webhook:latest
+          sizeBytes: 61254590
+      nodeInfo:
+        architecture: amd64
+        bootID: 055ea93f-ae15-416f-a80b-96a6cd932750
+        containerRuntimeVersion: docker://20.10.7
+        kernelVersion: 5.4.156-83.273.amzn2.x86_64
+        kubeProxyVersion: v1.20.11-eks-f17b81
+        kubeletVersion: v1.20.11-eks-f17b81
+        machineID: ec2c1d5346bd3d51de8f9c73b03944cf
+        operatingSystem: linux
+        osImage: Amazon Linux 2
+        systemUUID: ec2c1d53-46bd-3d51-de8f-9c73b03944cf
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: watched-gvrs-test-svc
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+spec:
+  selector:
+    watched-gvrs-policy: "matching"
+  ports:
+    - protocol: TCP
+      name: first
+      port: 80
+      targetPort: http
+    - protocol: TCP
+      name: second
+      port: 8080
+      targetPort: http

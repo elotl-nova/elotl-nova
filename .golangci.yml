@@ -1,0 +1,23 @@
+version: "2"
+run:
+  issues-exit-code: 1
+  tests: true
+output:
+  formats:
+    text:
+      path: stdout
+linters:
+  enable:
+    - copyloopvar
+    - cyclop
+    - gocritic
+    - makezero
+    - prealloc
+    - promlinter
+    - wastedassign
+  settings:
+    cyclop:
+      max-complexity: 15
+formatters:
+  enable:
+    - goimports

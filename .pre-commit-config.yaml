@@ -1,0 +1,9 @@
+# Optional local hooks, run by https://pre-commit.com:
+#   pip install pre-commit && pre-commit install
+# CI runs the same secret scan (make scan-secrets) on every pull request,
+# with the same gitleaks version and .gitleaks.toml allowlists.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks

@@ -1,0 +1,17 @@
+# Places every resource labeled nova-policy=truss onto ${TARGET_CLUSTER}.
+# Rendered with envsubst by run.sh; change the target with `./run.sh move <cluster>`.
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: truss-demo
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: ${TARGET_CLUSTER}
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          nova-policy: truss

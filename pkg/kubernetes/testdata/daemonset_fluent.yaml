@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluent-bit
+spec:
+  selector:
+      matchLabels:
+        name: fluent-bit # Label selector that determines which Pods belong to the DaemonSet
+  template:
+    metadata:
+      labels:
+        name: fluent-bit # Pod template's label selector
+    spec:
+      containers:
+      - name: fluent-bit
+        image: fluent/fluent-bit:4.2.0
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1G
+          requests:
+            cpu: 100m
+            memory: 200Mi

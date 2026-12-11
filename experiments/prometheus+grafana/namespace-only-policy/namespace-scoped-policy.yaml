@@ -1,0 +1,19 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: prom-policy
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In 
+        values:
+          - monitoring
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: ${NOVA_WORKLOAD_CLUSTER_1}
+
+  # matches all resources irrespective of their labels
+  resourceSelectors:
+    labelSelectors:
+      - matchExpressions: []

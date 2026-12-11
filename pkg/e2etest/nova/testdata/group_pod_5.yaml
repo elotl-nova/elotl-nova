@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reschedule-pod-5
+  namespace: default
+  labels:
+    rescheduleTestGroup2: "true"
+    test: "ReschedulingOnInsufficientResourcesForPod"
+spec:
+  containers:
+    - name: reschedule-pod-5
+      image: busybox:stable
+      command: ["sleep"]
+      args: ["inf"]
+

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: watched-gvrs-test-cr
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+spec:
+  serviceAccountName: watched-gvrs-test-sa
+  volumes:
+    - name: task-pv-storage
+      persistentVolumeClaim:
+        claimName: task-pv-claim
+  containers:
+    - name: task-pv-container
+      image: nginx:stable
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - mountPath: "/usr/share/nginx/html"
+          name: task-pv-storage
+      envFrom:
+        - configMapRef:
+            name: watched-gvrs-cm
+        - secretRef:
+            name: watched-gvrs-test-secret

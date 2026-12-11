@@ -1,0 +1,37 @@
+name: 'Setup Docker Images Cache'
+description: 'Cache Docker images for faster E2E test execution'
+inputs:
+  cache-key-suffix:
+    description: 'Optional suffix to add to cache keys for uniqueness'
+    required: false
+    default: ''
+outputs:
+  cache-hit:
+    description: 'Whether the cache was hit'
+    value: ${{ steps.cache-docker-images.outputs.cache-hit }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache docker images
+      id: cache-docker-images
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      env:
+        cache-name: cache-docker-images
+      with:
+        path: /tmp/images-cache
+        key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('pkg/e2etest/nova/testdata') }}${{ inputs.cache-key-suffix }}
+        restore-keys: |
+          ${{ runner.os }}-build-${{ env.cache-name }}-${{ inputs.cache-key-suffix }}
+          ${{ runner.os }}-build-${{ inputs.cache-key-suffix }}
+
+    - name: Pull docker images
+      if: ${{ steps.cache-docker-images.outputs.cache-hit != 'true' }}
+      continue-on-error: true
+      shell: bash
+      run: |
+        ./systest/nova/pull_images_and_save.sh
+
+    - name: Load docker images
+      shell: bash
+      run: |
+        ./systest/nova/load_cached_images.sh

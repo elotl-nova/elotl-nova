@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod
+  namespace: default
+  labels:
+    ray.io/cluster: test-cluster
+    ray.io/node-type: worker
+spec:
+  containers:
+  - name: test-container
+    image: nginx
+    resources:
+      requests:
+        cpu: "100"
+        memory: "1Gi"
+status:
+  phase: Running
+  conditions:
+  - type: PodScheduled
+    status: "False"
+    reason: Unschedulable
+    message: "0/1 nodes are available: 1 node(s) were unschedulable."
+    lastTransitionTime: "2022-09-09T12:04:44Z"

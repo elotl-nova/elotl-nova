@@ -1,0 +1,239 @@
+apiVersion: v1
+items:
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:10Z"
+      labels:
+        component: apiserver
+        provider: kubernetes
+      name: kubernetes
+      namespace: default
+      resourceVersion: "223"
+      uid: 0fbbde77-7d29-4e43-9b88-75e076e1dedb
+    spec:
+      clusterIP: 172.20.0.1
+      clusterIPs:
+        - 172.20.0.1
+      ports:
+        - name: https
+          port: 443
+          protocol: TCP
+          targetPort: 443
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2021-12-13T23:27:56Z"
+      labels:
+        app: nginx
+      name: nginx
+      namespace: default
+      resourceVersion: "4378033"
+      uid: 54e1c5ad-bcad-4502-a960-a0841a758ea4
+    spec:
+      clusterIP: 172.20.124.97
+      clusterIPs:
+        - 172.20.124.97
+      ports:
+        - name: http
+          port: 80
+          protocol: TCP
+          targetPort: 80
+      selector:
+        app: nginx
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2022-02-17T20:32:32Z"
+      finalizers:
+        - service.kubernetes.io/load-balancer-cleanup
+      labels:
+        component: apiserver
+      name: apiserver
+      namespace: demo
+      resourceVersion: "21231235"
+      uid: 2128ba58-e749-4400-8726-9cd56380cb52
+    spec:
+      clusterIP: 172.20.7.17
+      clusterIPs:
+        - 172.20.7.17
+      externalTrafficPolicy: Cluster
+      ports:
+        - name: apiserver
+          nodePort: 32684
+          port: 443
+          protocol: TCP
+          targetPort: 6443
+      selector:
+        component: apiserver
+      sessionAffinity: None
+      type: LoadBalancer
+    status:
+      loadBalancer:
+        ingress:
+          - hostname: a2128ba58e749440087269cd56380cb5-1059779832.us-east-1.elb.amazonaws.com
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2022-02-17T20:32:44Z"
+      labels:
+        app: etcd
+      name: etcd
+      namespace: demo
+      resourceVersion: "21231287"
+      uid: 335d7adc-a9bc-46ad-b13c-5c53367c2fcd
+    spec:
+      clusterIP: None
+      clusterIPs:
+        - None
+      ports:
+        - name: client
+          port: 2379
+          protocol: TCP
+          targetPort: 2379
+        - name: peer
+          port: 2380
+          protocol: TCP
+          targetPort: 2380
+      selector:
+        app: etcd
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2022-02-17T20:32:43Z"
+      labels:
+        app: etcd
+      name: etcd-client
+      namespace: demo
+      resourceVersion: "21231283"
+      uid: 0c0635ad-08c0-46dc-9c60-15d46b658633
+    spec:
+      clusterIP: 172.20.76.50
+      clusterIPs:
+        - 172.20.76.50
+      ports:
+        - name: etcd-client
+          port: 2379
+          protocol: TCP
+          targetPort: 2379
+      selector:
+        app: etcd
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-metrics
+      namespace: karpenter
+      resourceVersion: "16697575"
+      uid: 561c9c07-6607-4f7e-a9f4-72a8655f8164
+    spec:
+      clusterIP: 172.20.100.65
+      clusterIPs:
+        - 172.20.100.65
+      ports:
+        - name: metrics
+          port: 8080
+          protocol: TCP
+          targetPort: metrics
+      selector:
+        karpenter: controller
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-webhook
+      namespace: karpenter
+      resourceVersion: "16697573"
+      uid: 8242919a-f533-4bce-979e-d1af40359d30
+    spec:
+      clusterIP: 172.20.137.44
+      clusterIPs:
+        - 172.20.137.44
+      ports:
+        - port: 443
+          protocol: TCP
+          targetPort: webhook
+      selector:
+        karpenter: webhook
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: kube-dns
+        k8s-app: kube-dns
+        kubernetes.io/cluster-service: "true"
+        kubernetes.io/name: CoreDNS
+      name: kube-dns
+      namespace: kube-system
+      resourceVersion: "249"
+      uid: b479bd47-71ee-4114-9ccb-7fc71b31db5d
+    spec:
+      clusterIP: 172.20.0.10
+      clusterIPs:
+        - 172.20.0.10
+      ports:
+        - name: dns
+          port: 53
+          protocol: UDP
+          targetPort: 53
+        - name: dns-tcp
+          port: 53
+          protocol: TCP
+          targetPort: 53
+      selector:
+        k8s-app: kube-dns
+      sessionAffinity: None
+      type: ClusterIP
+    status:
+      loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

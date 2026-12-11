@@ -1,0 +1,9 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: ReceivedAlert
+metadata:
+  name: high-cpu-usage-alert
+spec:
+  labels:
+    severity: high
+    alertname: high-cpu-usage
+    category: resource-usage

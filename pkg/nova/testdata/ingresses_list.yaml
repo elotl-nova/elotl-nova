@@ -1,0 +1,155 @@
+apiVersion: v1
+items:
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      creationTimestamp: "2022-02-18T07:05:51Z"
+      generation: 1
+      name: name-virtual-host-ingress
+      namespace: default
+      resourceVersion: "21415772"
+      uid: 85a90fc1-edc8-4f34-9918-6a505a59cdc8
+    spec:
+      rules:
+        - host: foo.bar.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service1
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+        - host: bar.foo.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service2
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+    status:
+      loadBalancer: {}
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      creationTimestamp: "2022-02-18T07:06:16Z"
+      generation: 1
+      name: name-virtual-host-ingress-no-third-host
+      namespace: default
+      resourceVersion: "21415898"
+      uid: ff75a30f-3184-4da9-a499-3bfc175ab809
+    spec:
+      rules:
+        - host: first.bar.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service1
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+        - host: second.bar.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service2
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+        - http:
+            paths:
+              - backend:
+                  service:
+                    name: service3
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+    status:
+      loadBalancer: {}
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      creationTimestamp: "2022-02-18T07:05:30Z"
+      generation: 1
+      name: simple-fanout-example
+      namespace: default
+      resourceVersion: "21415669"
+      uid: 0cad5177-2628-442f-b8cd-3d317141a390
+    spec:
+      rules:
+        - host: foo.bar.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service1
+                    port:
+                      number: 4200
+                path: /foo
+                pathType: Prefix
+              - backend:
+                  service:
+                    name: service2
+                    port:
+                      number: 8080
+                path: /bar
+                pathType: Prefix
+    status:
+      loadBalancer: {}
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      creationTimestamp: "2022-02-18T07:05:08Z"
+      generation: 1
+      name: test-ingress
+      namespace: default
+      resourceVersion: "21415563"
+      uid: e39ca993-064a-4890-8401-26de9ae44a97
+    spec:
+      defaultBackend:
+        service:
+          name: test
+          port:
+            number: 80
+    status:
+      loadBalancer: {}
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      creationTimestamp: "2022-02-18T07:06:45Z"
+      generation: 1
+      name: tls-example-ingress
+      namespace: default
+      resourceVersion: "21416038"
+      uid: c5cb768b-c361-4e38-9dec-e1f8a9d9362c
+    spec:
+      rules:
+        - host: https-example.foo.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: service1
+                    port:
+                      number: 80
+                path: /
+                pathType: Prefix
+      tls:
+        - hosts:
+            - https-example.foo.com
+          secretName: testsecret-tls
+    status:
+      loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

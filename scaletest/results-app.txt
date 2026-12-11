@@ -1,0 +1,44 @@
+10 vclusters/agents
+
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-2knkr                43m          304Mi
+etcd-0                                    21m          77Mi
+kube-controller-manager-6fb88d7c6-tvxvc   5m           36Mi
+nova-scheduler-65db7cf78c-cbtq8           4m           67Mi
+                                          ________     ________
+                                          71m          486Mi
+
+20 vclusters/agents
+
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-jts2v                86m          346Mi
+etcd-0                                    35m          100Mi
+kube-controller-manager-6fb88d7c6-hq55j   7m           48Mi
+nova-scheduler-65db7cf78c-8x2hp           8m           93Mi
+                                          ________     ________
+                                          134m         588Mi
+
+100 vclusters/agents
+
+kubectl top pod -n elotl --sum=true
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-2knkr                123m         419Mi
+etcd-0                                    40m          136Mi
+kube-controller-manager-6fb88d7c6-tvxvc   10m          73Mi
+nova-scheduler-65db7cf78c-cbtq8           47m          275Mi
+                                          ________     ________
+                                          218m         905Mi
+
+100 vclusters/agents 
+
+kubectl top pod -n elotl --sum=true
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-7mvzw                348m         551Mi
+etcd-0                                    60m          220Mi
+kube-controller-manager-6fb88d7c6-bb9vg   12m          85Mi
+nova-scheduler-65db7cf78c-vnvfw           139m         242Mi
+                                          ________     ________
+                                          557m         1100Mi
+
+500 vclusters/agents
+

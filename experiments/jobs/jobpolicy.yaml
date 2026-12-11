@@ -1,0 +1,14 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: nginx-policy
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: app
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          app: nginx

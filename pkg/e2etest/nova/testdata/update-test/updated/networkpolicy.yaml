@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: watched-gvrs-test-svc
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress

@@ -1,0 +1,79 @@
+name: Lint and Unit Test
+
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+
+# This will cancel all in Lint and Unit Test workflows for given branch/tag
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+          fetch-tags: true
+      - uses: ./.github/actions/setup-go-build
+
+      - name: Check k8s versions are in sync with k8s-versions.env
+        run: make check-k8s-versions
+
+      - run: make pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: latest
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+          fetch-tags: true
+      - uses: ./.github/actions/setup-go-build
+
+      - name: Build
+        run: make all
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+          fetch-tags: true
+      - uses: ./.github/actions/setup-go-build
+
+      - name: Test
+        run: make test
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Scan for secrets (gitleaks)
+        run: make scan-secrets
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the chart bundles' version comes from `git describe`, which needs tags
+          fetch-depth: '0'
+          fetch-tags: true
+      - uses: ./.github/actions/setup-go-build
+      - name: Check dependency licenses and NOTICE
+        run: make check-licenses

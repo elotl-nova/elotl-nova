@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-group-4-cm
+  namespace: default
+  labels:
+    groupingFeatureTest2: "true"
+    test: "ScheduleDependentObjectsWithoutClusterAssigned"
+data:
+  FOO: BAR
+  FOO2: BAR3

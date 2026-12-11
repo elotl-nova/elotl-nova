@@ -1,0 +1,18 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: alert-analysis-plan
+spec:
+  alertLabels:
+    severity: high
+    alertname: resource-usage
+  steps:
+    - type: job
+      title: "Analyze Resource Usage Alert"
+      job:
+        template:
+          spec:
+            containers:
+            - name: alert-analyzer
+              image: alert-analyzer/image
+            restartPolicy: Never

@@ -1,0 +1,15 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: yb-policy
+  namespace: yb-demo
+spec:
+  groupBy:
+    labelKey: app.kubernetes.io/name
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kind-workload-1
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          app.kubernetes.io/name: yb-demo

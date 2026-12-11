@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: test-job
+  namespace: default
+  labels:
+    app: rollouts-demo
+    test: spread-policy
+spec:
+  selector:
+    matchLabels:
+      job-name: test-job
+  parallelism: 5
+  template:
+    metadata:
+      labels:
+        job-name: test-job
+    spec:
+      containers:
+        - name: load-tester
+          image: nginx:stable
+          command: [sh, -xec]
+          args:
+            - |
+              sleep 30
+              echo "completed"
+      restartPolicy: Never
+  backoffLimit: 0

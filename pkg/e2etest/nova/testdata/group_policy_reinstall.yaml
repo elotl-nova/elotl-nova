@@ -1,0 +1,18 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: test-schedule-policy-worker1
+spec:
+  namespaceSelector:
+    matchExpressions:
+    - key: kubernetes.io/metadata.name
+      operator: Exists
+  groupBy:
+    labelKey: reinstallGroupTest
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kind-workload-1
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          reinstallGroupTest: "true"

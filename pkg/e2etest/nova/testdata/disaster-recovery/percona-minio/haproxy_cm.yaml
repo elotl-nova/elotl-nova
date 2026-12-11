@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  haproxy.cfg: "defaults\n  mode tcp\n  timeout connect 5000ms\n  timeout client 50000ms\n\
+    \  timeout server 50000ms\n\nfrontend fe_main\n  bind *:5432\n  default_backend\
+    \ be_db_1\n\nbackend be_db_1\n  server db1 address1:1111 check\n\n"
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  labels:
+    cluster: cluster-ha-proxy
+  name: haproxy-config
+  namespace: default
+---

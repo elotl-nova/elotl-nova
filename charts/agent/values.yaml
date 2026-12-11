@@ -1,0 +1,118 @@
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Name of the workload cluster this agent represents
+clusterName: ""
+
+# pprof/net-http debug server address, e.g. "0.0.0.0:6061".
+pprofAddr: ""
+
+# Namespace for the Nova control plane that this agent connects to
+controlPlaneNamespace: ""  # Defaults to the chart's namespace
+
+image:
+  # Default for a chart used straight from this repo; keep it in line with
+  # NOVA_IMAGE_REGISTRY in the Makefile. Release packages and novactl set it.
+  repository: elotl/nova-agent
+  tag: ""  # Defaults to appVersion
+  pullPolicy: Always
+
+imagePullSecrets:
+  # Set to true to create the docker registry secret
+  create: true
+  name: elotl
+  registry: docker.io
+  # username and password are baked in by the packaging script
+  username: ""
+  password: ""
+
+serviceAccount:
+  name: nova-agent
+
+# Control plane kubeconfig secret configuration
+controlPlaneKubeconfig:
+  # Set to true to create the secret from the provided data
+  create: true
+  # Name of the secret (used whether created or pre-existing)
+  secretName: nova-cluster-init-kubeconfig
+  # Base64-encoded kubeconfig file content
+  # Retrieve it with:
+  #   kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get secret -n ${NOVA_NAMESPACE} nova-cluster-init-kubeconfig -o jsonpath='{.data.kubeconfig}'
+  kubeconfig: ""
+
+# Extra agent command-line arguments
+extraArgs: []
+
+# Log verbosity level
+logVerbosity: 2
+
+# Comma-separated list of namespaces to actively exclude
+namespacesExcludeActive: ""
+
+# Enable Nova agent to apply scheduled workloads to this cluster.
+# Set to false when an external system (e.g. Run.AI) is responsible for placement.
+orchestrationEnabled: true
+
+# Enable Nova agent to trigger rescheduling when workloads have insufficient resources.
+# Set to false when the external placement system cannot handle cross-cluster migration.
+reschedulingEnabled: true
+
+# Minimum age of a schedule group before the agent triggers its rescheduling.
+rescheduleInitialDelay: "90s"
+
+# If true, Nova agent will add runtimeClassName:nvidia into any workload podSpec placed
+# on this agent's workload cluster that is configured to require NVIDIA GPU resources.
+addNvidiaRuntimeClass: false
+
+# Maximum sustained queries per second to the Kubernetes API server.
+kubeAPIQPS: 40
+
+# Maximum burst of queries to the Kubernetes API server.
+kubeAPIBurst: 60
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "64Mi"
+    ephemeral-storage: "1Mi"
+  limits:
+    cpu: "500m"
+    memory: "500Mi"
+    ephemeral-storage: "64Mi"
+
+securityContext:
+  pod:
+    runAsUser: 10001
+    runAsGroup: 10001
+    runAsNonRoot: true
+    fsGroup: 10001
+  container:
+    readOnlyRootFilesystem: true
+
+# Additional pod annotations
+podAnnotations: {}
+
+# Additional labels for all resources
+commonLabels: {}
+
+# Node selector for the agent pod
+nodeSelector: {}
+
+# Tolerations for the agent pod
+tolerations: []
+
+# Affinity rules for the agent pod
+affinity: {}

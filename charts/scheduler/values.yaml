@@ -1,0 +1,292 @@
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Default values for nova-scheduler etcd chart
+
+etcd:
+  replicaCount: 1
+
+  # TLS certificates configuration
+  certs:
+    # Auto-generate certificates using a pre-hook Job when true
+    # When false, provide certificates via existingSecret
+    generate: true
+    # Kubernetes secret name containing certificates (used when generate: false)
+    # Secret should contain: ca.crt, server.crt, server.key, apiserver-etcd-client.crt, apiserver-etcd-client.key
+    existingSecret: ""
+
+  image:
+    repository: registry.k8s.io/etcd
+    tag: "3.6.10-0"
+    pullPolicy: Always
+
+  persistence:
+    enabled: true
+    size: 50Gi
+    storageClass: ""
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  securityContext:
+    pod:
+      runAsUser: 0
+      runAsGroup: 0
+      runAsNonRoot: false
+      fsGroup: 0
+    container:
+      readOnlyRootFilesystem: false
+
+  livenessProbe:
+    failureThreshold: 5
+    initialDelaySeconds: 120
+    periodSeconds: 5
+    successThreshold: 1
+    timeoutSeconds: 15
+
+  service:
+    type: ClusterIP
+
+# Additional labels for all resources
+commonLabels: {}
+
+# Scheduling exclusions ConfigMap (`nova-scheduling-exclusions`).
+# Each list becomes a line in the ConfigMap data and is consumed by the
+# scheduler via parseConfigMapValue; pass filepath.Match-style patterns
+# (e.g. `kube-*`, `Namespace/system:*`) and label selectors.
+schedulingExclusions:
+  create: true
+  namespaces:
+    - kube-*
+    - elotl-cluster-*
+    - elotl-nova-status-merges
+  clusterScoped:
+    - Namespace/kube-*
+    - Namespace/default
+    - Namespace/elotl-cluster-*
+    - Namespace/elotl-nova-status-merges
+    - ClusterRole/system:*
+    - ClusterRole/cluster-admin
+    - ClusterRoleBinding/system:*
+    - ClusterRoleBinding/cluster-admin
+    - ClusterRoleBinding/nova:*
+    - Node/*
+    - PriorityClass/system-*
+    - CustomResourceDefinition/clusters.cluster.elotl.co
+    - CustomResourceDefinition/receivedalerts.recovery.elotl.co
+    - CustomResourceDefinition/recoveryplans.recovery.elotl.co
+    - CustomResourceDefinition/recoveryruns.recovery.elotl.co
+    - CustomResourceDefinition/schedulegroups.policy.elotl.co
+    - CustomResourceDefinition/schedulepolicies.policy.elotl.co
+  labels:
+    - kubernetes.io/bootstrapping=rbac-defaults
+    - nova.elotl.co/system-resource-managed-by-nova=true
+
+# Shared service cluster IP range used by apiserver and controller-manager
+serviceClusterIPRange: "10.96.0.0/16"
+
+scheduler:
+  enabled: true
+  # pprof/net-http debug server address, e.g. "0.0.0.0:6060".
+  pprofAddr: ""
+  image:
+    # Default for a chart used straight from this repo; keep it in line with
+    # NOVA_IMAGE_REGISTRY in the Makefile. Release packages and novactl set it.
+    repository: elotl/nova-scheduler
+    tag: ""  # Defaults to appVersion
+    pullPolicy: Always
+  agent:
+    image:
+      repository: ""
+      tag: ""
+      pullPolicy: Always
+  # Minimum age of a schedule group before JIT-installed Nova agents trigger
+  # its rescheduling.
+  rescheduleInitialDelay: "90s"
+  createCRDs: true
+  # Maximum sustained queries per second to the Kubernetes API server.
+  kubeAPIQPS: 60
+  # Maximum burst of queries to the Kubernetes API server.
+  kubeAPIBurst: 90
+  # Add the Luna management label (elotl-luna: "true") to all scheduled object pod configurations.
+  # Luna is an optional cluster autoscaler; the label has no effect in clusters that do not run Luna.
+  lunaManagementEnabled: false
+  # Enable nova capacity-based group placement to use capacity from more than one cluster.
+  multiClusterCapacity: false
+  # Do not relocate a capacity-based group from its current cluster solely to get more resources.
+  skipCapacityRelocate: false
+  # For capacity-based group placement with a single target cluster candidate, check that
+  # cluster for sufficient resources.
+  checkSingleClusterCapacity: false
+  # How long capacity-based group placement reserves a newly placed group's resources on its target
+  # cluster(s), so groups placed before the cluster's agent reports the resulting usage do not
+  # over-commit it. It must be a duration with a unit; "0s" disables reservations. It covers an
+  # agent reporting window plus margin, so raise it if a workload cluster's agent takes longer than
+  # "90s" to report the placed pods.
+  capacityReservationTTL: "90s"
+  # DRA device classes whose requests capacity-based placement treats as satisfied. Nova only checks
+  # capacity for gpu.nvidia.com and mig.nvidia.com (NVIDIA ComputeDomain classes are always accepted);
+  # requests for any other device class make a workload unplaceable unless listed here. "*" accepts
+  # every device class, and also claims and claim templates missing from the control plane.
+  draIgnoredDeviceClasses: []
+  # Kubernetes Workload-Aware Scheduling (Workload and PodGroup objects, gang scheduling) on the Nova control plane.
+  # When enabled, the control plane's kube-apiserver serves the scheduling.k8s.io Workload and PodGroup APIs, so they
+  # can be placed through Nova, and its kube-controller-manager runs podgroup-protection-controller, without which a
+  # PodGroup, and its namespace, can never be deleted. Workload clusters need the same feature gates and runtime config,
+  # on their kube-scheduler too; Nova places a gang only on a cluster whose agent reports support.
+  workloadAwareScheduling:
+    enabled: false
+    # Minimum Kubernetes version of the control plane's kube-apiserver and kube-controller-manager when enabled:
+    # apiserver.image.tag and controllerManager.image.tag are raised to it if older, never lowered. It must be v1.37
+    # or later, where the APIs are beta.
+    minKubernetesVersion: "v1.37.0"
+    # Feature gates of the control plane's kube-apiserver and kube-controller-manager when enabled. Add alpha gates
+    # here, such as TopologyAwareWorkloadScheduling or WorkloadWithJob, to try them.
+    featureGates: "GenericWorkload=true"
+    # Runtime config of the control plane's kube-apiserver when enabled.
+    runtimeConfig: "scheduling.k8s.io/v1beta1=true"
+  jit:
+    enterStandbyEnable: ""
+    enterStandbySecs: ""
+    deleteStandbyCluster: ""
+    createClusterIfNeeded: ""
+    maxCreatedClusters: ""
+    # Address the scheduler pods use to reach the nova-jit-helper on the
+    # Kind host (e.g. "host.docker.internal" on Docker Desktop, the docker
+    # bridge address on Linux). KIND_HOST_ADDRESS is only set on the
+    # scheduler when this is non-empty, so installs that do not use the JIT
+    # Kind path do not get the variable at all.
+    kindHostAddress: ""
+    # Name of an existing Secret holding the nova-jit-helper bearer token, when
+    # the JIT Kind path is used. Provisioned by the operator, e.g.:
+    #   kubectl create secret generic nova-jit-helper-token \
+    #     --from-literal=token='<token-also-given-to-nova-jit-helper>'
+    helperAuthTokenExistingSecret: ""
+    helperAuthTokenSecretKey: "token"
+  alertWebhook:
+    # Name of an existing Secret holding the bearer token Alertmanager must
+    # present when POSTing to the /alert-webhook endpoint. The key's value
+    # becomes the nova-scheduler's ALERT_WEBHOOK_AUTH_TOKEN environment
+    # variable. Provisioned by the operator, e.g.:
+    #   kubectl create secret generic nova-alert-webhook-token \
+    #     --from-literal=token='<same token as the Alertmanager receiver>'
+    # When unset, the variable is not injected and /alert-webhook rejects
+    # every request. When set, the Secret and key must exist before the
+    # scheduler pod starts; a missing Secret or key fails pod startup
+    # (CreateContainerConfigError) so the misconfiguration is loud instead
+    # of silently disabling alert ingestion.
+    authTokenExistingSecret: ""
+    authTokenSecretKey: "token"
+  cloud:
+    awsAccessKeyId: ""
+    awsSecretAccessKey: ""
+    gceAccessKey: ""
+    gcpProjectId: ""
+    gcpAccessKey: ""
+    gcpSecretName: "nova-scheduler-access-key"
+    azureClientId: ""
+    azureClientSecret: ""
+    azureTenantId: ""
+  # API server endpoint patch for nodePort/kind deployments
+  apiserverEndpointPatch: ""
+
+apiserver:
+  # List of IP addresses to add to API server certificate SANs
+  ipEndpoints: []
+  # List of DNS names to add to API server certificate SANs
+  dnsEndpoints: []
+  replicaCount: 1
+  image:
+    repository: registry.k8s.io/kube-apiserver
+    tag: "v1.36.4"
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+      ephemeral-storage: 1Mi
+    limits:
+      cpu: 500m
+      memory: 4Gi
+      ephemeral-storage: 1Gi
+  livenessProbe:
+    failureThreshold: 8
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    successThreshold: 1
+    timeoutSeconds: 15
+  readinessProbe:
+    failureThreshold: 3
+    periodSeconds: 1
+    successThreshold: 1
+    timeoutSeconds: 15
+  logLevel: 3
+  service:
+    type: LoadBalancer
+    # nodePort is optional. When set, specifies the nodePort for the apiserver service.
+    nodePort: ""
+    labels: {}
+    annotations: {}
+
+# Docker registry credentials for pulling images
+imagePullSecret:
+  create: true
+  name: elotl
+  registry: docker.io
+  # username and password are baked in by the packaging script
+  username: ""
+  password: ""
+
+# Image used by init containers that wait for a dependency component
+# (e.g. the apiserver) to be ready. Requires /bin/sh and nc.
+initWaiter:
+  image:
+    repository: busybox
+    tag: "1.38"
+    pullPolicy: IfNotPresent
+
+# Image used by chart hook jobs (cert generation, cleanup) that need kubectl.
+kubectl:
+  image:
+    repository: alpine/kubectl
+    tag: "1.36.4"
+    pullPolicy: Always
+
+controllerManager:
+  replicaCount: 1
+  image:
+    repository: registry.k8s.io/kube-controller-manager
+    tag: "v1.36.4"
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+      ephemeral-storage: 1Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+      ephemeral-storage: 1Gi
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 1
+  controllers: "garbagecollector,namespace,serviceaccount-token,ttl-after-finished"
+  logLevel: 2

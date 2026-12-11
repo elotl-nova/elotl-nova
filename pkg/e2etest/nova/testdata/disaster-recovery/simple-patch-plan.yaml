@@ -1,0 +1,20 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: increase-disk-space-plan
+spec:
+  alertLabels:
+    severity: warning
+  steps:
+    - type: patch
+      title: "Increase Disk Space on PVC"
+      patch:
+        apiVersion: v1
+        resource: "persistentvolumeclaims"
+        namespace: default
+        name: example-pvc
+        override:
+          fieldPath: spec.resources.requests.storage
+          value:
+            raw: "10Gi"
+        patchType: application/merge-patch+json

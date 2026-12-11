@@ -1,0 +1,10 @@
+apiVersion: v2
+name: nova-agent
+description: Policy-driven Cloud-agnostic Fleet Agent for Kubernetes Clusters
+type: application
+version: "$NOVA_VERSION"
+appVersion: "$NOVA_VERSION"
+maintainers:
+  - name: Elotl Inc.
+    email: support@elotl.co
+    url: "https://www.elotl.co"

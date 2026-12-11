@@ -1,0 +1,45 @@
+name: E2E Kind trigger
+on:
+    issue_comment:
+        types: [created]
+
+permissions:
+  issues: write
+  pull-requests: write
+  contents: read
+
+jobs:
+    trigger:
+        if: ${{ github.event.issue.pull_request && github.event.comment.body == '/test kind' }}
+        runs-on: ubuntu-latest
+        outputs:
+            ref: ${{ steps.trigger.outputs.pr-ref }}
+            triggered: ${{ steps.trigger.outputs.triggered }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: ./.github/actions/comment-trigger
+              id: trigger
+              with:
+                trigger-phrase: 'test kind'
+                github-token: ${{ secrets.GITHUB_TOKEN }}
+    call_e2e_kind:
+        if: ${{ needs.trigger.outputs.triggered == 'true' }}
+        needs: [trigger]
+        uses: ./.github/workflows/e2e_kind.yaml
+        with:
+            ref: ${{ needs.trigger.outputs.ref }}
+        secrets: inherit
+    post_result_to_pr:
+        if: ${{ always() && needs.trigger.outputs.triggered == 'true' }}
+        needs: ["trigger", "call_e2e_kind"]
+        permissions:
+            pull-requests: write
+        runs-on: ubuntu-latest
+        steps:
+          - uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
+            with:
+                issue: ${{ github.event.issue.number }}
+                allow-repeats: true
+                message: |
+                    Kind: ${{ needs.call_e2e_kind.result }}
+                    [${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})

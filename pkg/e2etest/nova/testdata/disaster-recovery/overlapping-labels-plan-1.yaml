@@ -1,0 +1,20 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: resource-usage-plan
+spec:
+  alertLabels:
+    severity: high
+  steps:
+    - type: patch
+      title: "Update ConfigMap for Resource Usage"
+      patch:
+        apiVersion: v1
+        resource: "configmaps"
+        namespace: default
+        name: resource-config
+        override:
+          fieldPath: data.usage
+          value:
+            raw: "high"
+        patchType: application/merge-patch+json

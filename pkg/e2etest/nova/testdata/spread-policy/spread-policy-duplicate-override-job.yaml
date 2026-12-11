@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: test-job-spread
+  namespace: default
+  labels:
+    app: nginx-spread-3
+    test: spread-policy-3
+spec:
+  parallelism: 5
+  template:
+    spec:
+      containers:
+        - name: load-tester
+          image: nginx:stable
+          command: [sh, -xec]
+          args:
+            - |
+              sleep 30
+              echo "completed"
+      restartPolicy: Never
+  backoffLimit: 0

@@ -1,0 +1,20 @@
+**/site/
+
+node_modules/
+src/
+temp/
+
+# Ignore everything
+*
+!*/
+
+# But not these files and directories:
+!.gitignore
+!*.md
+!*.mdx
+!*/assets/*
+!README.md
+!Makefile
+!AdvancedTutorials/.minio-deploy.yaml
+!Tutorials/.minio-deploy.yaml
+!**/_category_.json

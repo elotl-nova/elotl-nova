@@ -1,0 +1,56 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: spread-group-policy-3
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: app
+  spreadConstraints:
+    spreadMode: Duplicate
+    topologyKey: kubernetes.io/metadata.name
+    overrides:
+      - topologyValue: kind-workload-1
+        resources:
+          - kind: Deployment
+            group: apps
+            version: v1
+            name: nginx-spread-3
+            namespace: default
+            override:
+              - fieldPath: spec.template.metadata.labels['istio-network']
+                value:
+                  staticValue: kind-workload-1
+          - kind: Namespace
+            group: ""
+            version: v1
+            name: nginx-spread-3
+            override:
+              - fieldPath: metadata.labels['istio-network']
+                value:
+                  staticValue: kind-workload-1
+      - topologyValue: kind-workload-2
+        resources:
+          - kind: Deployment
+            group: apps
+            version: v1
+            name: nginx-spread-3
+            namespace: default
+            override:
+              - fieldPath: "spec.template.metadata.labels['istio-network']"
+                value:
+                  staticValue: new-value
+          - kind: Namespace
+            version: v1
+            group: ""
+            name: nginx-spread-3
+            override:
+              - fieldPath: "metadata.labels['istio-network']"
+                value:
+                  staticValue: new-value
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          test: spread-policy-3

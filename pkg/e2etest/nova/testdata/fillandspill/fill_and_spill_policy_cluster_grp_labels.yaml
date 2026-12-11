@@ -1,0 +1,22 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: test-priority-policy-cluster-policy
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - default
+  orderedClusterSelector:
+    matchExpressions:
+      - key: env
+        operator: In
+        values:
+          - on-prem
+          - cloud
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          label: value

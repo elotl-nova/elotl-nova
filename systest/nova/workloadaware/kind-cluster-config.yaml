@@ -1,0 +1,11 @@
+# Extra top-level kind Cluster fields for Workload-Aware Scheduling, spliced into every kind cluster definition via
+# NOVA_KIND_EXTRA_CLUSTER_CONFIG (see try-nova-public-dir/scripts/setup_kind_cluster.sh.inc). kind passes the
+# feature gates to kube-apiserver, kube-controller-manager, kube-scheduler and kubelet, and the runtime config to
+# kube-apiserver.
+#
+# Only beta features are enabled. To try alpha ones, such as TopologyAwareWorkloadScheduling or WorkloadWithJob, point
+# WAS_KIND_CLUSTER_CONFIG at a copy of this file that adds them, and set WAS_FEATURE_GATES and WAS_RUNTIME_CONFIG to match.
+featureGates:
+  GenericWorkload: true
+runtimeConfig:
+  "scheduling.k8s.io/v1beta1": "true"

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nginx-sts-spread-3
+  namespace: default
+  labels:
+    app: nginx-sts-spread-3
+    test: spread-policy-3
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nginx-sts-spread-3
+  template:
+    metadata:
+      labels:
+        app: nginx-sts-spread-3
+        istio-network: placeholder
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+              name: web
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: www
+          emptyDir:
+            sizeLimit: 50Mi
+  serviceName: nginx-sts-spread-3

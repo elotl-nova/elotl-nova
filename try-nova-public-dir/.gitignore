@@ -1,0 +1,3 @@
+kubeconfig-*
+scripts/nova-installer-output/
+.idea/

@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: test-job
+  annotations:
+    nova.elotl.co/spread-onto: "kind-workload-1,kind-workload-2::Duplicate"
+  labels:
+    app: rollouts-demo
+    rollouts-pod-template-hash: analysis
+spec:
+  parallelism: 2
+  template:
+    spec:
+      containers:
+        - name: load-tester
+          image: argoproj/load-tester:latest
+          command: [sh, -xec]
+          args:
+            - |
+              sleep 30
+              echo "completed"
+      restartPolicy: Never
+  backoffLimit: 0

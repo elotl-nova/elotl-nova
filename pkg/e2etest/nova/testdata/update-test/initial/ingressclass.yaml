@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: watched-gvrs-test-ingclass
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+spec:
+  controller: example.com/ingress-controller
+  parameters:
+    apiGroup: k8s.example.com
+    kind: IngressParameters
+    name: external-lb

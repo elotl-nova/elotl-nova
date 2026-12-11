@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-deletion
+  namespace: default
+  labels:
+    schedule-group-label: schedule-policy-test-object-deletion
+spec:
+  containers:
+    - name: test-deletion
+      image: busybox:stable
+      command: ["sleep", "inf"]

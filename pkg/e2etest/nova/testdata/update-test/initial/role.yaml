@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: watched-gvrs-test-role
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+rules:
+  - apiGroups:
+      - ""
+    resourceNames:
+      - readablepod
+      - anotherpod
+    resources:
+      - pods
+    verbs:
+      - get

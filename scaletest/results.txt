@@ -1,0 +1,22 @@
+10 agents
+
+kubectl top pod -n elotl
+NAME                                      CPU(cores)   MEMORY(bytes)   
+apiserver-5897cc775d-fjtkw                46m          268Mi           
+etcd-0                                    29m          63Mi            
+kube-controller-manager-6fb88d7c6-bcs5f   6m           27Mi  
+
+100 agents
+
+kubectl top pod -n elotl --sum=true
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-fjtkw                78m          287Mi
+etcd-0                                    35m          71Mi
+kube-controller-manager-6fb88d7c6-bcs5f   7m           28Mi
+
+500 agents
+
+NAME                                      CPU(cores)   MEMORY(bytes)
+apiserver-5897cc775d-fjtkw                74m          312Mi
+etcd-0                                    37m          84Mi
+kube-controller-manager-6fb88d7c6-bcs5f   7m           36Mi

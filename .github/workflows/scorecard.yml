@@ -1,0 +1,81 @@
+# OpenSSF Scorecard: https://github.com/ossf/scorecard
+#
+# While the repo is private, results are only kept as a workflow artifact
+# (code scanning needs GitHub Code Security on private repos, and Scorecard
+# doesn't publish private results). Once the repo is public, the same
+# workflow also publishes to the Scorecard API (for the badge) and uploads
+# to the Security tab, with no changes needed.
+#
+# When publishing, Scorecard rejects results from workflows that break its
+# rules: https://github.com/ossf/scorecard-action#workflow-restrictions
+# In short: no top-level env or write permissions, and the analysis job
+# may only use the approved actions below (no run steps).
+#
+# Adapted from Luna's workflow (elotl/multi-cloud#3060, #3063).
+
+name: Scorecard supply-chain security
+
+on:
+  # For the Branch-Protection check. Only the default branch is supported.
+  branch_protection_rule:
+  # Keeps the Maintained check up to date.
+  schedule:
+    - cron: '15 14 * * 0'
+  push:
+    branches: [ main ]
+
+permissions: {}
+
+jobs:
+  visibility:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      public: ${{ steps.check.outputs.public }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: echo "public=$(gh api "repos/${REPO}" --jq '.private | not')" >> "$GITHUB_OUTPUT"
+
+  analysis:
+    needs: visibility
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write  # Upload SARIF to code scanning.
+      id-token: write  # Publish results to the Scorecard API.
+      contents: read  # Read the code of a private repository.
+      actions: read  # Read the workflow runs of a private repository.
+      # Also needed on a private repository, or listing commits fails with
+      # "Resource not accessible by integration".
+      issues: read
+      pull-requests: read
+      checks: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run analysis
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: ${{ needs.visibility.outputs.public == 'true' }}
+
+      - name: Upload artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: SARIF file
+          path: results.sarif
+          retention-days: 5
+
+      - name: Upload to code scanning
+        if: ${{ always() && needs.visibility.outputs.public == 'true' }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: results.sarif

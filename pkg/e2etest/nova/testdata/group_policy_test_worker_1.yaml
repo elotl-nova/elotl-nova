@@ -1,0 +1,14 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: reschedule-group-policy-1
+spec:
+  namespaceSelector:
+    kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: test
+  clusterSelector: {}
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          rescheduleTestGroup: "true"

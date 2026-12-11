@@ -1,0 +1,10 @@
+apiVersion: v2
+name: nova-scheduler
+description: Policy-driven Cloud-agnostic Fleet Manager for Kubernetes Clusters
+type: application
+version: "$NOVA_VERSION"
+appVersion: "$NOVA_VERSION"
+maintainers:
+  - name: Elotl Inc.
+    email: support@elotl.co
+    url: "https://www.elotl.co"

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-customer3
+  namespace: namespace-customer3
+  labels:
+    app: test-order
+spec:
+  containers:
+    - name: pod-customer3
+      image: busybox
+      command: ["sleep"]
+      args: ["inf"]

@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: watched-gvrs-test-cronjob
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+spec:
+  schedule: "*/1 * * * *"  # Run every minute
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: watched-gvrs-test-cronjob
+        spec:
+          containers:
+          - name:  watched-gvrs-test-example-container
+            image: busybox:stable
+            command: ["echo", "Hello again from the cron job!"]
+          restartPolicy: OnFailure

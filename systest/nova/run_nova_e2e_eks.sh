@@ -1,0 +1,84 @@
+#!/bin/bash
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+
+set -e
+set -o pipefail # keep go test's exit status when its output is piped to tee
+set -x
+
+timeout="$1"; shift
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+CLUSTER_NAME_PREFIX="e2e"
+REGION="eu-central-1"
+
+# Parse arguments
+while getopts c:r: opt; do
+  case $opt in
+  c)
+    CLUSTER_NAME_PREFIX=$OPTARG
+    ;;
+  r)
+    REGION=$OPTARG
+    ;;
+  *)
+    echo "Invalid flag $opt"
+    exit 1
+    ;;
+  esac
+done
+
+VERSION=$(git describe --dirty --tags --match "nova-v*" |  sed -e "s/^nova-//" )
+CP_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-cp"
+W1_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-w1"
+W2_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-w2"
+CP_NAME="${CLUSTER_NAME_PREFIX}-nova-cp"
+W1_NAME="${CLUSTER_NAME_PREFIX}-nova-w1"
+W2_NAME="${CLUSTER_NAME_PREFIX}-nova-w2"
+
+"${REPO_ROOT}/systest/nova/setup_e2e_test_eks.sh" -c "${CLUSTER_NAME_PREFIX}" -r "${REGION}"
+
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  # macOS
+  find "${REPO_ROOT}/pkg/e2etest/nova" -type f -exec sed -i '' "s/kind-workload-1/${W1_NAME}/g" {} +
+  find "${REPO_ROOT}/pkg/e2etest/nova" -type f -exec sed -i '' "s/kind-workload-2/${W2_NAME}/g" {} +
+else
+  # Linux
+  find "${REPO_ROOT}/pkg/e2etest/nova" -type f -exec sed -i "s/kind-workload-1/${W1_NAME}/g" {} +
+  find "${REPO_ROOT}/pkg/e2etest/nova" -type f -exec sed -i "s/kind-workload-2/${W2_NAME}/g" {} +
+fi
+
+TEST_LOG=$(mktemp)
+
+env \
+REPO_ROOT="${REPO_ROOT}" \
+CP_KUBECONFIG="${CP_KUBECONFIG}" \
+WORKLOAD_KUBECONFIG_1="${W1_KUBECONFIG}" \
+WORKLOAD_KUBECONFIG_2="${W2_KUBECONFIG}" \
+NOVA_KUBECONFIG="${HOME}/.nova/${CP_NAME}/nova-kubeconfig" \
+NOVA_E2E_WORKLOAD1_NAME="${W1_NAME}" \
+NOVA_E2E_WORKLOAD2_NAME="${W2_NAME}" \
+CLOUDPROVIDER_E2E_TEST="true" \
+  go test $timeout ./pkg/e2etest/nova -e2etest -e2e-existing-clusters -v $@ 2>&1 | tee "${TEST_LOG}"
+
+git checkout -- "${REPO_ROOT}/pkg/e2etest/nova/*"
+
+# Fail if no test ran, e.g. because a flag change made them all skip.
+if ! grep -q -- '--- PASS: Test' "${TEST_LOG}"; then
+  echo "ERROR: no e2e test passed; all selected tests were skipped" >&2
+  exit 1
+fi

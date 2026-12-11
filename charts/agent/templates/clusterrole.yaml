@@ -1,0 +1,68 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "nova-agent.fullname" . }}
+  labels:
+    {{- include "nova-agent.labels" . | nindent 4 }}
+rules:
+# Nova schedules arbitrary, dynamically-discovered resource kinds (see pkg/nova/watchedgvrs.go
+# and the ControllerFactory in pkg/nova/controller_factory.go), so the agent needs broad CRUD
+# access across API groups/resources rather than a fixed allow-list. This intentionally omits
+# "*" from the verb list so it can never match "bind", "escalate", or "impersonate" -- the
+# verbs the Kubernetes RBAC authorizer uses to gate privilege escalation via Role/ClusterRole
+# and RoleBinding/ClusterRoleBinding objects. The agent's own reconcile/apply logic never
+# issues those verbs, so this is not a functional restriction.
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+  - deletecollection
+# Scheduled workloads can legitimately bundle their own Role/ClusterRole/RoleBinding/
+# ClusterRoleBinding objects (e.g. a third-party operator's install manifest), including
+# ones with wildcard rules the agent's own rule above doesn't literally enumerate. The
+# Kubernetes RBAC authorizer's escalation check requires the literal "escalate" verb (on
+# roles/clusterroles) or "bind" verb (on rolebindings/clusterrolebindings) to create such
+# an object without already holding an identical wildcard rule -- enumerating verbs above
+# instead of "*" means that check now applies, so grant it back, but only for the two RBAC
+# resource kinds it actually gates, not for every other resource in the cluster.
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - roles
+  - clusterroles
+  verbs:
+  - escalate
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - rolebindings
+  - clusterrolebindings
+  verbs:
+  - bind
+# Deliberately no nonResourceURLs rule: the agent only talks to the Kubernetes API server
+# via ordinary resource endpoints (see docs/intro.md, "Agent and Control Plane Communication").

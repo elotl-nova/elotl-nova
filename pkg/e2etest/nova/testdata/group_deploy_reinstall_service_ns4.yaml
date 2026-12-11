@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-group-service
+  namespace: namespace4
+  labels:
+    reinstallGroupTest: "true"
+    test: "ReinstallDependentObjectsWithSingleClusterAssigned"
+spec:
+  type: LoadBalancer
+  selector:
+    app: nginx-group-1
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

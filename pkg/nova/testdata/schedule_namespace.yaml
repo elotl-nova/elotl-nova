@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  group: ""
+  kind: Namespace
+  manifest: eyJhcGlWZXJzaW9uIjoidjEiLCJraW5kIjoiTmFtZXNwYWNlIiwibWV0YWRhdGEiOnsiYW5ub3RhdGlvbnMiOnsia3ViZWN0bC5rdWJlcm5ldGVzLmlvL2xhc3QtYXBwbGllZC1jb25maWd1cmF0aW9uIjoie1wiYXBpVmVyc2lvblwiOlwidjFcIixcImtpbmRcIjpcIk5hbWVzcGFjZVwiLFwibWV0YWRhdGFcIjp7XCJhbm5vdGF0aW9uc1wiOnt9LFwibGFiZWxzXCI6e1wiYXBwXCI6XCJndWVzdGJvb2tcIn0sXCJuYW1lXCI6XCJndWVzdGJvb2tcIn19XG4ifSwibGFiZWxzIjp7ImFwcCI6Imd1ZXN0Ym9vayIsImt1YmVybmV0ZXMuaW8vbWV0YWRhdGEubmFtZSI6Imd1ZXN0Ym9vayIsIm5vdmEuZWxvdGwuY28vc2NoZWR1bGUiOiJ0cnVlIn0sIm5hbWUiOiJndWVzdGJvb2sifSwic3BlYyI6eyJmaW5hbGl6ZXJzIjpbImt1YmVybmV0ZXMiXX19Cg==
+  manifest-hash: 5382572de90137531e802fb653a147ec
+  matching-policy-id: 0a116629-14a8-42ae-915a-c2308fd834ee
+  matching-policy-name: app-guestbook
+  name: guestbook
+  namespace: ""
+  status: applied
+  version: v1
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2023-03-28T19:47:49Z"
+  finalizers:
+    - nova.elotl.co/agent
+  name: namespace-guestbook
+  namespace: elotl-cluster-d7f809ba4b789cce776dfb763f3de039
+#  resourceVersion: "3433"
+  uid: 0b5542df-6223-4f24-9cef-bb466e334758

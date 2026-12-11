@@ -1,0 +1,8 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: ReceivedAlert
+metadata:
+  name: complex-job-alert
+spec:
+  labels:
+    alertname: high-cpu-usage
+    severity: critical

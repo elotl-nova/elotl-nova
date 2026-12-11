@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: priority-resched-pod-4
+  namespace: default
+  labels:
+    rescheduleTestGroup: "true"
+    test: "ReschedulingOnPriorityChangeGrp"
+spec:
+  containers:
+    - name: priority-resched-pod-4
+      image: busybox:stable
+      command: ["sleep"]
+      args: ["inf"]
+

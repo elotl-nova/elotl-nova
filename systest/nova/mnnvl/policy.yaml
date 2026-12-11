@@ -1,0 +1,25 @@
+# Group every object labeled mnnvl-sim=yes in the mnnvl-demo namespace by its mnnvl-group label, and place
+# each group on ONE workload cluster chosen by available capacity, preferring workload-2 first. Preferring
+# workload-2 (which only has cliques of up to 2 nodes) means a 3-replica clique workload only lands on
+# workload-1 if Nova's clique check correctly rejects workload-2, even though workload-2 has 3 nodes in total.
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: mnnvl-policy
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: mnnvl-demo
+  groupBy:
+    labelKey: mnnvl-group
+  orderedClusterSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - ${NOVA_CLUSTER_2}
+          - ${NOVA_CLUSTER_1}
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          mnnvl-sim: "yes"

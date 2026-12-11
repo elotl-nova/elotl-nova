@@ -1,0 +1,121 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+{{/*
+Post-delete hook: cleans up the apiserver LoadBalancer service and
+cert secrets that were created by pre-install hooks. These resources
+survive helm uninstall because they are hook-created, not tracked by
+the helm release.
+*/}}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cleanup-hooks
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-delete
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cleanup-hooks
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-delete
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+rules:
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["delete"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cleanup-hooks
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-delete
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cleanup-hooks
+subjects:
+- kind: ServiceAccount
+  name: cleanup-hooks
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cleanup-hooks
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-delete
+    "helm.sh/hook-weight": "-1"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    kube-score/ignore: pod-networkpolicy, container-security-context-user-group-id
+spec:
+  template:
+    spec:
+      serviceAccountName: cleanup-hooks
+      restartPolicy: Never
+      containers:
+      - name: cleanup
+        image: "{{ .Values.kubectl.image.repository }}:{{ .Values.kubectl.image.tag }}"
+        imagePullPolicy: {{ .Values.kubectl.image.pullPolicy }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - /bin/sh
+        - -c
+        - |
+          set -e
+          NAMESPACE="{{ .Release.Namespace }}"
+          echo "Cleaning up hook-created resources..."
+          kubectl delete service apiserver -n "$NAMESPACE" --ignore-not-found=true
+          kubectl delete secret etcd-cert nova-cert nova-webhook-tls nova-webhook-ca nova-kubeconfig -n "$NAMESPACE" --ignore-not-found=true
+          echo "Cleanup complete."
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+            ephemeral-storage: 1Mi
+          limits:
+            cpu: 400m
+            memory: 128Mi
+            ephemeral-storage: 64Mi

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  annotations:
+    nova.elotl.co/spread-onto: kind-workload-1=50%,kind-workload-2=50%
+    rollout.argoproj.io/desired-replicas: "10"
+    rollout.argoproj.io/revision: "2"
+  labels:
+    app: rollouts-demo
+    nova.elotl.co/target-cluster: kind-workload-1
+    rollouts-pod-template-hash: 74cc84bbc8
+  name: rollout-demo-74cc84bbc8
+  namespace: default
+  ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Rollout
+      name: rollout-demo
+      uid: b6ad75a7-81e1-4a8b-bac1-73fc8561a5cb
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: rollouts-demo
+      rollouts-pod-template-hash: 74cc84bbc8
+  template:
+    metadata:
+      labels:
+        app: rollouts-demo
+        rollouts-pod-template-hash: 74cc84bbc8
+    spec:
+      containers:
+        - image: argoproj/rollouts-demo:yellow
+          imagePullPolicy: Always
+          name: main
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: 8080
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 5m
+              memory: 32Mi
+      restartPolicy: Always

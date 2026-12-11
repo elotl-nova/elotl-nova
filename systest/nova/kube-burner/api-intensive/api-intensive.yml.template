@@ -1,0 +1,78 @@
+---
+jobs:
+  - name: api-intensive
+    jobIterations: ${JOB_ITERATIONS}
+    qps: ${QPS}
+    burst: ${BURST}
+    namespacedIterations: true
+    namespace: api-intensive
+    podWait: true
+    cleanup: true
+    waitWhenFinished: true
+    namespaceLabels:
+      groupBy: namespace
+      spreadSchedule: "yes"
+    objects:
+      - objectTemplate: templates/deployment.yaml
+        replicas: ${REPLICAS}
+      - objectTemplate: templates/configmap.yaml
+        replicas: ${REPLICAS}
+      - objectTemplate: templates/secret.yaml
+        replicas: ${REPLICAS}
+      - objectTemplate: templates/service.yaml
+        replicas: ${REPLICAS}
+
+  - name: api-intensive-patch
+    jobType: patch
+    jobIterations: ${JOB_ITERATIONS}
+    qps: ${QPS}
+    burst: ${BURST}
+    objects:
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_label.json
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/json-patch+json"
+        apiVersion: apps/v1
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_pod_2.yaml
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/apply-patch+yaml"
+        apiVersion: apps/v1
+      - kind: Deployment
+        objectTemplate: templates/deployment_patch_add_label.yaml
+        labelSelector: {kube-burner-job: api-intensive}
+        patchType: "application/strategic-merge-patch+json"
+        apiVersion: apps/v1
+
+  - name: api-intensive-remove
+    qps: ${QPS}
+    burst: ${BURST}
+    jobType: delete
+    waitForDeletion: true
+    objects:
+      - kind: Deployment
+        labelSelector: {kube-burner-job: api-intensive}
+        apiVersion: apps/v1
+
+
+  - name: remove-services
+    qps: ${QPS}
+    burst: ${BURST}
+    jobType: delete
+    waitForDeletion: true
+    objects:
+      - kind: Service
+        labelSelector: {kube-burner-job: api-intensive}
+
+  - name: remove-configmaps-secrets
+    qps: ${QPS}
+    burst: ${BURST}
+    jobType: delete
+    objects:
+      - kind: ConfigMap
+        labelSelector: {kube-burner-job: api-intensive}
+      - kind: Secret
+        labelSelector: {kube-burner-job: api-intensive}
+      - kind: Namespace
+        labelSelector: {kube-burner-job: api-intensive}
+

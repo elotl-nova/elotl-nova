@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: nginx-sa-2
+  namespace: default
+  labels:
+    app: nginx-spread-2
+    test: spread-policy-2

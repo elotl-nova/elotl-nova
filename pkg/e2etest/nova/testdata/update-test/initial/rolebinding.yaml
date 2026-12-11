@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: watched-gvrs-test-rb
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: watched-gvrs-test-role
+subjects:
+  - kind: ServiceAccount
+    name: watched-gvrs-test-sa
+    namespace: watched-gvrs-test

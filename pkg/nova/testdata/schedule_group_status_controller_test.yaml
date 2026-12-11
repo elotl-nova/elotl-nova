@@ -1,0 +1,17 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: ScheduleGroup
+metadata:
+  labels:
+    nova.elotl.co/matching-policy: schedule-policy
+  name: schedule-policy-1
+policy:
+  name: schedule-policy
+  namespace: ""
+objectRefs:
+  - group: apps
+    kind: Deployment
+    name: nginx-deployment-large
+    namespace: default
+    version: v1
+lastStatusUpdate: "2022-12-09T11:09:52Z"
+scheduled: true

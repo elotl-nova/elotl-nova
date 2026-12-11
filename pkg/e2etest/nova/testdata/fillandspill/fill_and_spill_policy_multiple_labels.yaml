@@ -1,0 +1,20 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: test-priority-policy
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - default
+  orderedClusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kind-workload-1
+      nova.elotl.co/cluster.provider: kind
+      nova.elotl.co/cluster.novacreated: "false"
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          label: value

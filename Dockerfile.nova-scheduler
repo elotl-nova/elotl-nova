@@ -1,0 +1,186 @@
+# syntax=docker/dockerfile:1.4
+
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+ARG NOVA_JIT_HELPERS=disabled
+# Version metadata is computed on the host (where git is available) and passed
+# in so the in-container make never needs git.
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+# Build helm chart in a separate docker worker so we don't have to install
+# helm on the builder.
+FROM alpine/helm:4.3.2@sha256:a3b9d617c0c30a6c488cebb429c4ba83995a26dc2184599af5fd408a361b2e67 as helm
+
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+RUN apk add --no-cache gettext make
+
+ENV NOVA_VERSION=${NOVA_VERSION} \
+    GIT_COMMIT=${GIT_COMMIT} \
+    CURRENT_TIME=${CURRENT_TIME}
+
+WORKDIR /build
+COPY --link . .
+
+RUN make pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
+
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 as base
+
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+# Install make (required for build)
+RUN apk add --no-cache make
+
+ENV NOVA_VERSION=${NOVA_VERSION} \
+    GIT_COMMIT=${GIT_COMMIT} \
+    CURRENT_TIME=${CURRENT_TIME}
+
+# Move to working directory /build
+WORKDIR /build
+
+# Copy and download dependency using go mod
+COPY go.* .
+RUN go mod download
+
+FROM base as builder
+
+COPY --link . .
+
+COPY --from=helm /build/pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-agent.tgz
+COPY --from=helm /build/pkg/nova/ctl/nova-scheduler.tgz pkg/nova/ctl/nova-scheduler.tgz
+COPY --from=helm /build/charts/agent/Chart.yaml charts/agent/Chart.yaml
+COPY --from=helm /build/charts/scheduler/Chart.yaml charts/scheduler/Chart.yaml
+
+# Run test & build binary
+ARG MAKE_TARGET=nova-scheduler
+RUN --mount=type=cache,target=/root/.cache/go-build \
+  rm -f ${MAKE_TARGET} && make ${MAKE_TARGET}
+
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf as base2
+
+# Create a non-root user and group and
+# ensure the /etc/nova directory exists and is owned by the non-root user
+RUN addgroup -g 10001 atlas && \
+    adduser -u 10001 -G atlas -D atlas && \
+    mkdir -p /etc/nova && \
+    chown atlas:atlas /etc/nova
+
+# Needed for gcloud cli to use new gke-gcloud-auth-plugin plugin
+# https://github.com/kubernetes/kubectl/issues/1338#issuecomment-1366096719
+ENV USE_GKE_GCLOUD_AUTH_PLUGIN=True
+
+RUN apk add --no-cache \
+        ca-certificates \
+        iptables \
+        curl \
+        python3 \
+        py3-pip \
+        bash
+
+# Separate stage for downloading tools - only rebuilds when versions change
+FROM base2 AS tool-downloader
+
+ARG GCLOUD_VERSION=587.0.0
+ARG EKSCTL_VERSION=0.231.0
+ARG AWS_IAM_AUTH_VERSION=0.7.20
+ARG KUBECTL_VERSION=1.36.4
+ARG AZURE_CLI_VERSION=2.91.0
+
+RUN mkdir -p /downloads
+
+# Download all tools based on architecture
+RUN ARCH=$(uname -m) && \
+    if [ "$ARCH" = "arm64" -o "$ARCH" = "aarch64" ] ; then \
+        GCLOUD_ARCH="arm" && TOOL_ARCH="arm64" ; \
+    else \
+        GCLOUD_ARCH="x86_64" && TOOL_ARCH="amd64" ; \
+    fi && \
+    \
+    echo "Downloading gcloud ${GCLOUD_VERSION} for ${GCLOUD_ARCH}..." && \
+    curl --silent --location \
+        "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-${GCLOUD_VERSION}-linux-${GCLOUD_ARCH}.tar.gz" \
+        | tar xz -C /downloads && \
+    \
+    echo "Downloading eksctl ${EKSCTL_VERSION} for ${TOOL_ARCH}..." && \
+    curl --silent --location \
+        "https://github.com/weaveworks/eksctl/releases/download/v${EKSCTL_VERSION}/eksctl_Linux_${TOOL_ARCH}.tar.gz" \
+        | tar xz -C /downloads && \
+    \
+    echo "Downloading aws-iam-authenticator ${AWS_IAM_AUTH_VERSION} for ${TOOL_ARCH}..." && \
+    curl --silent --location \
+        "https://github.com/kubernetes-sigs/aws-iam-authenticator/releases/download/v${AWS_IAM_AUTH_VERSION}/aws-iam-authenticator_${AWS_IAM_AUTH_VERSION}_linux_${TOOL_ARCH}" \
+        -o /downloads/aws-iam-authenticator && \
+    chmod 755 /downloads/aws-iam-authenticator && \
+    \
+    echo "Downloading kubectl ${KUBECTL_VERSION} for ${TOOL_ARCH}..." && \
+    curl --silent --location \
+        "https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/${TOOL_ARCH}/kubectl" \
+        -o /downloads/kubectl && \
+    chmod 755 /downloads/kubectl
+
+# Pre-download Azure CLI wheels so the version is pinned and no network access is needed at install time
+RUN pip3 download azure-cli==${AZURE_CLI_VERSION} -d /downloads/azure-cli-wheels
+
+FROM base2 AS jit-enabled
+
+# Fetch packages to support managing Nova-JIT standby workload clusters and:
+#  Install gcloud for supporting GCE Nova-JIT standby workload clusters.  Include authenticator for delete/create policy.
+#  Install eksctl for supporting AWS Nova-JIT standby workload clusters.  Include authenticator for delete/create policy.
+#  Install az for supporting AZURE Nova-JIT standby workload clusters.
+#  Install kubectl,envsubst for supporting installing nova agent software for recreating workload clusters exiting standby.
+# Install tools in the non-root user's home directory
+# Copy pre-downloaded tools from the downloader stage
+COPY --from=tool-downloader /downloads/google-cloud-sdk /home/atlas/google-cloud-sdk
+COPY --from=tool-downloader /downloads/eksctl /usr/local/bin/eksctl
+COPY --from=tool-downloader /downloads/aws-iam-authenticator /usr/local/bin/aws-iam-authenticator
+COPY --from=tool-downloader /downloads/kubectl /usr/local/bin/kubectl
+
+# Configure gcloud (this still runs on each build, but it's much faster than downloading)
+RUN /home/atlas/google-cloud-sdk/install.sh -q && \
+    /home/atlas/google-cloud-sdk/bin/gcloud components install gke-gcloud-auth-plugin -q && \
+    rm -rf /home/atlas/google-cloud-sdk/bin/anthoscli /home/atlas/google-cloud-sdk/platform/anthoscli_licenses && \
+    rm -rf /home/atlas/google-cloud-sdk/bin/gsutil /home/atlas/google-cloud-sdk/platform/gsutil /home/atlas/google-cloud-sdk/platform/gsutil_py2 && \
+    rm -rf /home/atlas/google-cloud-sdk/.install/.backup
+
+# Install Azure CLI from pre-downloaded wheels (version pinned via AZURE_CLI_VERSION)
+COPY --from=tool-downloader /downloads/azure-cli-wheels /tmp/azure-cli-wheels
+RUN pip3 install --no-index --find-links /tmp/azure-cli-wheels azure-cli --break-system-packages && \
+    rm -rf /tmp/azure-cli-wheels
+
+# Set Azure CLI configuration directory
+ENV AZURE_CONFIG_DIR=/etc/nova/.azure
+
+ENV PATH $PATH:/home/atlas/google-cloud-sdk/bin:/usr/local/bin
+
+FROM base2 as jit-disabled
+RUN echo "this stage skips Nova-JIT installation"
+
+FROM jit-${NOVA_JIT_HELPERS} AS final
+
+# Copy binary and set ownership to the non-root user
+COPY --from=builder --chmod=755 --chown=atlas:atlas /build/nova-scheduler /nova-scheduler
+
+# Switch to the non-root user
+USER atlas
+
+ENTRYPOINT ["/nova-scheduler"]

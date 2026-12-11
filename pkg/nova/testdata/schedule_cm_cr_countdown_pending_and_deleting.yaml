@@ -1,0 +1,18 @@
+apiVersion: v1
+data:
+  group: stable.dwk
+  kind: Countdown
+  manifest: eyJhcGlWZXJzaW9uIjoic3RhYmxlLmR3ay92MSIsImtpbmQiOiJDb3VudGRvd24iLCJtZXRhZGF0YSI6eyJhbm5vdGF0aW9ucyI6eyJrdWJlY3RsLmt1YmVybmV0ZXMuaW8vbGFzdC1hcHBsaWVkLWNvbmZpZ3VyYXRpb24iOiJ7XCJhcGlWZXJzaW9uXCI6XCJzdGFibGUuZHdrL3YxXCIsXCJraW5kXCI6XCJDb3VudGRvd25cIixcIm1ldGFkYXRhXCI6e1wiYW5ub3RhdGlvbnNcIjp7XCJub3ZhLmVsb3RsLmNvL2NsdXN0ZXJcIjpcInRlc3Qtd29ya2VyXCJ9LFwibmFtZVwiOlwiZG9vbXNkYXlcIixcIm5hbWVzcGFjZVwiOlwiZGVmYXVsdFwifSxcInNwZWNcIjp7XCJkZWxheVwiOjEyMDAsXCJpbWFnZVwiOlwiamFrb3VzYS9kd2stYXBwMTA6c2hhLTg0ZDU4MWRcIixcImxlbmd0aFwiOjIwfX1cbiIsIm5vdmEuZWxvdGwuY28vY2x1c3RlciI6InRlc3Qtd29ya2VyIn0sImxhYmVscyI6eyJub3ZhLmVsb3RsLmNvL3NjaGVkdWxlIjoiY291bnRkb3duLWRlZmF1bHQtZG9vbXNkYXkifSwibmFtZSI6ImRvb21zZGF5IiwibmFtZXNwYWNlIjoiZGVmYXVsdCJ9LCJzcGVjIjp7ImRlbGF5IjoxMjAwLCJpbWFnZSI6Impha291c2EvZHdrLWFwcDEwOnNoYS04NGQ1ODFkIiwibGVuZ3RoIjoyMH19Cg==
+  manifest-hash: 64778668c5
+  name: doomsday
+  namespace: default
+  status: pending
+  version: v1
+kind: ConfigMap
+metadata:
+  deletionGracePeriodSeconds: 0
+  deletionTimestamp: "2022-02-08T12:11:43Z"
+  finalizers:
+    - nova.elotl.co/agent
+  name: countdown-default-doomsday
+  namespace: elotl-cluster-kind-workload-1

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-spread-anynamespace
+  namespace: ns1
+  labels:
+    app: nginx-spread-anynamespace
+    test: spread-policy-anynamespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-spread-anynamespace
+  template:
+    metadata:
+      labels:
+        app: nginx-spread-anynamespace
+        test: spread-policy-anynamespace
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable

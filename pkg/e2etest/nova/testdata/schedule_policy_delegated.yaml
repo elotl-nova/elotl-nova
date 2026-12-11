@@ -1,0 +1,18 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: test-delegated-policy
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - default
+  clusterSelector: {}
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          label: value
+    kinds:
+      - kind: Pod

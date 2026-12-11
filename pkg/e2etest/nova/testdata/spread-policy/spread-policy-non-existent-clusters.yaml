@@ -1,0 +1,22 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: policy-percentage-topology-non-existent
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: app
+  spreadConstraints:
+    spreadMode: Divide
+    topologyKey: kubernetes.io/metadata.name
+    percentageSplit:
+      - topologyValue: kind-workload-non-existent
+        percentage: 70
+      - topologyValue: kind-workload-non-existent2
+        percentage: 30
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          app: nginx-non-existent

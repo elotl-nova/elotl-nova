@@ -1,0 +1,40 @@
+name: Push to try-nova repo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'try-nova-public-dir/**'
+
+
+permissions:
+  contents: read
+
+jobs:
+  copy-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+
+    - name: Set up SSH
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.TRY_NOVA_DEPLOY_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+    - name: Push to public repo
+      run: |
+        git config --global user.name 'Elotl Bot'
+        git config --global user.email 'robot@elotl.co'
+        git clone git@github.com:elotl/try-nova.git
+        cp -r try-nova-public-dir/* try-nova/
+        cd try-nova
+        git add .
+        git commit -m "Automatic content update"
+        git push origin main

@@ -1,0 +1,217 @@
+name: Nova Tutorials E2E
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "git reference to checkout"
+        type: "string"
+        default: ""
+    outputs:
+      nova_e2e_status:
+        description: "Nova e2e job status: success, failure, or cancelled"
+        value: ${{ jobs.all-steps.outputs.job_status }}
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'cmd/nova/**'
+      - 'charts/**'
+      - 'pkg/apis/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+      - 'systest/nova/**'
+      - 'pkg/e2etest/nova/**'
+      - 'Dockerfile.nova-**'
+      - 'k8s-versions.env'
+      - 'docs/Tutorials/**'
+
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+
+# This will cancel all in Nova E2E tests [novactl] workflows for given branch/tag
+concurrency:
+  group: ${{ github.workflow }}-tutorials-${{ inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  all-steps:
+    timeout-minutes: 45
+    runs-on:
+      group: Default
+    outputs:                                          
+      job_status: ${{ job.status }}  
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+        ref: ${{ inputs.ref || github.ref }}
+
+    - name: Debug effective ref and commit
+      run: |
+        echo "==== GitHub context ===="
+        echo "github.ref        = $GITHUB_REF"
+        echo "github.ref_name   = $GITHUB_REF_NAME"
+        echo "github.sha        = $GITHUB_SHA"
+        echo
+        echo "==== Git (checked out) ===="
+        echo "branch            = $(git branch --show-current)"
+        echo "full commit       = $(git rev-parse HEAD)"
+        echo "short commit      = $(git rev-parse --short HEAD)"
+        echo "commit subject    = $(git log -1 --pretty=%s)"
+        echo
+        echo "==== Inputs ===="
+        echo "inputs.ref        = '${{ inputs.ref }}'"
+
+    - name: Set k8s version environment Variable
+      run: |
+        source k8s-versions.env
+        echo "NOVA_E2E_K8S_VERSION=${K8S_VERSION}" >> $GITHUB_ENV
+
+    - name: Set up Docker
+      uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Install cmctl
+      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+      with:
+        max_attempts: 3
+        retry_on: error
+        timeout_minutes: 10
+        command: |
+          curl -fsSL -o cmctl.tar.gz https://github.com/cert-manager/cert-manager/releases/download/v1.14.5/cert-manager-cmctl-linux-amd64.tar.gz
+          tar xzf cmctl.tar.gz
+          chmod +x ./cmctl
+          sudo mv ./cmctl /usr/local/bin/cmctl
+
+    - name: Install runme
+      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+      with:
+        max_attempts: 3
+        retry_on: error
+        timeout_minutes: 10
+        command: |
+          curl -fsSL -o runme.tar.gz https://github.com/runmedev/runme/releases/download/v3.17.6/runme_linux_x86_64.tar.gz
+          echo "7f0add22316a749f59ec28fd13a7594e4e202f212fe640213f6ef7068403307d  runme.tar.gz" | sha256sum -c -
+          tar xzf runme.tar.gz runme
+          chmod +x ./runme
+          sudo mv ./runme /usr/local/bin/runme
+          runme --version
+
+    - name: Install kubectl-argo-rollouts
+      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+      with:
+        max_attempts: 3
+        retry_on: error
+        timeout_minutes: 10
+        command: |
+          curl -LO https://github.com/argoproj/argo-rollouts/releases/download/v1.6.0/kubectl-argo-rollouts-linux-amd64
+          chmod +x ./kubectl-argo-rollouts-linux-amd64
+          sudo mv ./kubectl-argo-rollouts-linux-amd64 /usr/local/bin/kubectl-argo-rollouts
+          kubectl argo rollouts version
+
+    - name: Install kubectl plugin
+      # dir where plugin is copied must be added to $PATH
+      run: |
+        rm -f /usr/local/bin/kubectl-nova
+        make novactl
+        ./novactl-* kubectl-install
+        kubectl nova --version
+      env:
+        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+
+    - name: Append to path
+      run: echo "/usr/local/bin:$PWD/systest/nova/" >> $GITHUB_PATH
+
+    - name: Run tutorials
+      run: |
+        ./systest/nova/run_tutorials.sh
+      env:
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        KEEP_CLUSTERS: yes
+
+    - name: Set up Trivy
+      uses: ./.github/actions/setup-trivy
+
+    - name: Run trivy k8s scan with Retry logic
+      run: |
+          RETRY_COUNT=3 # Number of times to retry each Trivy command
+          RETRY_DELAY=5 # Number of seconds to wait between retries
+
+          kubectl config set-context $K8S_HOSTING_CLUSTER_CONTEXT
+
+          # Retry the Trivy commands up to $RETRY_COUNT times with $RETRY_DELAY second delay
+          for i in $(seq 1 $RETRY_COUNT); do
+            trivy k8s --include-namespaces "$NOVA_NAMESPACE" --report summary --username="$DOCKER_USERNAME" --timeout=15m && break
+            echo "Trivy command failed. Retrying in $RETRY_DELAY seconds..."
+            sleep $RETRY_DELAY
+          done
+
+          # If the previous command failed to complete successfully, ignore the failure
+          if [[ $? -ne 0 ]]; then
+            echo "Trivy scan failed after $RETRY_COUNT retries. Ignore failure and continue."
+            exit 0
+          fi
+
+          for i in $(seq 1 $RETRY_COUNT); do
+            trivy k8s --include-namespaces "$NOVA_NAMESPACE" --report all --username="$DOCKER_USERNAME" --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed && break
+            echo "Trivy command failed. Retrying in $RETRY_DELAY seconds..."
+            sleep $RETRY_DELAY
+          done
+
+          # If the previous command failed to complete successfully, exit the script with a failure status
+          if [[ $? -ne 0 ]]; then
+            echo "Trivy scan failed after $RETRY_COUNT retries. Ignore failure and continue."
+            exit 0
+          fi
+
+          kubectl config set-context $K8S_CLUSTER_CONTEXT_1
+
+          for i in $(seq 1 $RETRY_COUNT); do
+            trivy k8s --include-namespaces "$NOVA_NAMESPACE" --report summary --username="$DOCKER_USERNAME" --timeout=15m && break
+            echo "Trivy command failed. Retrying in $RETRY_DELAY seconds..."
+            sleep $RETRY_DELAY
+          done
+
+          # If the previous command failed to complete successfully, exit the script with a failure status
+          if [[ $? -ne 0 ]]; then
+            echo "Trivy scan failed after $RETRY_COUNT retries. Ignore failure and continue."
+            exit 0
+          fi
+
+          for i in $(seq 1 $RETRY_COUNT); do
+            trivy k8s --include-namespaces "$NOVA_NAMESPACE" --report all --username="$DOCKER_USERNAME" --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed && break
+            echo "Trivy command failed. Retrying in $RETRY_DELAY seconds..."
+            sleep $RETRY_DELAY
+          done
+
+          # If the previous command failed to complete successfully, exit the script with a failure status
+          if [[ $? -ne 0 ]]; then
+            echo "Trivy scan failed after $RETRY_COUNT retries. Ignore failure and continue."
+            exit 0
+          fi
+
+      env:
+        KUBECONFIG: "${{ github.workspace }}/nova_kubeconfig.yaml:${{ github.workspace }}/kubeconfig-workload-1:${{ github.workspace }}/kubeconfig-workload-2:${{ github.workspace }}/kubeconfig-cp"
+        NOVA_NAMESPACE: my-custom-ns
+        NOVA_CONTROLPLANE_CONTEXT: nova
+        K8S_CLUSTER_CONTEXT_1: kind-workload-1
+        K8S_CLUSTER_CONTEXT_2: kind-workload-2
+        K8S_HOSTING_CLUSTER_CONTEXT: kind-cp
+        NOVA_WORKLOAD_CLUSTER_1: kind-workload-1
+        NOVA_WORKLOAD_CLUSTER_2: kind-workload-2
+        K8S_HOSTING_CLUSTER: cp
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        TRIVY_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}

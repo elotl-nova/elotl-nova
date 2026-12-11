@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: watched-gvrs-test-job
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+    app: example-app
+    test: initial
+spec:
+  template:
+    metadata:
+      labels:
+        app: example-app
+    spec:
+      containers:
+      - name: example-container
+        image: nginx:stable
+      restartPolicy: Never

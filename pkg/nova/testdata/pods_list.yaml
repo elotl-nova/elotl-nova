@@ -1,0 +1,3060 @@
+apiVersion: v1
+items:
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-17T20:32:45Z"
+      generateName: apiserver-6db49bd74f-
+      labels:
+        component: apiserver
+        pod-template-hash: 6db49bd74f
+      name: apiserver-6db49bd74f-8ch5s
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: apiserver-6db49bd74f
+          uid: cc993a1b-bc71-47d9-ac79-31d045971ae3
+      resourceVersion: "21231419"
+      uid: 8c80489c-efff-4b97-8ead-21353e88d688
+    spec:
+      containers:
+        - command:
+            - kube-apiserver
+            - --authorization-mode=RBAC
+            - --client-ca-file=/etc/kubernetes/pki/ca.crt
+            - --enable-admission-plugins=NodeRestriction
+            - --enable-bootstrap-token-auth=true
+            - --etcd-cafile=/etc/etcd/pki/ca.crt
+            - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+            - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+            - --etcd-servers=https://etcd-client.demo.svc.cluster.local:2379
+            - --insecure-port=0
+            - --disable-admission-plugins=StorageObjectInUseProtection,ServiceAccount
+            - --runtime-config=
+            - --secure-port=6443
+            - --service-account-issuer=https://apiserver.demo.svc.cluster.local
+            - --service-account-key-file=/etc/kubernetes/pki/sa.key
+            - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+            - --service-cluster-ip-range=10.96.0.0/16
+            - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+            - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+            - --requestheader-allowed-names=front-proxy-client
+            - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+            - --requestheader-extra-headers-prefix=X-Remote-Extra-
+            - --requestheader-group-headers=X-Remote-Group
+            - --requestheader-username-headers=X-Remote-User
+            - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+            - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+            - --v=3
+          image: registry.k8s.io/kube-apiserver:v1.34.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 8
+            httpGet:
+              path: /livez
+              port: 6443
+              scheme: HTTPS
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 15
+          name: apiserver
+          ports:
+            - containerPort: 6443
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: 6443
+              scheme: HTTPS
+            periodSeconds: 1
+            successThreshold: 1
+            timeoutSeconds: 15
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/kubernetes/pki
+              name: nova-cert
+              readOnly: true
+            - mountPath: /etc/etcd/pki
+              name: etcd-cert
+              readOnly: true
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-xr98g
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: nova-cert
+          secret:
+            defaultMode: 420
+            secretName: nova-cert
+        - name: etcd-cert
+          secret:
+            defaultMode: 420
+            secretName: etcd-cert
+        - name: default-token-xr98g
+          secret:
+            defaultMode: 420
+            secretName: default-token-xr98g
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:45Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:51Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:51Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:45Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://a6be7cfe22271dee304d448036cd3061e193e4cdd0acb7eeef359254670fd346
+          image: registry.k8s.io/kube-apiserver:v1.34.3
+          imageID: docker-pullable://registry.k8s.io/kube-apiserver@sha256:de881fa0e51e86be2ac97991b3b30fabf3f7310e97c112202b0734263e3f6636
+          lastState: {}
+          name: apiserver
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-17T20:32:46Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.85
+      podIPs:
+        - ip: 10.0.4.85
+      qosClass: BestEffort
+      startTime: "2022-02-17T20:32:45Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-17T20:32:43Z"
+      generateName: etcd-
+      labels:
+        app: etcd
+        controller-revision-hash: etcd-69d799cf89
+        statefulset.kubernetes.io/pod-name: etcd-0
+      name: etcd-0
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: StatefulSet
+          name: etcd
+          uid: a92a0a18-8df2-4c6f-9475-57ed10be4f82
+      resourceVersion: "21231305"
+      uid: 1a5124b5-cf89-41fe-9d9b-df5c87cd1494
+    spec:
+      containers:
+        - command:
+            - /usr/local/bin/etcd
+            - --listen-peer-urls
+            - http://0.0.0.0:2380
+            - --listen-client-urls
+            - https://0.0.0.0:2379
+            - --advertise-client-urls
+            - https://etcd-client.demo.svc.cluster.local:2379
+            - --initial-cluster-state
+            - new
+            - --cert-file=/etc/kubernetes/pki/etcd/server.crt
+            - --client-cert-auth=true
+            - --key-file=/etc/kubernetes/pki/etcd/server.key
+            - --trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
+            - --data-dir=/var/lib/etcd
+          env:
+            - name: ETCD_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
+          image: registry.k8s.io/etcd:3.6.1-0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -ec
+                - etcdctl get /registry --prefix --keys-only  --endpoints https://127.0.0.1:2379  --cacert /etc/kubernetes/pki/etcd/ca.crt --cert /etc/kubernetes/pki/etcd/server.crt --key /etc/kubernetes/pki/etcd/server.key
+            failureThreshold: 2
+            initialDelaySeconds: 120
+            periodSeconds: 60
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: etcd
+          ports:
+            - containerPort: 2369
+              name: client
+              protocol: TCP
+            - containerPort: 2370
+              name: peer
+              protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/lib/etcd
+              name: etcd-data
+            - mountPath: /etc/kubernetes/pki/etcd
+              name: etcd-cert
+              readOnly: true
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-xr98g
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostname: etcd-0
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 0
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      subdomain: etcd
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: etcd-cert
+          secret:
+            defaultMode: 420
+            secretName: etcd-cert
+        - hostPath:
+            path: /var/lib/etcd
+            type: DirectoryOrCreate
+          name: etcd-data
+        - name: default-token-xr98g
+          secret:
+            defaultMode: 420
+            secretName: default-token-xr98g
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:43Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:45Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:45Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:43Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://2756b48c6eb07b1e6c6194e2f15b7adb67f9d3e126601a0afa09a331a591b47e
+          image: registry.k8s.io/etcd:3.6.1-0
+          imageID: docker-pullable://registry.k8s.io/etcd@sha256:4ad90a11b55313b182afc186b9876c8e891531b8db4c9bf1541953021618d0e2
+          lastState: {}
+          name: etcd
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-17T20:32:44Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.26
+      podIPs:
+        - ip: 10.0.4.26
+      qosClass: BestEffort
+      startTime: "2022-02-17T20:32:43Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-17T20:32:46Z"
+      generateName: kube-controller-manager-b8849c5b6-
+      labels:
+        component: controller-manager
+        pod-template-hash: b8849c5b6
+      name: kube-controller-manager-b8849c5b6-56hhg
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: kube-controller-manager-b8849c5b6
+          uid: 07910efc-657c-41a1-9c1c-ca0daa9f94f4
+      resourceVersion: "21231416"
+      uid: a032572f-a5cd-4154-87b2-0cd6e63b5ad7
+    spec:
+      containers:
+        - command:
+            - kube-controller-manager
+            - --authentication-kubeconfig=/etc/nova/kubeconfig
+            - --authorization-kubeconfig=/etc/nova/kubeconfig
+            - --client-ca-file=/etc/kubernetes/pki/ca.crt
+            - --controllers=garbagecollector,namespace,serviceaccount-token,ttl-after-finished
+            - --kubeconfig=/etc/nova/kubeconfig
+            - --root-ca-file=/etc/kubernetes/pki/ca.crt
+            - --service-account-private-key-file=/etc/kubernetes/pki/sa.key
+            - --service-cluster-ip-range=10.96.0.0/16
+            - --use-service-account-credentials=true
+            - --v=2
+          image: registry.k8s.io/kube-controller-manager:v1.34.3
+          imagePullPolicy: IfNotPresent
+          name: kube-controller-manager
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/kubernetes/pki
+              name: nova-cert
+              readOnly: true
+            - mountPath: /etc/nova/
+              name: nova-kubeconfig
+              readOnly: true
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-xr98g
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: nova-cert
+          secret:
+            defaultMode: 420
+            secretName: nova-cert
+        - name: nova-kubeconfig
+          secret:
+            defaultMode: 420
+            secretName: nova-kubeconfig
+        - name: default-token-xr98g
+          secret:
+            defaultMode: 420
+            secretName: default-token-xr98g
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:46Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:51Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:51Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:46Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://8ef6026ed1817275487e9c4a3ad354eaabf7409d957599eae886b2e32d7eda13
+          image: registry.k8s.io/kube-controller-manager:v1.34.3
+          imageID: docker-pullable://registry.k8s.io/kube-controller-manager@sha256:d05d7e5c66628a5c2311836387f50756debf0c416ee99e24f111539b55988d1a
+          lastState:
+            terminated:
+              containerID: docker://edccd3405fc79b118498aed3974bdb035f6e31d551c91fe2ae3ccc7ee65bafad
+              exitCode: 1
+              finishedAt: "2022-02-17T20:32:50Z"
+              reason: Error
+              startedAt: "2022-02-17T20:32:47Z"
+          name: kube-controller-manager
+          ready: true
+          restartCount: 1
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-17T20:32:50Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.5
+      podIPs:
+        - ip: 10.0.3.5
+      qosClass: BestEffort
+      startTime: "2022-02-17T20:32:46Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-17T20:32:46Z"
+      generateName: nova-scheduler-6fb58899b7-
+      labels:
+        component: nova-scheduler
+        pod-template-hash: 6fb58899b7
+      name: nova-scheduler-6fb58899b7-8c6rm
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: nova-scheduler-6fb58899b7
+          uid: 311af64f-dcd5-43b1-adb3-bc3d4fdb485b
+      resourceVersion: "21231520"
+      uid: 76631471-a56e-4782-a1ef-1f63e6619809
+    spec:
+      containers:
+        - command:
+            - /nova-scheduler
+            - --v=3
+          env:
+            - name: KUBECONFIG
+              value: /etc/nova/kubeconfig
+          image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-66-g3415e81
+          imagePullPolicy: IfNotPresent
+          name: agent
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/kubernetes/pki
+              name: nova-cert
+              readOnly: true
+            - mountPath: /etc/nova/
+              name: nova-kubeconfig
+              readOnly: true
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-xr98g
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 0
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: nova-cert
+          secret:
+            defaultMode: 420
+            secretName: nova-cert
+        - name: nova-kubeconfig
+          secret:
+            defaultMode: 420
+            secretName: nova-kubeconfig
+        - name: default-token-xr98g
+          secret:
+            defaultMode: 420
+            secretName: default-token-xr98g
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:46Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:33:09Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:33:09Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-17T20:32:46Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://10ad591eb5a65b0ff3725cf18ef679cabf76b80b9351d7c24221278726d15749
+          image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-66-g3415e81
+          imageID: docker-pullable://123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler@sha256:0ff9162dae0be42fad76502bf236582dcece6498c320806eff13c9c3f80196b1
+          lastState:
+            terminated:
+              containerID: docker://a93f16b03887430203509521528f7d388781581d3315d976fb1224371f7be0f5
+              exitCode: 2
+              finishedAt: "2022-02-17T20:32:51Z"
+              reason: Error
+              startedAt: "2022-02-17T20:32:50Z"
+          name: agent
+          ready: true
+          restartCount: 2
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-17T20:33:08Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.55
+      podIPs:
+        - ip: 10.0.4.55
+      qosClass: BestEffort
+      startTime: "2022-02-17T20:32:46Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-15T16:57:44Z"
+      generateName: nova-agent-78d9c8649-
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 78d9c8649
+      name: nova-agent-78d9c8649-k5s5t
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: nova-agent-78d9c8649
+          uid: 1c0dcbef-b13c-4218-99f9-e86a61b55d10
+      resourceVersion: "20328240"
+      uid: 5120fccb-a89b-48ce-bdc3-1799252d4c61
+    spec:
+      containers:
+        - command:
+            - /nova-agent
+            - --cluster-name=example-test
+            - --control-plane-kubeconfig=/etc/nova/kubeconfig
+          image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-g3415e81
+          imagePullPolicy: IfNotPresent
+          name: nova-agent
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/nova/
+              name: nova-kubeconfig
+              readOnly: true
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: nova-agent-token-lg77k
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 0
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: nova-agent
+      serviceAccountName: nova-agent
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: nova-kubeconfig
+          secret:
+            defaultMode: 420
+            secretName: nova-kubeconfig
+        - name: nova-agent-token-lg77k
+          secret:
+            defaultMode: 420
+            secretName: nova-agent-token-lg77k
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-15T16:57:44Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-15T16:57:48Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-15T16:57:48Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-15T16:57:44Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://dfd2706dc812f73161a271c03ce98c1e161d9140d1422b4b02cd30b4f72520a7
+          image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-g3415e81
+          imageID: docker-pullable://123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent@sha256:7de81a23d1337822ba146db223b58670f72c057ae7cbb7c98bba5e01cc4a5f53
+          lastState: {}
+          name: nova-agent
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-15T16:57:48Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.37
+      podIPs:
+        - ip: 10.0.3.37
+      qosClass: BestEffort
+      startTime: "2022-02-15T16:57:44Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      generateName: karpenter-controller-6bd4fdbc48-
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+        karpenter: controller
+        pod-template-hash: 6bd4fdbc48
+      name: karpenter-controller-6bd4fdbc48-mtq8x
+      namespace: karpenter
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: karpenter-controller-6bd4fdbc48
+          uid: 4f1c659e-0007-40dc-a467-8fc72c97144d
+      resourceVersion: "16697672"
+      uid: be2c38be-2665-4fa5-8127-75c8450594b8
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/os
+                    operator: In
+                    values:
+                      - linux
+                  - key: karpenter.sh/provisioner-name
+                    operator: DoesNotExist
+      containers:
+        - env:
+            - name: CLUSTER_NAME
+              value: example-systest
+            - name: CLUSTER_ENDPOINT
+              value: https://0123456789ABCDEF0123456789ABCDEF.gr7.us-east-1.eks.amazonaws.com
+            - name: SYSTEM_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: AWS_DEFAULT_INSTANCE_PROFILE
+              value: KarpenterNodeInstanceProfile-example-systest
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_ROLE_ARN
+              value: arn:aws:iam::123456789012:role/eksctl-example-systest-addon-iamserviceaccount-Role1-7DQE6JWKH3PN
+            - name: AWS_WEB_IDENTITY_TOKEN_FILE
+              value: /var/run/secrets/eks.amazonaws.com/serviceaccount/token
+          image: public.ecr.aws/karpenter/controller:v0.6.1@sha256:5a0bd78e2f7ada324677e2eb82e53b648593e9de1acf0a8fc84138a1a6be753c
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 8081
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: manager
+          ports:
+            - containerPort: 8080
+              name: metrics
+              protocol: TCP
+            - containerPort: 8081
+              name: health-probe
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: 8081
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: "1"
+              memory: 1Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: karpenter-token-s2td6
+              readOnly: true
+            - mountPath: /var/run/secrets/eks.amazonaws.com/serviceaccount
+              name: aws-iam-token
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-5-51.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000000000
+      priorityClassName: system-cluster-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+      serviceAccount: karpenter
+      serviceAccountName: karpenter
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: aws-iam-token
+          projected:
+            defaultMode: 420
+            sources:
+              - serviceAccountToken:
+                  audience: sts.amazonaws.com
+                  expirationSeconds: 86400
+                  path: token
+        - name: karpenter-token-s2td6
+          secret:
+            defaultMode: 420
+            secretName: karpenter-token-s2td6
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:25:54Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:26:02Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:26:02Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:25:54Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://b14006fd7bdd582498a7b609baed25750208f9c0fd94e84914ee881b13ee887c
+          image: public.ecr.aws/karpenter/controller@sha256:5a0bd78e2f7ada324677e2eb82e53b648593e9de1acf0a8fc84138a1a6be753c
+          imageID: docker-pullable://public.ecr.aws/karpenter/controller@sha256:5a0bd78e2f7ada324677e2eb82e53b648593e9de1acf0a8fc84138a1a6be753c
+          lastState: {}
+          name: manager
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-07T21:25:57Z"
+      hostIP: 10.0.5.51
+      phase: Running
+      podIP: 10.0.5.24
+      podIPs:
+        - ip: 10.0.5.24
+      qosClass: Guaranteed
+      startTime: "2022-02-07T21:25:54Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      generateName: karpenter-webhook-5c65c9d4c7-
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+        karpenter: webhook
+        pod-template-hash: 5c65c9d4c7
+      name: karpenter-webhook-5c65c9d4c7-sfwcl
+      namespace: karpenter
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: karpenter-webhook-5c65c9d4c7
+          uid: 04e8c810-e387-4d9d-bec7-7f1826455a96
+      resourceVersion: "16697704"
+      uid: ad02a278-69a2-48b5-87e9-4581b044c6cb
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/os
+                    operator: In
+                    values:
+                      - linux
+                  - key: karpenter.sh/provisioner-name
+                    operator: DoesNotExist
+      containers:
+        - args:
+            - -port=8443
+          env:
+            - name: CLUSTER_NAME
+              value: example-systest
+            - name: CLUSTER_ENDPOINT
+              value: https://0123456789ABCDEF0123456789ABCDEF.gr7.us-east-1.eks.amazonaws.com
+            - name: SYSTEM_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: AWS_DEFAULT_INSTANCE_PROFILE
+              value: KarpenterNodeInstanceProfile-example-systest
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_ROLE_ARN
+              value: arn:aws:iam::123456789012:role/eksctl-example-systest-addon-iamserviceaccount-Role1-7DQE6JWKH3PN
+            - name: AWS_WEB_IDENTITY_TOKEN_FILE
+              value: /var/run/secrets/eks.amazonaws.com/serviceaccount/token
+          image: public.ecr.aws/karpenter/webhook:v0.6.1@sha256:7d75747caeb1ca63da1d68925b961c7a61f40faa76aa678320b2d3e090d1713f
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTPS
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: webhook
+          ports:
+            - containerPort: 8443
+              name: webhook
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 8443
+              scheme: HTTPS
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 100m
+              memory: 50Mi
+            requests:
+              cpu: 100m
+              memory: 50Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: karpenter-token-s2td6
+              readOnly: true
+            - mountPath: /var/run/secrets/eks.amazonaws.com/serviceaccount
+              name: aws-iam-token
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000000000
+      priorityClassName: system-cluster-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+      serviceAccount: karpenter
+      serviceAccountName: karpenter
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - name: aws-iam-token
+          projected:
+            defaultMode: 420
+            sources:
+              - serviceAccountToken:
+                  audience: sts.amazonaws.com
+                  expirationSeconds: 86400
+                  path: token
+        - name: karpenter-token-s2td6
+          secret:
+            defaultMode: 420
+            secretName: karpenter-token-s2td6
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:25:54Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:26:07Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:26:07Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T21:25:54Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://2a960d531eb0f0a7a049efa49f773859e079bd7cef8befbbde074692de9ab6b2
+          image: public.ecr.aws/karpenter/webhook@sha256:7d75747caeb1ca63da1d68925b961c7a61f40faa76aa678320b2d3e090d1713f
+          imageID: docker-pullable://public.ecr.aws/karpenter/webhook@sha256:7d75747caeb1ca63da1d68925b961c7a61f40faa76aa678320b2d3e090d1713f
+          lastState: {}
+          name: webhook
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-07T21:26:00Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.232
+      podIPs:
+        - ip: 10.0.4.232
+      qosClass: Guaranteed
+      startTime: "2022-02-07T21:25:54Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:19:55Z"
+      generateName: aws-node-
+      labels:
+        controller-revision-hash: 599f44bc77
+        k8s-app: aws-node
+        pod-template-generation: "1"
+      name: aws-node-4npj9
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: aws-node
+          uid: a100ca04-a7eb-4612-8d9d-e93f22f32cfd
+      resourceVersion: "1039664"
+      uid: 37e69f3f-65ae-48ca-9fe8-f7f3f8f8a986
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-4-92.ec2.internal
+      containers:
+        - env:
+            - name: ADDITIONAL_ENI_TAGS
+              value: '{}'
+            - name: AWS_VPC_CNI_NODE_PORT_SUPPORT
+              value: "true"
+            - name: AWS_VPC_ENI_MTU
+              value: "9001"
+            - name: AWS_VPC_K8S_CNI_CONFIGURE_RPFILTER
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_CUSTOM_NETWORK_CFG
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_EXTERNALSNAT
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_LOGLEVEL
+              value: DEBUG
+            - name: AWS_VPC_K8S_CNI_LOG_FILE
+              value: /host/var/log/aws-routed-eni/ipamd.log
+            - name: AWS_VPC_K8S_CNI_RANDOMIZESNAT
+              value: prng
+            - name: AWS_VPC_K8S_CNI_VETHPREFIX
+              value: eni
+            - name: AWS_VPC_K8S_PLUGIN_LOG_FILE
+              value: /var/log/aws-routed-eni/plugin.log
+            - name: AWS_VPC_K8S_PLUGIN_LOG_LEVEL
+              value: DEBUG
+            - name: DISABLE_INTROSPECTION
+              value: "false"
+            - name: DISABLE_METRICS
+              value: "false"
+            - name: ENABLE_POD_ENI
+              value: "false"
+            - name: MY_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            - name: WARM_ENI_TARGET
+              value: "1"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          livenessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: aws-node
+          ports:
+            - containerPort: 61678
+              hostPort: 61678
+              name: metrics
+              protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /host/etc/cni/net.d
+              name: cni-net-dir
+            - mountPath: /host/var/log/aws-routed-eni
+              name: log-dir
+            - mountPath: /var/run/aws-node
+              name: run-dir
+            - mountPath: /var/run/dockershim.sock
+              name: dockershim
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      initContainers:
+        - env:
+            - name: DISABLE_TCP_EARLY_DEMUX
+              value: "false"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          name: aws-vpc-cni-init
+          resources: {}
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: aws-node
+      serviceAccountName: aws-node
+      terminationGracePeriodSeconds: 10
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /opt/cni/bin
+            type: ""
+          name: cni-bin-dir
+        - hostPath:
+            path: /etc/cni/net.d
+            type: ""
+          name: cni-net-dir
+        - hostPath:
+            path: /var/run/dockershim.sock
+            type: ""
+          name: dockershim
+        - hostPath:
+            path: /run/xtables.lock
+            type: ""
+          name: xtables-lock
+        - hostPath:
+            path: /var/log/aws-routed-eni
+            type: DirectoryOrCreate
+          name: log-dir
+        - hostPath:
+            path: /var/run/aws-node
+            type: DirectoryOrCreate
+          name: run-dir
+        - name: aws-node-token-gckb5
+          secret:
+            defaultMode: 420
+            secretName: aws-node-token-gckb5
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:20:09Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:20:23Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:20:23Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:19:55Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://51b609dbfdfd1fa9d6cf167b8536d7c81eb3508bc105b5e138a80ae2d02df8f3
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+          lastState: {}
+          name: aws-node
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:20:12Z"
+      hostIP: 10.0.4.92
+      initContainerStatuses:
+        - containerID: docker://fa30e6cae6ad25deb6b80d7014a1d522e2d516a4b5e7de3e8e0eddceeddc6768
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+          lastState: {}
+          name: aws-vpc-cni-init
+          ready: true
+          restartCount: 0
+          state:
+            terminated:
+              containerID: docker://fa30e6cae6ad25deb6b80d7014a1d522e2d516a4b5e7de3e8e0eddceeddc6768
+              exitCode: 0
+              finishedAt: "2021-12-01T00:20:08Z"
+              reason: Completed
+              startedAt: "2021-12-01T00:20:08Z"
+      phase: Running
+      podIP: 10.0.4.92
+      podIPs:
+        - ip: 10.0.4.92
+      qosClass: Burstable
+      startTime: "2021-12-01T00:19:55Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:17:53Z"
+      generateName: aws-node-
+      labels:
+        controller-revision-hash: 599f44bc77
+        k8s-app: aws-node
+        pod-template-generation: "1"
+      name: aws-node-8zg45
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: aws-node
+          uid: a100ca04-a7eb-4612-8d9d-e93f22f32cfd
+      resourceVersion: "1039218"
+      uid: 114998df-d7b5-4f68-bf9b-212a4f888e26
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-5-51.ec2.internal
+      containers:
+        - env:
+            - name: ADDITIONAL_ENI_TAGS
+              value: '{}'
+            - name: AWS_VPC_CNI_NODE_PORT_SUPPORT
+              value: "true"
+            - name: AWS_VPC_ENI_MTU
+              value: "9001"
+            - name: AWS_VPC_K8S_CNI_CONFIGURE_RPFILTER
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_CUSTOM_NETWORK_CFG
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_EXTERNALSNAT
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_LOGLEVEL
+              value: DEBUG
+            - name: AWS_VPC_K8S_CNI_LOG_FILE
+              value: /host/var/log/aws-routed-eni/ipamd.log
+            - name: AWS_VPC_K8S_CNI_RANDOMIZESNAT
+              value: prng
+            - name: AWS_VPC_K8S_CNI_VETHPREFIX
+              value: eni
+            - name: AWS_VPC_K8S_PLUGIN_LOG_FILE
+              value: /var/log/aws-routed-eni/plugin.log
+            - name: AWS_VPC_K8S_PLUGIN_LOG_LEVEL
+              value: DEBUG
+            - name: DISABLE_INTROSPECTION
+              value: "false"
+            - name: DISABLE_METRICS
+              value: "false"
+            - name: ENABLE_POD_ENI
+              value: "false"
+            - name: MY_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            - name: WARM_ENI_TARGET
+              value: "1"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          livenessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: aws-node
+          ports:
+            - containerPort: 61678
+              hostPort: 61678
+              name: metrics
+              protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /host/etc/cni/net.d
+              name: cni-net-dir
+            - mountPath: /host/var/log/aws-routed-eni
+              name: log-dir
+            - mountPath: /var/run/aws-node
+              name: run-dir
+            - mountPath: /var/run/dockershim.sock
+              name: dockershim
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      initContainers:
+        - env:
+            - name: DISABLE_TCP_EARLY_DEMUX
+              value: "false"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          name: aws-vpc-cni-init
+          resources: {}
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      nodeName: ip-10-0-5-51.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: aws-node
+      serviceAccountName: aws-node
+      terminationGracePeriodSeconds: 10
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /opt/cni/bin
+            type: ""
+          name: cni-bin-dir
+        - hostPath:
+            path: /etc/cni/net.d
+            type: ""
+          name: cni-net-dir
+        - hostPath:
+            path: /var/run/dockershim.sock
+            type: ""
+          name: dockershim
+        - hostPath:
+            path: /run/xtables.lock
+            type: ""
+          name: xtables-lock
+        - hostPath:
+            path: /var/log/aws-routed-eni
+            type: DirectoryOrCreate
+          name: log-dir
+        - hostPath:
+            path: /var/run/aws-node
+            type: DirectoryOrCreate
+          name: run-dir
+        - name: aws-node-token-gckb5
+          secret:
+            defaultMode: 420
+            secretName: aws-node-token-gckb5
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:18:05Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:18:14Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:18:14Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:17:53Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://41434dc653f2e9c983834597458d7514e91921c3034bf0109521defb44307530
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+          lastState: {}
+          name: aws-node
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:18:09Z"
+      hostIP: 10.0.5.51
+      initContainerStatuses:
+        - containerID: docker://8c6942ef02d13830e799ab89a6935a5ebfe3d4a6b406630cfa679410f89931af
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+          lastState: {}
+          name: aws-vpc-cni-init
+          ready: true
+          restartCount: 0
+          state:
+            terminated:
+              containerID: docker://8c6942ef02d13830e799ab89a6935a5ebfe3d4a6b406630cfa679410f89931af
+              exitCode: 0
+              finishedAt: "2021-12-01T00:18:04Z"
+              reason: Completed
+              startedAt: "2021-12-01T00:18:04Z"
+      phase: Running
+      podIP: 10.0.5.51
+      podIPs:
+        - ip: 10.0.5.51
+      qosClass: Burstable
+      startTime: "2021-12-01T00:17:53Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:09:46Z"
+      generateName: aws-node-
+      labels:
+        controller-revision-hash: 599f44bc77
+        k8s-app: aws-node
+        pod-template-generation: "1"
+      name: aws-node-w4bjw
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: aws-node
+          uid: a100ca04-a7eb-4612-8d9d-e93f22f32cfd
+      resourceVersion: "1037499"
+      uid: 0958070f-06b4-4b4d-b643-2a4cc9d4fe3a
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-3-123.ec2.internal
+      containers:
+        - env:
+            - name: ADDITIONAL_ENI_TAGS
+              value: '{}'
+            - name: AWS_VPC_CNI_NODE_PORT_SUPPORT
+              value: "true"
+            - name: AWS_VPC_ENI_MTU
+              value: "9001"
+            - name: AWS_VPC_K8S_CNI_CONFIGURE_RPFILTER
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_CUSTOM_NETWORK_CFG
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_EXTERNALSNAT
+              value: "false"
+            - name: AWS_VPC_K8S_CNI_LOGLEVEL
+              value: DEBUG
+            - name: AWS_VPC_K8S_CNI_LOG_FILE
+              value: /host/var/log/aws-routed-eni/ipamd.log
+            - name: AWS_VPC_K8S_CNI_RANDOMIZESNAT
+              value: prng
+            - name: AWS_VPC_K8S_CNI_VETHPREFIX
+              value: eni
+            - name: AWS_VPC_K8S_PLUGIN_LOG_FILE
+              value: /var/log/aws-routed-eni/plugin.log
+            - name: AWS_VPC_K8S_PLUGIN_LOG_LEVEL
+              value: DEBUG
+            - name: DISABLE_INTROSPECTION
+              value: "false"
+            - name: DISABLE_METRICS
+              value: "false"
+            - name: ENABLE_POD_ENI
+              value: "false"
+            - name: MY_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            - name: WARM_ENI_TARGET
+              value: "1"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          livenessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: aws-node
+          ports:
+            - containerPort: 61678
+              hostPort: 61678
+              name: metrics
+              protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+                - /app/grpc-health-probe
+                - -addr=:50051
+            failureThreshold: 3
+            initialDelaySeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /host/etc/cni/net.d
+              name: cni-net-dir
+            - mountPath: /host/var/log/aws-routed-eni
+              name: log-dir
+            - mountPath: /var/run/aws-node
+              name: run-dir
+            - mountPath: /var/run/dockershim.sock
+              name: dockershim
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      initContainers:
+        - env:
+            - name: DISABLE_TCP_EARLY_DEMUX
+              value: "false"
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imagePullPolicy: Always
+          name: aws-vpc-cni-init
+          resources: {}
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /host/opt/cni/bin
+              name: cni-bin-dir
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: aws-node-token-gckb5
+              readOnly: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: aws-node
+      serviceAccountName: aws-node
+      terminationGracePeriodSeconds: 10
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /opt/cni/bin
+            type: ""
+          name: cni-bin-dir
+        - hostPath:
+            path: /etc/cni/net.d
+            type: ""
+          name: cni-net-dir
+        - hostPath:
+            path: /var/run/dockershim.sock
+            type: ""
+          name: dockershim
+        - hostPath:
+            path: /run/xtables.lock
+            type: ""
+          name: xtables-lock
+        - hostPath:
+            path: /var/log/aws-routed-eni
+            type: DirectoryOrCreate
+          name: log-dir
+        - hostPath:
+            path: /var/run/aws-node
+            type: DirectoryOrCreate
+          name: run-dir
+        - name: aws-node-token-gckb5
+          secret:
+            defaultMode: 420
+            secretName: aws-node-token-gckb5
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:10:00Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:10:09Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:10:09Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:09:46Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://451f79468b40918dac944085e548c2b14fc51de4369c1a872b8bf606412863bd
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:f310c918ee2b4ebced76d2d64a2ec128dde3b364d1b495f0ae73011f489d474d
+          lastState: {}
+          name: aws-node
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:10:05Z"
+      hostIP: 10.0.3.123
+      initContainerStatuses:
+        - containerID: docker://d5048e4949f5812b068d0b76c5e9272f179336fb708c7272c4a598606352b9af
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.7.5-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:d96d712513464de6ce94e422634a25546565418f20d1b28d3bce399d578f3296
+          lastState: {}
+          name: aws-vpc-cni-init
+          ready: true
+          restartCount: 0
+          state:
+            terminated:
+              containerID: docker://d5048e4949f5812b068d0b76c5e9272f179336fb708c7272c4a598606352b9af
+              exitCode: 0
+              finishedAt: "2021-12-01T00:09:59Z"
+              reason: Completed
+              startedAt: "2021-12-01T00:09:59Z"
+      phase: Running
+      podIP: 10.0.3.123
+      podIPs:
+        - ip: 10.0.3.123
+      qosClass: Burstable
+      startTime: "2021-12-01T00:09:47Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        eks.amazonaws.com/compute-type: ec2
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:16:35Z"
+      generateName: coredns-65bfc5645f-
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+        pod-template-hash: 65bfc5645f
+      name: coredns-65bfc5645f-79qzt
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: coredns-65bfc5645f
+          uid: 885a3348-eb05-480e-b1da-6909cb37b33b
+      resourceVersion: "1038834"
+      uid: 1ea439b9-d762-48d0-a1d1-870f74bd5f5d
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: beta.kubernetes.io/os
+                    operator: In
+                    values:
+                      - linux
+                  - key: beta.kubernetes.io/arch
+                    operator: In
+                    values:
+                      - amd64
+                      - arm64
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: k8s-app
+                      operator: In
+                      values:
+                        - kube-dns
+                topologyKey: kubernetes.io/hostname
+              weight: 100
+      containers:
+        - args:
+            - -conf
+            - /etc/coredns/Corefile
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: coredns
+          ports:
+            - containerPort: 53
+              name: dns
+              protocol: UDP
+            - containerPort: 53
+              name: dns-tcp
+              protocol: TCP
+            - containerPort: 9153
+              name: metrics
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 170Mi
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+                - NET_BIND_SERVICE
+              drop:
+                - all
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/coredns
+              name: config-volume
+              readOnly: true
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: coredns-token-h2vfn
+              readOnly: true
+      dnsPolicy: Default
+      enableServiceLinks: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000000000
+      priorityClassName: system-cluster-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: coredns
+      serviceAccountName: coredns
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - emptyDir: {}
+          name: tmp
+        - configMap:
+            defaultMode: 420
+            items:
+              - key: Corefile
+                path: Corefile
+            name: coredns
+          name: config-volume
+        - name: coredns-token-h2vfn
+          secret:
+            defaultMode: 420
+            secretName: coredns-token-h2vfn
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:35Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:45Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:45Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:35Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://418a79672764c328234707dcbe6b860908e2cf88267a38f8fe4108db2a52ad41
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns@sha256:f7a695d2ca5d864c23c8ac0140178ca2119f857c96f67ef87718b9b4286fa398
+          lastState: {}
+          name: coredns
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:16:40Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.245
+      podIPs:
+        - ip: 10.0.3.245
+      qosClass: Burstable
+      startTime: "2021-12-01T00:16:35Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        eks.amazonaws.com/compute-type: ec2
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:16:35Z"
+      generateName: coredns-65bfc5645f-
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+        pod-template-hash: 65bfc5645f
+      name: coredns-65bfc5645f-zkbb5
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: ReplicaSet
+          name: coredns-65bfc5645f
+          uid: 885a3348-eb05-480e-b1da-6909cb37b33b
+      resourceVersion: "1038820"
+      uid: 2625ee50-92b5-437d-ab58-c4e0d064be9b
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: beta.kubernetes.io/os
+                    operator: In
+                    values:
+                      - linux
+                  - key: beta.kubernetes.io/arch
+                    operator: In
+                    values:
+                      - amd64
+                      - arm64
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: k8s-app
+                      operator: In
+                      values:
+                        - kube-dns
+                topologyKey: kubernetes.io/hostname
+              weight: 100
+      containers:
+        - args:
+            - -conf
+            - /etc/coredns/Corefile
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: coredns
+          ports:
+            - containerPort: 53
+              name: dns
+              protocol: UDP
+            - containerPort: 53
+              name: dns-tcp
+              protocol: TCP
+            - containerPort: 9153
+              name: metrics
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 170Mi
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+                - NET_BIND_SERVICE
+              drop:
+                - all
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/coredns
+              name: config-volume
+              readOnly: true
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: coredns-token-h2vfn
+              readOnly: true
+      dnsPolicy: Default
+      enableServiceLinks: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000000000
+      priorityClassName: system-cluster-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: coredns
+      serviceAccountName: coredns
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 300
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 300
+      volumes:
+        - emptyDir: {}
+          name: tmp
+        - configMap:
+            defaultMode: 420
+            items:
+              - key: Corefile
+                path: Corefile
+            name: coredns
+          name: config-volume
+        - name: coredns-token-h2vfn
+          secret:
+            defaultMode: 420
+            secretName: coredns-token-h2vfn
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:35Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:41Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:41Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:16:35Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://de0bde86d4e656dc4c64c4413fef641ac5e0845ede77e56e7792b74ea4c0917a
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns@sha256:f7a695d2ca5d864c23c8ac0140178ca2119f857c96f67ef87718b9b4286fa398
+          lastState: {}
+          name: coredns
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:16:40Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.164
+      podIPs:
+        - ip: 10.0.3.164
+      qosClass: Burstable
+      startTime: "2021-12-01T00:16:35Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:09:46Z"
+      generateName: kube-proxy-
+      labels:
+        controller-revision-hash: 64f675c554
+        k8s-app: kube-proxy
+        pod-template-generation: "1"
+      name: kube-proxy-bskvs
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: kube-proxy
+          uid: e429759c-355c-4c0c-83bf-41b4aeb7abb0
+      resourceVersion: "1037451"
+      uid: 056c45f9-3ef0-4e5f-bdc9-a22a24bb6571
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-3-123.ec2.internal
+      containers:
+        - command:
+            - kube-proxy
+            - --v=2
+            - --config=/var/lib/kube-proxy-config/config
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imagePullPolicy: IfNotPresent
+          name: kube-proxy
+          resources:
+            requests:
+              cpu: 100m
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/log
+              name: varlog
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /lib/modules
+              name: lib-modules
+              readOnly: true
+            - mountPath: /var/lib/kube-proxy/
+              name: kubeconfig
+            - mountPath: /var/lib/kube-proxy-config/
+              name: config
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: kube-proxy-token-hnn6x
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: kube-proxy
+      serviceAccountName: kube-proxy
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/log
+            type: ""
+          name: varlog
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - hostPath:
+            path: /lib/modules
+            type: ""
+          name: lib-modules
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy
+          name: kubeconfig
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy-config
+          name: config
+        - name: kube-proxy-token-hnn6x
+          secret:
+            defaultMode: 420
+            secretName: kube-proxy-token-hnn6x
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:09:47Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:09:58Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:09:58Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:09:46Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://7ccc0b93ada6a5cdc8ebe4876f8f1a6a77718842cfadfd155cd4c5c0a84cd33c
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+          lastState: {}
+          name: kube-proxy
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:09:58Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.123
+      podIPs:
+        - ip: 10.0.3.123
+      qosClass: Burstable
+      startTime: "2021-12-01T00:09:47Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:17:53Z"
+      generateName: kube-proxy-
+      labels:
+        controller-revision-hash: 64f675c554
+        k8s-app: kube-proxy
+        pod-template-generation: "1"
+      name: kube-proxy-pbvq6
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: kube-proxy
+          uid: e429759c-355c-4c0c-83bf-41b4aeb7abb0
+      resourceVersion: "1039151"
+      uid: ed4b78ca-1020-4b8c-8ed1-ea10f074b597
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-5-51.ec2.internal
+      containers:
+        - command:
+            - kube-proxy
+            - --v=2
+            - --config=/var/lib/kube-proxy-config/config
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imagePullPolicy: IfNotPresent
+          name: kube-proxy
+          resources:
+            requests:
+              cpu: 100m
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/log
+              name: varlog
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /lib/modules
+              name: lib-modules
+              readOnly: true
+            - mountPath: /var/lib/kube-proxy/
+              name: kubeconfig
+            - mountPath: /var/lib/kube-proxy-config/
+              name: config
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: kube-proxy-token-hnn6x
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      nodeName: ip-10-0-5-51.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: kube-proxy
+      serviceAccountName: kube-proxy
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/log
+            type: ""
+          name: varlog
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - hostPath:
+            path: /lib/modules
+            type: ""
+          name: lib-modules
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy
+          name: kubeconfig
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy-config
+          name: config
+        - name: kube-proxy-token-hnn6x
+          secret:
+            defaultMode: 420
+            secretName: kube-proxy-token-hnn6x
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:17:53Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:18:04Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:18:04Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:17:53Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://a5f2f2ce1010a97e3f6d93853d5ef43c1337d558a9762d179c8fceff603f0285
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+          lastState: {}
+          name: kube-proxy
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:18:03Z"
+      hostIP: 10.0.5.51
+      phase: Running
+      podIP: 10.0.5.51
+      podIPs:
+        - ip: 10.0.5.51
+      qosClass: Burstable
+      startTime: "2021-12-01T00:17:53Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+      creationTimestamp: "2021-12-01T00:19:55Z"
+      generateName: kube-proxy-
+      labels:
+        controller-revision-hash: 64f675c554
+        k8s-app: kube-proxy
+        pod-template-generation: "1"
+      name: kube-proxy-tqnmz
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: kube-proxy
+          uid: e429759c-355c-4c0c-83bf-41b4aeb7abb0
+      resourceVersion: "1039603"
+      uid: e7ce0ce9-c07a-49ed-a0a9-453a2e884482
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-4-92.ec2.internal
+      containers:
+        - command:
+            - kube-proxy
+            - --v=2
+            - --config=/var/lib/kube-proxy-config/config
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imagePullPolicy: IfNotPresent
+          name: kube-proxy
+          resources:
+            requests:
+              cpu: 100m
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/log
+              name: varlog
+            - mountPath: /run/xtables.lock
+              name: xtables-lock
+            - mountPath: /lib/modules
+              name: lib-modules
+              readOnly: true
+            - mountPath: /var/lib/kube-proxy/
+              name: kubeconfig
+            - mountPath: /var/lib/kube-proxy-config/
+              name: config
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: kube-proxy-token-hnn6x
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      hostNetwork: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: kube-proxy
+      serviceAccountName: kube-proxy
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/network-unavailable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/log
+            type: ""
+          name: varlog
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - hostPath:
+            path: /lib/modules
+            type: ""
+          name: lib-modules
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy
+          name: kubeconfig
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy-config
+          name: config
+        - name: kube-proxy-token-hnn6x
+          secret:
+            defaultMode: 420
+            secretName: kube-proxy-token-hnn6x
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:19:55Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:20:07Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:20:07Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2021-12-01T00:19:55Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://0e9636523d40cc4a1c62d14147487fcd99150d9a963c60cec933ac5f88983d45
+          image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.20.7-eksbuild.1
+          imageID: docker-pullable://602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:4181a2abfad8ce4311fa88b7cd12cd03fb483a6aa7a1a4e508865fa84d171c0c
+          lastState: {}
+          name: kube-proxy
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2021-12-01T00:20:07Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.92
+      podIPs:
+        - ip: 10.0.4.92
+      qosClass: Burstable
+      startTime: "2021-12-01T00:19:55Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+        scheduler.alpha.kubernetes.io/critical-pod: ""
+      creationTimestamp: "2022-02-07T22:50:20Z"
+      generateName: nvidia-device-plugin-daemonset-
+      labels:
+        controller-revision-hash: 77f6c9bdbd
+        name: nvidia-device-plugin-ds
+        pod-template-generation: "1"
+      name: nvidia-device-plugin-daemonset-6qnrh
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: nvidia-device-plugin-daemonset
+          uid: 0d680a7b-b12a-4f7f-95e2-027723bc2040
+      resourceVersion: "16725425"
+      uid: fe5dfdfe-a933-4525-b63f-f8c37a02ae59
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-5-51.ec2.internal
+      containers:
+        - args:
+            - --fail-on-init-error=false
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imagePullPolicy: IfNotPresent
+          name: nvidia-device-plugin-ctr
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/lib/kubelet/device-plugins
+              name: device-plugin
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-jnmx2
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-5-51.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: nvidia.com/gpu
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: ""
+          name: device-plugin
+        - name: default-token-jnmx2
+          secret:
+            defaultMode: 420
+            secretName: default-token-jnmx2
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:21Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:29Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:29Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:20Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://1e639de69efdbead229f5ac32485b8f467320aa5c74f39bf94c2f5e59bedbc80
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imageID: docker-pullable://nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+          lastState: {}
+          name: nvidia-device-plugin-ctr
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-07T22:50:28Z"
+      hostIP: 10.0.5.51
+      phase: Running
+      podIP: 10.0.5.217
+      podIPs:
+        - ip: 10.0.5.217
+      qosClass: BestEffort
+      startTime: "2022-02-07T22:50:21Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+        scheduler.alpha.kubernetes.io/critical-pod: ""
+      creationTimestamp: "2022-02-07T22:50:20Z"
+      generateName: nvidia-device-plugin-daemonset-
+      labels:
+        controller-revision-hash: 77f6c9bdbd
+        name: nvidia-device-plugin-ds
+        pod-template-generation: "1"
+      name: nvidia-device-plugin-daemonset-7xthw
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: nvidia-device-plugin-daemonset
+          uid: 0d680a7b-b12a-4f7f-95e2-027723bc2040
+      resourceVersion: "16725423"
+      uid: 18c457fd-121f-4032-a265-39c42b690d80
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-4-92.ec2.internal
+      containers:
+        - args:
+            - --fail-on-init-error=false
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imagePullPolicy: IfNotPresent
+          name: nvidia-device-plugin-ctr
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/lib/kubelet/device-plugins
+              name: device-plugin
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-jnmx2
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-4-92.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: nvidia.com/gpu
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: ""
+          name: device-plugin
+        - name: default-token-jnmx2
+          secret:
+            defaultMode: 420
+            secretName: default-token-jnmx2
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:21Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:28Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:28Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:20Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://576dc85cd0e1534611cdee631bd48e2e2d3fb2e87ca79c7024dfec84d710c3d0
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imageID: docker-pullable://nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+          lastState: {}
+          name: nvidia-device-plugin-ctr
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-07T22:50:28Z"
+      hostIP: 10.0.4.92
+      phase: Running
+      podIP: 10.0.4.73
+      podIPs:
+        - ip: 10.0.4.73
+      qosClass: BestEffort
+      startTime: "2022-02-07T22:50:21Z"
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      annotations:
+        kubernetes.io/psp: eks.privileged
+        scheduler.alpha.kubernetes.io/critical-pod: ""
+      creationTimestamp: "2022-02-07T22:50:20Z"
+      generateName: nvidia-device-plugin-daemonset-
+      labels:
+        controller-revision-hash: 77f6c9bdbd
+        name: nvidia-device-plugin-ds
+        pod-template-generation: "1"
+      name: nvidia-device-plugin-daemonset-d4p4j
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: DaemonSet
+          name: nvidia-device-plugin-daemonset
+          uid: 0d680a7b-b12a-4f7f-95e2-027723bc2040
+      resourceVersion: "16725413"
+      uid: 88ee35f6-1d2c-4f55-a793-18856ef423fa
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - ip-10-0-3-123.ec2.internal
+      containers:
+        - args:
+            - --fail-on-init-error=false
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imagePullPolicy: IfNotPresent
+          name: nvidia-device-plugin-ctr
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /var/lib/kubelet/device-plugins
+              name: device-plugin
+            - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              name: default-token-jnmx2
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      nodeName: ip-10-0-3-123.ec2.internal
+      preemptionPolicy: PreemptLowerPriority
+      priority: 2000001000
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: nvidia.com/gpu
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/disk-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/memory-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/pid-pressure
+          operator: Exists
+        - effect: NoSchedule
+          key: node.kubernetes.io/unschedulable
+          operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: ""
+          name: device-plugin
+        - name: default-token-jnmx2
+          secret:
+            defaultMode: 420
+            secretName: default-token-jnmx2
+    status:
+      conditions:
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:20Z"
+          status: "True"
+          type: Initialized
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:28Z"
+          status: "True"
+          type: Ready
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:28Z"
+          status: "True"
+          type: ContainersReady
+        - lastProbeTime: null
+          lastTransitionTime: "2022-02-07T22:50:20Z"
+          status: "True"
+          type: PodScheduled
+      containerStatuses:
+        - containerID: docker://81ba455ac100059f7133522c76cd6fa7acca3ac78c62a188f20f41c3e2c558c2
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.10.0
+          imageID: docker-pullable://nvcr.io/nvidia/k8s-device-plugin@sha256:5b967b3e92900797a74e0f7cd71005747fa3154503986676f372b9d82fe1d898
+          lastState: {}
+          name: nvidia-device-plugin-ctr
+          ready: true
+          restartCount: 0
+          started: true
+          state:
+            running:
+              startedAt: "2022-02-07T22:50:27Z"
+      hostIP: 10.0.3.123
+      phase: Running
+      podIP: 10.0.3.202
+      podIPs:
+        - ip: 10.0.3.202
+      qosClass: BestEffort
+      startTime: "2022-02-07T22:50:20Z"
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

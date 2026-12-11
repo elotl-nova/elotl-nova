@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: test-ysqlsh-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: test-ysqlsh-job
+        image: "yugabytedb/yugabyte:2.15.3.2-b1"
+        command: ["cd", "/home/yugabyte", "&&", "ysqlsh", "-h", "yb-tserver-0.yb-tservers.yb-demo"]
+      restartPolicy: Never

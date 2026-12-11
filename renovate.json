@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["at any time"],
+  "dependencyDashboard": false,
+  "enabledManagers": ["dockerfile"],
+  "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "matchFileNames": ["Dockerfile.nova-scheduler", "Dockerfile.nova-agent"],
+      "pinDigests": true,
+      "groupName": "docker base images"
+    },
+    {
+      "matchDepNames": ["docker/dockerfile"],
+      "enabled": false
+    }
+  ]
+}

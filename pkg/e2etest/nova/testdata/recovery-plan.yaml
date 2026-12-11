@@ -1,0 +1,29 @@
+---
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: example-recovery-plan
+spec:
+  alertLabels:
+    app: example-app
+    alertname: testalert
+  steps:
+    - type: readField
+      readField:
+        apiVersion: "v1"
+        resource: "configmaps"
+        namespace: "default"
+        name: "example-cm"
+        fieldPath: "data.old"
+        outputKey: "Value"
+    - type: patch
+      patch:
+        apiVersion: "v1"
+        resource: "configmaps"
+        namespace: "default"
+        name: "example-cm"
+        override:
+          fieldPath: "data.newValue"
+          value:
+            raw: "{{ .Values.Value }}"
+        patchType: "application/strategic-merge-patch+json"

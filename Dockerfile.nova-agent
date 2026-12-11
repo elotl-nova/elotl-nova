@@ -1,0 +1,94 @@
+# syntax=docker/dockerfile:1.4
+
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Version metadata is computed on the host (where git is available) and passed
+# in so the in-container make never needs git.
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+# Build helm chart in a separate docker worker so we don't have to install
+# helm on the builder.
+FROM alpine/helm:4.3.2@sha256:a3b9d617c0c30a6c488cebb429c4ba83995a26dc2184599af5fd408a361b2e67 as helm
+
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+RUN apk add --no-cache gettext make
+
+ENV NOVA_VERSION=${NOVA_VERSION} \
+    GIT_COMMIT=${GIT_COMMIT} \
+    CURRENT_TIME=${CURRENT_TIME}
+
+WORKDIR /build
+COPY --link . .
+
+RUN make pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
+
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 as base
+
+ARG NOVA_VERSION
+ARG GIT_COMMIT
+ARG CURRENT_TIME
+
+# Install make (required for build)
+RUN apk add --no-cache make
+
+ENV NOVA_VERSION=${NOVA_VERSION} \
+    GIT_COMMIT=${GIT_COMMIT} \
+    CURRENT_TIME=${CURRENT_TIME}
+
+# Move to working directory /build
+WORKDIR /build
+
+# Cache dependencies separately from source
+COPY go.* .
+RUN go mod download
+
+FROM base as builder
+ARG MAKE_TARGET
+
+COPY --link . .
+
+COPY --from=helm /build/pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-agent.tgz
+COPY --from=helm /build/charts/agent/Chart.yaml charts/agent/Chart.yaml
+COPY --from=helm /build/pkg/nova/ctl/nova-scheduler.tgz pkg/nova/ctl/nova-scheduler.tgz
+COPY --from=helm /build/charts/scheduler/Chart.yaml charts/scheduler/Chart.yaml
+
+# Run test & build binary
+RUN --mount=type=cache,target=/root/.cache/go-build \
+  rm -f ${MAKE_TARGET} && make ${MAKE_TARGET}
+
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+
+RUN apk add --no-cache ca-certificates iptables curl bash
+
+# Create a new user with a specific UID
+RUN addgroup -g 10001 atlas && \
+    adduser -u 10001 -G atlas -D atlas && \
+    mkdir -m 755 /logs && \
+    chown atlas:atlas /logs
+
+# Copy the binary and set permissions
+COPY --from=builder --chmod=755 /build/nova-agent /nova-agent
+
+# Switch to the new user
+USER atlas
+
+ENTRYPOINT /nova-agent "$0" "$@"

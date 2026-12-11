@@ -1,0 +1,147 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apiserver
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+    component: apiserver
+  annotations:
+    kube-score/ignore: pod-networkpolicy, container-security-context-readonlyrootfilesystem, container-security-context-user-group-id, deployment-replicas
+spec:
+  replicas: {{ .Values.apiserver.replicaCount }}
+  selector:
+    matchLabels:
+      component: apiserver
+  template:
+    metadata:
+      labels:
+        {{- include "nova-scheduler.labels" . | nindent 8 }}
+        component: apiserver
+    spec:
+      {{- $was := include "nova-scheduler.workloadAwareScheduling" . | fromJson }}
+      terminationGracePeriodSeconds: 30
+      initContainers:
+      - name: wait-for-etcd
+        image: {{ .Values.etcd.image.repository }}:{{ .Values.etcd.image.tag }}
+        imagePullPolicy: {{ .Values.etcd.image.pullPolicy }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - /usr/local/bin/etcdctl
+        - --endpoints=https://etcd-client.{{ .Release.Namespace }}.svc.cluster.local:2379
+        - --cacert=/etc/etcd/pki/ca.crt
+        - --cert=/etc/etcd/pki/apiserver-etcd-client.crt
+        - --key=/etc/etcd/pki/apiserver-etcd-client.key
+        - --command-timeout=5s
+        - endpoint
+        - health
+        volumeMounts:
+        - name: etcd-cert
+          mountPath: /etc/etcd/pki
+          readOnly: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+            ephemeral-storage: 1Mi
+          limits:
+            cpu: 400m
+            memory: 128Mi
+            ephemeral-storage: 64Mi
+      containers:
+      - name: apiserver
+        image: {{ .Values.apiserver.image.repository }}:{{ $was.apiserverTag | default .Values.apiserver.image.tag }}
+        imagePullPolicy: {{ .Values.apiserver.image.pullPolicy }}
+        command:
+        - kube-apiserver
+        - --authorization-mode=RBAC
+        - --client-ca-file=/etc/kubernetes/pki/ca.crt
+        - --enable-admission-plugins=NodeRestriction
+        - --enable-bootstrap-token-auth=true
+        - --etcd-cafile=/etc/etcd/pki/ca.crt
+        - --etcd-certfile=/etc/etcd/pki/apiserver-etcd-client.crt
+        - --etcd-keyfile=/etc/etcd/pki/apiserver-etcd-client.key
+        - --etcd-servers=https://etcd-client.{{ .Release.Namespace }}.svc.cluster.local:2379
+        - --disable-admission-plugins=StorageObjectInUseProtection,ServiceAccount
+        - --runtime-config={{ $was.runtimeConfig }}
+        {{- with $was.featureGates }}
+        - --feature-gates={{ . }}
+        {{- end }}
+        - --secure-port=6443
+        - --service-account-issuer=https://apiserver.{{ .Release.Namespace }}.svc.cluster.local
+        - --service-account-key-file=/etc/kubernetes/pki/sa.key
+        - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+        - --service-cluster-ip-range={{ .Values.serviceClusterIPRange }}
+        - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+        - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+        - --requestheader-allowed-names=front-proxy-client
+        - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+        - --requestheader-extra-headers-prefix=X-Remote-Extra-
+        - --requestheader-group-headers=X-Remote-Group
+        - --requestheader-username-headers=X-Remote-User
+        - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+        - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+        - --v={{ .Values.apiserver.logLevel }}
+        ports:
+        - name: http
+          containerPort: 6443
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /livez
+            port: 6443
+            scheme: HTTPS
+          failureThreshold: {{ .Values.apiserver.livenessProbe.failureThreshold }}
+          initialDelaySeconds: {{ .Values.apiserver.livenessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .Values.apiserver.livenessProbe.periodSeconds }}
+          successThreshold: {{ .Values.apiserver.livenessProbe.successThreshold }}
+          timeoutSeconds: {{ .Values.apiserver.livenessProbe.timeoutSeconds }}
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 6443
+            scheme: HTTPS
+          failureThreshold: {{ .Values.apiserver.readinessProbe.failureThreshold }}
+          periodSeconds: {{ .Values.apiserver.readinessProbe.periodSeconds }}
+          successThreshold: {{ .Values.apiserver.readinessProbe.successThreshold }}
+          timeoutSeconds: {{ .Values.apiserver.readinessProbe.timeoutSeconds }}
+        volumeMounts:
+        - name: nova-cert
+          mountPath: /etc/kubernetes/pki
+          readOnly: true
+        - name: etcd-cert
+          mountPath: /etc/etcd/pki
+          readOnly: true
+        resources:
+          {{- toYaml .Values.apiserver.resources | nindent 10 }}
+      volumes:
+      - name: nova-cert
+        secret:
+          secretName: nova-cert
+      - name: etcd-cert
+        secret:
+          secretName: etcd-cert
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecret.name }}

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-plugin-test-group
+  namespace: default
+  labels:
+    pluginGetSchedulegroups: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-plugin-test-group
+  template:
+    metadata:
+      labels:
+        app: nginx-plugin-test-group
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable

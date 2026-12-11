@@ -1,0 +1,24 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: spread-group-policy-divide-without
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: group-policy
+  spreadConstraints:
+    topologyKey: kubernetes.io/metadata.name
+    spreadMode: Divide
+  clusterSelector:
+    matchExpressions:
+    - key: kubernetes.io/metadata.name
+      operator: In
+      values:
+      - kind-workload-1
+      - kind-workload-2
+  resourceSelectors:
+    labelSelectors:
+    - matchLabels:
+        group-policy: spread-policy-divide-without

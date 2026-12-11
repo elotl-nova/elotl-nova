@@ -1,0 +1,24 @@
+# Place every VM request (a Pod labeled vmware.elotl.co/vm-request=true in the vm-requests namespace) on ONE
+# DRS cluster with enough free capacity, preferring workload-1 (DC0_C0) over workload-2 (DC0_C1). Requests that
+# share a vm-group label are placed together, as a unit.
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: vmware-drs-policy
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: ${VM_REQUEST_NAMESPACE}
+  groupBy:
+    labelKey: vm-group
+  orderedClusterSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - ${NOVA_CLUSTER_1}
+          - ${NOVA_CLUSTER_2}
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          vmware.elotl.co/vm-request: "true"

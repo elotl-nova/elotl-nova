@@ -1,0 +1,1389 @@
+apiVersion: v1
+items:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2022-02-15T01:18:33Z"
+      name: agent
+      resourceVersion: "20054003"
+      uid: 44c8cade-fe78-439f-86c1-58288b3fc730
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: nova-agent
+    subjects:
+      - kind: ServiceAccount
+        name: nova-agent
+        namespace: elotl
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: aws-node
+      resourceVersion: "229"
+      uid: 37e69412-3d17-4b59-941d-5503bea490fe
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: aws-node
+    subjects:
+      - kind: ServiceAccount
+        name: aws-node
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:19Z"
+      labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cainjector
+      name: cert-manager-cainjector
+      resourceVersion: "3527"
+      uid: df457180-a39d-4c15-8937-59954035a65e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-cainjector
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager-cainjector
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T23:08:57Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: cert-manager
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-approve:cert-manager-io
+      resourceVersion: "33106"
+      uid: bf910f0b-13b8-4d9f-9b32-776d18625b3e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-approve:cert-manager-io
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:20Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-certificates
+      resourceVersion: "3532"
+      uid: d6b342d3-1ce3-4b17-bea0-f505392f1326
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-certificates
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:21Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-challenges
+      resourceVersion: "3536"
+      uid: d01c958a-670d-489a-b312-4f6680d45b36
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-challenges
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:20Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-clusterissuers
+      resourceVersion: "3530"
+      uid: 8a844ef0-8b31-4521-a6ff-e5686d38f4dc
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-clusterissuers
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:21Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-ingress-shim
+      resourceVersion: "3539"
+      uid: 648a9494-9012-4328-812c-9c232e3d508f
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-ingress-shim
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:19Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-issuers
+      resourceVersion: "3528"
+      uid: 5c7a446e-7154-44f5-b447-eeb516d71405
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-issuers
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:20Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-orders
+      resourceVersion: "3535"
+      uid: e8067f5c-2d78-402a-b891-38b648344981
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-orders
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T23:08:57Z"
+      labels:
+        app: webhook
+        app.kubernetes.io/component: webhook
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: webhook
+      name: cert-manager-webhook:subjectaccessreviews
+      resourceVersion: "33107"
+      uid: 9af5b851-f7f3-4ddf-b6bf-dcca8be15af4
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-webhook:subjectaccessreviews
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager-webhook
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: cluster-admin
+      resourceVersion: "165"
+      uid: 15598b61-d10c-4e2a-9ae7-39961d89d01e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cluster-admin
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:masters
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:addon-manager
+      resourceVersion: "240"
+      uid: 22fcb3c2-dc37-40d7-b9c2-68d7d4eebcd4
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:addon-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:addon-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:certificate-controller
+      resourceVersion: "86"
+      uid: 6643ea09-efbe-450b-b4d9-5015e94139f2
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:certificate-controller
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:certificate-controller
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:certificate-controller-approver
+      resourceVersion: "87"
+      uid: 4162768f-22aa-47ba-9def-0ae328d1d1a5
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:certificate-controller-approver
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:certificate-controller
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:cluster-event-watcher
+      resourceVersion: "93"
+      uid: 9d907b60-b872-4fef-87c1-eb253a60796b
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:cluster-event-watcher
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:cluster-event-watcher
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:fargate-manager
+      resourceVersion: "256"
+      uid: 19050739-85c4-45df-a775-5bb9ab20bf8f
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:fargate-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:fargate-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:fargate-scheduler
+      resourceVersion: "95"
+      uid: 418b839f-e08f-4e97-ab1d-5f8eaa73ee12
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:fargate-scheduler
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:fargate-scheduler
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:k8s-metrics
+      resourceVersion: "105"
+      uid: 02be473d-1232-4593-9ced-c51197cf4db6
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:k8s-metrics
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:k8s-metrics
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: kube-proxy
+        k8s-app: kube-proxy
+      name: eks:kube-proxy
+      resourceVersion: "261"
+      uid: e4ccd27b-17d5-44b1-afe7-61f1c5051e1e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:node-proxier
+    subjects:
+      - kind: ServiceAccount
+        name: kube-proxy
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:kube-proxy-fargate
+      resourceVersion: "255"
+      uid: e4d7b0c9-6287-4876-b67a-704bf359d043
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:node-proxier
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:node-proxier
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: kube-proxy
+        k8s-app: kube-proxy
+      name: eks:kube-proxy-windows
+      resourceVersion: "252"
+      uid: d6b7ab65-aff4-45ff-868c-3cfca9b07386
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:node-proxier
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: eks:kube-proxy-windows
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: node
+      name: eks:node-bootstrapper
+      resourceVersion: "263"
+      uid: d1256d68-32d0-47af-a1b6-780bf2b541c2
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:node-bootstrapper
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:bootstrappers
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:nodes
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:node-manager
+      resourceVersion: "238"
+      uid: 3aeb14ea-5def-4c36-bcc6-a48aa5e95abd
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:node-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:node-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:nodewatcher
+      resourceVersion: "109"
+      uid: dc11839a-f973-41ec-bb7c-d9894846d379
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:nodewatcher
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:nodewatcher
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:pod-identity-mutating-webhook
+      resourceVersion: "114"
+      uid: a480ea65-ee25-4439-844e-17095bd9e3b1
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:pod-identity-mutating-webhook
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:pod-identity-mutating-webhook
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: pod-security-policy
+        kubernetes.io/cluster-service: "true"
+      name: eks:podsecuritypolicy:authenticated
+      resourceVersion: "267"
+      uid: 9dcbbcda-07d8-4748-b96c-46bee2654128
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: eks:podsecuritypolicy:privileged
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:authenticated
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2022-01-11T07:11:24Z"
+      name: karmada-controller-manager
+      resourceVersion: "10842605"
+      uid: e89c1268-c878-4e71-9e91-1491edf58aea
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: karmada-controller-manager
+    subjects:
+      - kind: ServiceAccount
+        name: karmada-controller-manager
+        namespace: karmada-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-controller
+      resourceVersion: "16697565"
+      uid: 2afb799e-6398-464f-8996-6df6abf79ca6
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: karpenter-controller
+    subjects:
+      - kind: ServiceAccount
+        name: karpenter
+        namespace: karpenter
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-webhook
+      resourceVersion: "16697564"
+      uid: a1721dde-1559-4550-aabe-a09d1e51b4b5
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: karpenter-webhook
+    subjects:
+      - kind: ServiceAccount
+        name: karpenter
+        namespace: karpenter
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2022-02-15T01:27:11Z"
+      name: nova-agent
+      resourceVersion: "20056779"
+      uid: a5c4635d-0fe4-4c6d-b73c-3b1d5b767b80
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: nova-agent
+    subjects:
+      - kind: ServiceAccount
+        name: nova-agent
+        namespace: elotl
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        helm.sh/hook: pre-install
+        helm.sh/hook-delete-policy: before-hook-creation
+      creationTimestamp: "2022-02-03T01:48:18Z"
+      name: selfsigned
+      resourceVersion: "15674409"
+      uid: e832b2e0-4814-4eab-a26e-f744b52b209e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: selfsigned
+    subjects:
+      - kind: ServiceAccount
+        name: selfsigned
+        namespace: cert-manager-test
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:basic-user
+      resourceVersion: "168"
+      uid: 50d3d225-51a0-41ad-8e89-4bd7a5540cae
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:basic-user
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:authenticated
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:attachdetach-controller
+      resourceVersion: "177"
+      uid: 21932019-e59a-4fac-b16a-f74fa9084161
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:attachdetach-controller
+    subjects:
+      - kind: ServiceAccount
+        name: attachdetach-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:certificate-controller
+      resourceVersion: "202"
+      uid: 1e055917-6a62-4bb1-ac81-0d96b6ba0fe7
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:certificate-controller
+    subjects:
+      - kind: ServiceAccount
+        name: certificate-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:clusterrole-aggregation-controller
+      resourceVersion: "178"
+      uid: bb13a155-f70b-43e6-9926-9d07a820bbb8
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:clusterrole-aggregation-controller
+    subjects:
+      - kind: ServiceAccount
+        name: clusterrole-aggregation-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:cronjob-controller
+      resourceVersion: "179"
+      uid: 696046e2-25ba-47c4-9eb2-b410df061f76
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:cronjob-controller
+    subjects:
+      - kind: ServiceAccount
+        name: cronjob-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:daemon-set-controller
+      resourceVersion: "180"
+      uid: c6533d30-4f92-4482-a20c-c6fc75a8a219
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:daemon-set-controller
+    subjects:
+      - kind: ServiceAccount
+        name: daemon-set-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:deployment-controller
+      resourceVersion: "181"
+      uid: 615e4a59-979d-4890-b7d7-5c7c53b7b942
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:deployment-controller
+    subjects:
+      - kind: ServiceAccount
+        name: deployment-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:disruption-controller
+      resourceVersion: "182"
+      uid: 7100143f-55a4-4968-8fbc-f47a36520f70
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:disruption-controller
+    subjects:
+      - kind: ServiceAccount
+        name: disruption-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpoint-controller
+      resourceVersion: "183"
+      uid: 82ee8ea2-ad9a-439a-a875-7e626590627e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:endpoint-controller
+    subjects:
+      - kind: ServiceAccount
+        name: endpoint-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpointslice-controller
+      resourceVersion: "184"
+      uid: b1d5a630-a3be-47c2-b99d-a670493976fb
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:endpointslice-controller
+    subjects:
+      - kind: ServiceAccount
+        name: endpointslice-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpointslicemirroring-controller
+      resourceVersion: "185"
+      uid: 1af64880-39c6-4bc6-a67d-c5d7e9a53d21
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:endpointslicemirroring-controller
+    subjects:
+      - kind: ServiceAccount
+        name: endpointslicemirroring-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:expand-controller
+      resourceVersion: "186"
+      uid: 4d464920-8444-4bd1-8a33-e26d8a280508
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:expand-controller
+    subjects:
+      - kind: ServiceAccount
+        name: expand-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:generic-garbage-collector
+      resourceVersion: "187"
+      uid: 5c6c8118-119e-4114-877a-f26835a92061
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:generic-garbage-collector
+    subjects:
+      - kind: ServiceAccount
+        name: generic-garbage-collector
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:horizontal-pod-autoscaler
+      resourceVersion: "188"
+      uid: e0e82e1c-efcb-4bef-9b8f-3d8892db59b1
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:horizontal-pod-autoscaler
+    subjects:
+      - kind: ServiceAccount
+        name: horizontal-pod-autoscaler
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:job-controller
+      resourceVersion: "189"
+      uid: dddbf941-0735-4144-b6b6-ffe738889528
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:job-controller
+    subjects:
+      - kind: ServiceAccount
+        name: job-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:namespace-controller
+      resourceVersion: "190"
+      uid: 1da6cca2-20ea-4c82-a775-d851f41b3113
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:namespace-controller
+    subjects:
+      - kind: ServiceAccount
+        name: namespace-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:node-controller
+      resourceVersion: "191"
+      uid: 7f27af17-c51f-48bb-bfd7-87be422b047d
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:node-controller
+    subjects:
+      - kind: ServiceAccount
+        name: node-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:persistent-volume-binder
+      resourceVersion: "192"
+      uid: b8f2a549-98c0-4882-9271-7664cc759f52
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:persistent-volume-binder
+    subjects:
+      - kind: ServiceAccount
+        name: persistent-volume-binder
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pod-garbage-collector
+      resourceVersion: "193"
+      uid: 0f1b2f27-9c60-4154-a753-9cc1a14eb834
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:pod-garbage-collector
+    subjects:
+      - kind: ServiceAccount
+        name: pod-garbage-collector
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pv-protection-controller
+      resourceVersion: "204"
+      uid: 5ad202f0-3de5-4e04-8c98-b73ec0592c57
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:pv-protection-controller
+    subjects:
+      - kind: ServiceAccount
+        name: pv-protection-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pvc-protection-controller
+      resourceVersion: "203"
+      uid: a71febdc-d22b-4e9b-a06e-0a7fe91d0346
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:pvc-protection-controller
+    subjects:
+      - kind: ServiceAccount
+        name: pvc-protection-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:replicaset-controller
+      resourceVersion: "194"
+      uid: d053aa4a-1077-43b3-93ea-ec44bdf4173d
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:replicaset-controller
+    subjects:
+      - kind: ServiceAccount
+        name: replicaset-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:replication-controller
+      resourceVersion: "195"
+      uid: b66b9b54-2a7c-4e15-a1a8-c138ad1f5cb3
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:replication-controller
+    subjects:
+      - kind: ServiceAccount
+        name: replication-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:resourcequota-controller
+      resourceVersion: "196"
+      uid: 30c890fa-0678-43b7-b69e-9bba5fb03f62
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:resourcequota-controller
+    subjects:
+      - kind: ServiceAccount
+        name: resourcequota-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:root-ca-cert-publisher
+      resourceVersion: "206"
+      uid: c70e683c-3964-438e-a3af-25261b579893
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:root-ca-cert-publisher
+    subjects:
+      - kind: ServiceAccount
+        name: root-ca-cert-publisher
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:route-controller
+      resourceVersion: "197"
+      uid: 7bd8a983-76ce-4e61-97c8-47e9b409d323
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:route-controller
+    subjects:
+      - kind: ServiceAccount
+        name: route-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:service-account-controller
+      resourceVersion: "198"
+      uid: 02b12291-88bf-4d1e-991b-7cba9e8dbfef
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:service-account-controller
+    subjects:
+      - kind: ServiceAccount
+        name: service-account-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:service-controller
+      resourceVersion: "199"
+      uid: 3f9327b2-f497-41db-8a73-ff327cec207b
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:service-controller
+    subjects:
+      - kind: ServiceAccount
+        name: service-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:statefulset-controller
+      resourceVersion: "200"
+      uid: 5e6fb940-67dd-471f-b290-25d509216698
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:statefulset-controller
+    subjects:
+      - kind: ServiceAccount
+        name: statefulset-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:ttl-after-finished-controller
+      resourceVersion: "205"
+      uid: cb540982-7c6b-4fd7-b3d2-bbe258ff53b9
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:ttl-after-finished-controller
+    subjects:
+      - kind: ServiceAccount
+        name: ttl-after-finished-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:ttl-controller
+      resourceVersion: "201"
+      uid: 604790a3-77cd-43f4-a4ac-4ca9cfcbeb91
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:controller:ttl-controller
+    subjects:
+      - kind: ServiceAccount
+        name: ttl-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:coredns
+      resourceVersion: "245"
+      uid: 63f8bab0-90ea-41ae-8d3c-a15a3c62cba2
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:coredns
+    subjects:
+      - kind: ServiceAccount
+        name: coredns
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:discovery
+      resourceVersion: "167"
+      uid: 528b4c44-5e7d-4584-b10e-cd685e03f3cf
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:discovery
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:authenticated
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-controller-manager
+      resourceVersion: "171"
+      uid: 25d6318f-bb0a-47f3-91ba-a680ddcbd1b0
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:kube-controller-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-controller-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-dns
+      resourceVersion: "172"
+      uid: 4d3d148a-03c1-4a2b-9589-9aa562b6fb9e
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:kube-dns
+    subjects:
+      - kind: ServiceAccount
+        name: kube-dns
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-scheduler
+      resourceVersion: "173"
+      uid: f69098c7-50fb-453d-8037-76b3e88ffabf
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:kube-scheduler
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-scheduler
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:monitoring
+      resourceVersion: "166"
+      uid: 673a6488-85d9-4449-a833-fcf1fef75205
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:monitoring
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:monitoring
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node
+      resourceVersion: "175"
+      uid: 93b87e5d-a1d0-40f9-b33c-2bbefcf1e3d8
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:node
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node-proxier
+      resourceVersion: "170"
+      uid: 0e46d45a-754f-43d5-a361-72d33fc5f51d
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:node-proxier
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-proxy
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:public-info-viewer
+      resourceVersion: "169"
+      uid: 0c19aa6a-0c15-4019-983a-a78a18ce89df
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:public-info-viewer
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:authenticated
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:unauthenticated
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:service-account-issuer-discovery
+      resourceVersion: "176"
+      uid: 5312eff6-9787-4aaf-af64-53087c1f27e2
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:service-account-issuer-discovery
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: Group
+        name: system:serviceaccounts
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:volume-scheduler
+      resourceVersion: "174"
+      uid: 6864913f-7b23-4886-879f-c6c56ea6b3da
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:volume-scheduler
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-scheduler
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: vpc-resource-controller-rolebinding
+      resourceVersion: "284"
+      uid: c77a35f6-430e-409f-b043-c87a8d04c411
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: vpc-resource-controller-role
+    subjects:
+      - kind: ServiceAccount
+        name: vpc-resource-controller
+        namespace: kube-system
+      - kind: ServiceAccount
+        name: eks-vpc-resource-controller
+        namespace: kube-system
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

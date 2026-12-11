@@ -1,0 +1,101 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nova-agent.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-agent.labels" . | nindent 4 }}
+  annotations:
+    prometheus.io/port: "9090"
+    prometheus.io/scrape: "true"
+    kube-score/ignore: pod-networkpolicy, container-image-pull-policy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "nova-agent.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        {{- include "nova-agent.selectorLabels" . | nindent 8 }}
+      annotations:
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      securityContext:
+        {{- toYaml .Values.securityContext.pod | nindent 8 }}
+      containers:
+      - name: nova-agent
+        image: {{ include "nova-agent.image" . }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        command:
+        - /nova-agent
+        - --cluster-name={{ include "nova-agent.clusterName" . }}
+        - --control-plane-kubeconfig=/etc/nova/kubeconfig
+        - --namespace={{ .Values.controlPlaneNamespace | default .Release.Namespace }}
+        - --v={{ .Values.logVerbosity }}
+        {{- if .Values.namespacesExcludeActive }}
+        - --namespaces-exclude-active={{ .Values.namespacesExcludeActive }}
+        {{- end }}
+        - --orchestration-enabled={{ .Values.orchestrationEnabled }}
+        - --rescheduling-enabled={{ .Values.reschedulingEnabled }}
+        {{- if .Values.rescheduleInitialDelay }}
+        - --reschedule-initial-delay={{ .Values.rescheduleInitialDelay }}
+        {{- end }}
+        - --add-nvidia-runtime-class={{ .Values.addNvidiaRuntimeClass }}
+        - --kube-api-qps={{ .Values.kubeAPIQPS }}
+        - --kube-api-burst={{ .Values.kubeAPIBurst }}
+        {{- range .Values.extraArgs }}
+        - {{ . }}
+        {{- end }}
+        {{- with .Values.pprofAddr }}
+        env:
+        - name: NOVA_PPROF_ADDR
+          value: {{ . | quote }}
+        {{- end }}
+        resources:
+          {{- toYaml .Values.resources | nindent 10 }}
+        securityContext:
+          {{- toYaml .Values.securityContext.container | nindent 10 }}
+        volumeMounts:
+        - mountPath: /etc/nova
+          name: nova-cluster-init-kubeconfig
+          readOnly: true
+      restartPolicy: Always
+      serviceAccountName: {{ .Values.serviceAccount.name }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+      - name: nova-cluster-init-kubeconfig
+        secret:
+          secretName: {{ .Values.controlPlaneKubeconfig.secretName }}

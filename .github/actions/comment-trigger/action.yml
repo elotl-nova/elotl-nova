@@ -1,0 +1,91 @@
+name: 'Comment Trigger'
+description: 'Checks for trigger phrase in PR comment and adds reaction'
+inputs:
+  trigger-phrase:
+    description: 'The phrase to trigger the action'
+    required: true
+  reaction:
+    description: 'The reaction emoji to add (default: rocket)'
+    required: false
+    default: 'rocket'
+  github-token:
+    description: 'GitHub token for API access'
+    required: true
+outputs:
+  triggered:
+    description: 'Whether the trigger phrase was found'
+    value: ${{ steps.check.outputs.triggered }}
+  pr-ref:
+    description: 'The PR head commit SHA (works for fork PRs, and pins the commit as of the trigger comment)'
+    value: ${{ steps.request.outputs.pr-ref }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Check comment trigger
+      id: check
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const comment = context.payload.comment.body.trim().toLowerCase().replace(/^\//, '');
+          const triggerPhrase = '${{ inputs.trigger-phrase }}'.trim().toLowerCase();
+          if (comment !== triggerPhrase) {
+            core.setOutput("triggered", false);
+            return;
+          }
+          // Only users with write access or higher may trigger these runs: they
+          // check out PR code and run with repository secrets (cloud credentials).
+          // Use the collaborator permission API rather than author_association,
+          // which can report private org members as CONTRIBUTOR on public repos.
+          const username = context.payload.comment.user.login;
+          let permission = 'none';
+          try {
+            const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              username,
+            });
+            permission = data.permission;
+          } catch (err) {
+            core.warning(`Could not determine permission for ${username}: ${err.message}`);
+          }
+          const allowed = ['admin', 'maintain', 'write'].includes(permission);
+          if (!allowed) {
+            core.notice(`Ignoring trigger "${triggerPhrase}" from ${username} (permission: ${permission}); write access is required.`);
+            await github.rest.reactions.createForIssueComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              comment_id: context.payload.comment.id,
+              content: 'confused',
+            });
+          }
+          core.setOutput("triggered", allowed);
+    - name: Add reaction
+      if: steps.check.outputs.triggered == 'true'
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const commentId = context.payload.comment.id;
+          await github.rest.reactions.createForIssueComment({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            comment_id: commentId,
+            content: "${{ inputs.reaction }}"
+          });
+    - name: Github API Request
+      if: steps.check.outputs.triggered == 'true'
+      id: request
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+          github-token: ${{ inputs.github-token }}
+          script: |
+            const pr = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.issue.number
+            });
+            // The head commit SHA, not head.ref: a branch name only resolves in
+            // this repository, so fork PRs could not be checked out, and a SHA
+            // also keeps a later push from changing what the maintainer approved.
+            core.setOutput("pr-ref", pr.data.head.sha);

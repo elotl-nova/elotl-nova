@@ -1,0 +1,8 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: ReceivedAlert
+metadata:
+  name: disk-space-warning-alert
+spec:
+  labels:
+    alertname: disk-space-low
+    severity: warning

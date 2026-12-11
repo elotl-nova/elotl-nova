@@ -1,0 +1,52 @@
+name: Nova E2E GKE trigger
+on:
+    issue_comment:
+        types: [created]
+
+permissions:
+  issues: write
+  pull-requests: write
+  contents: read
+  id-token: write
+
+jobs:
+    trigger:
+        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test nova GKE') }}
+        runs-on: ubuntu-latest
+        outputs:
+            ref: ${{ steps.trigger.outputs.pr-ref }}
+            triggered: ${{ steps.trigger.outputs.triggered }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: ./.github/actions/comment-trigger
+              id: trigger
+              with:
+                trigger-phrase: 'test nova GKE'
+                github-token: ${{ secrets.GITHUB_TOKEN }}
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              if: steps.trigger.outputs.triggered == 'true'
+              with:
+                fetch-depth: '0'
+                fetch-tags: true
+                ref: ${{ steps.trigger.outputs.pr-ref }}
+    call_nova_e2e:
+        if: ${{ needs.trigger.outputs.triggered == 'true' }}
+        needs: [trigger]
+        uses: ./.github/workflows/nova_e2e_gke.yaml
+        with:
+            ref: ${{ needs.trigger.outputs.ref }}
+        secrets: inherit
+    post_result_to_pr:
+        if: ${{ always() && needs.trigger.outputs.triggered == 'true' }}
+        needs: ["trigger", "call_nova_e2e"]
+        permissions:
+            pull-requests: write
+        runs-on: ubuntu-latest
+        steps:
+          - uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
+            with:
+                issue: ${{ github.event.issue.number }}
+                allow-repeats: true
+                message: |
+                    GKE: ${{ needs.call_nova_e2e.outputs.nova_e2e_status }}
+                    [${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})

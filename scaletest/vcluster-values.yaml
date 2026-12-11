@@ -1,0 +1,12 @@
+controlPlane:
+  statefulSet:
+    persistence:
+      volumeClaim:
+        enabled: false
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi

@@ -1,0 +1,54 @@
+# Truss model server built by `truss image build` and side-loaded into the kind
+# workload clusters with `kind load docker-image`, hence imagePullPolicy: Never.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: truss-demo
+  labels:
+    app: truss-demo
+    nova-policy: truss
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: truss-demo
+  template:
+    metadata:
+      labels:
+        app: truss-demo
+    spec:
+      containers:
+        - name: model
+          image: truss-demo:dev
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /v1/models/model
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: truss-demo
+  labels:
+    app: truss-demo
+    nova-policy: truss
+spec:
+  selector:
+    app: truss-demo
+  ports:
+    - port: 8080
+      targetPort: 8080

@@ -1,0 +1,45 @@
+name: Envtest
+
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+
+# This will cancel all in Lint and Unit Test workflows for given branch/tag
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  envtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+          fetch-tags: true
+    
+      - uses: ./.github/actions/setup-go-build
+
+      - run: make pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
+
+      - name: Cache envtest binaries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/bin
+          key: envtest-${{ runner.os }}-${{ hashFiles('**/go.mod') }}
+
+      - name: Setup envtest binaries
+        run: make setup-envtest
+
+      - name: Run envtest integration tests
+        run: make test-envtest

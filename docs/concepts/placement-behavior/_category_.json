@@ -1,0 +1,8 @@
+{
+  "label": "Placement Behavior",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "nova/Concepts/placement-behavior/grouping-and-co-location"
+  }
+}

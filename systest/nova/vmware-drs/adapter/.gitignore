@@ -1,0 +1,3 @@
+# binary from `go build` in this directory
+/adapter
+/vmware-drs-adapter

@@ -1,0 +1,102 @@
+apiVersion: v1
+items:
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:10Z"
+      name: default
+      resourceVersion: "221"
+      uid: 1498f277-dc72-4912-8fec-086e64600f51
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2022-02-17T20:32:31Z"
+      name: demo
+      resourceVersion: "21231199"
+      uid: 259edd30-d0de-426d-ac42-8b74aff661b5
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2022-02-15T01:18:32Z"
+      name: elotl
+      resourceVersion: "20053976"
+      uid: 355bd56c-98b3-44b3-8811-219b39eecd40
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2022-01-28T23:34:57Z"
+      name: elotl-cluster-minikube
+      resourceVersion: "14591210"
+      uid: 8995945a-551a-4e89-88d5-0896d89d83ac
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2022-02-07T21:23:42Z"
+      name: karpenter
+      resourceVersion: "16697222"
+      uid: e6c4be05-c481-4cae-96cf-952bfd9bc7a5
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: kube-node-lease
+      resourceVersion: "62"
+      uid: 7b411e85-a343-40ca-a728-f1ea3b7f5013
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: kube-public
+      resourceVersion: "55"
+      uid: 4421b350-e344-4418-bb31-f2459cccf288
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: kube-system
+      resourceVersion: "25"
+      uid: 703e6df9-5968-4148-accf-8ebdf425e4eb
+    spec:
+      finalizers:
+        - kubernetes
+    status:
+      phase: Active
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

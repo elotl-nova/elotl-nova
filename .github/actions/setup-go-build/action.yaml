@@ -1,0 +1,39 @@
+name: Setup Go Build
+description: Setup Go cache and toolchain (expects checkout to be done separately)
+
+inputs:
+  go-version:
+    description: Go version override. Defaults to the version declared in go.mod.
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Go modules
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/go/pkg/mod
+        key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum', '**/go.mod') }}
+        restore-keys: |
+          ${{ runner.os }}-go-${{ hashFiles('**/go.mod') }}
+          ${{ runner.os }}-go-
+        fail-on-cache-miss: false
+
+    - name: Cache Go build cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/go-build
+        key: ${{ runner.os }}-go-build-${{ hashFiles('**/go.sum', '**/go.mod') }}
+        restore-keys: |
+          ${{ runner.os }}-go-build-${{ hashFiles('**/go.mod') }}
+          ${{ runner.os }}-go-build-
+        fail-on-cache-miss: false
+
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: ${{ inputs.go-version }}
+        go-version-file: ${{ inputs.go-version == '' && 'go.mod' || '' }}
+        # Explicit actions/cache steps above already manage the Go module and
+        # build caches. Leaving setup-go's built-in cache on restores into the
+        # same ~/go/pkg/mod path, causing "tar: File exists" (exit 2) warnings.
+        cache: false

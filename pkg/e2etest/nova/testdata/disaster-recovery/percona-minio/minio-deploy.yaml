@@ -1,0 +1,75 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: minio-policy
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: minio
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kind-workload-2
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          app: minio
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: minio
+  labels:
+    app: minio
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minio
+  namespace: minio
+  labels:
+    app: minio
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minio
+  template:
+    metadata:
+      labels:
+        app: minio
+    spec:
+      containers:
+      - name: minio
+        image: "minio/minio@sha256:0a5e7e4c1f638522cdfeaee26e21cbb3a694878fdddf088c5e090df5146eccd8"
+        args:
+        - server
+        - /data
+        env:
+        - name: MINIO_ACCESS_KEY
+          value: "minioadmin"
+        - name: MINIO_SECRET_KEY
+          value: "minioadmin"
+        ports:
+        - containerPort: 9000
+        volumeMounts:
+        - name: storage
+          mountPath: /data
+      volumes:
+      - name: storage
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: minio
+  name: minio
+  namespace: minio
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 172.18.255.240
+  ports:
+  - port: 9000
+    targetPort: 9000
+  selector:
+    app: minio

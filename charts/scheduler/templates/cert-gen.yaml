@@ -1,0 +1,467 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+{{/*
+Certificate generation script - generates all TLS certificates for etcd and the API server.
+*/}}
+{{- define "cert.gen-script" }}
+#!/bin/bash
+set -e
+
+CERT_DIR="/etc/kubernetes/pki"
+ETCD_CERT_DIR="$CERT_DIR/etcd"
+mkdir -p "$ETCD_CERT_DIR"
+
+DAYS=365
+
+# ---------- Main CA ----------
+echo "Generating main CA..."
+openssl ecparam -name prime256v1 -genkey -noout -out "$CERT_DIR/ca.key"
+openssl req -new -x509 -key "$CERT_DIR/ca.key" -out "$CERT_DIR/ca.crt" \
+    -days "$DAYS" \
+    -subj "/CN=nova-ca" \
+    -addext "basicConstraints=critical,CA:TRUE" \
+    -addext "keyUsage=critical,digitalSignature,keyCertSign,cRLSign" \
+    -addext "extendedKeyUsage=serverAuth,clientAuth"
+
+# ---------- etcd server cert ----------
+echo "Generating etcd server certificate..."
+openssl ecparam -name prime256v1 -genkey -noout -out "$ETCD_CERT_DIR/server.key"
+openssl req -new -key "$ETCD_CERT_DIR/server.key" -out "$ETCD_CERT_DIR/server.csr" \
+    -subj "/CN=etcd.{{ .Release.Namespace }}.svc.cluster.local"
+
+cat > "$ETCD_CERT_DIR/server.cnf" << 'SANEOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth,clientAuth
+subjectAltName=@alt_names
+
+[alt_names]
+DNS.1 = *.{{ .Release.Namespace }}.svc.cluster.local
+DNS.2 = *.{{ .Release.Namespace }}.svc
+DNS.3 = localhost
+IP.1 = 127.0.0.1
+SANEOF
+
+openssl x509 -req -in "$ETCD_CERT_DIR/server.csr" \
+    -CA "$CERT_DIR/ca.crt" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -out "$ETCD_CERT_DIR/server.crt" -days "$DAYS" -extfile "$ETCD_CERT_DIR/server.cnf"
+
+# ---------- apiserver etcd client cert ----------
+echo "Generating API server etcd client certificate..."
+openssl genrsa -out "$ETCD_CERT_DIR/apiserver-etcd-client.key" 2048
+openssl req -new -key "$ETCD_CERT_DIR/apiserver-etcd-client.key" \
+    -out "$ETCD_CERT_DIR/apiserver-etcd-client.csr" \
+    -subj "/CN=kube-apiserver-etcd-client/O=system:masters"
+
+cat > "$ETCD_CERT_DIR/apiserver-etcd-client.cnf" << 'EOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=clientAuth
+EOF
+
+openssl x509 -req -in "$ETCD_CERT_DIR/apiserver-etcd-client.csr" \
+    -CA "$CERT_DIR/ca.crt" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -out "$ETCD_CERT_DIR/apiserver-etcd-client.crt" -days "$DAYS" \
+    -extfile "$ETCD_CERT_DIR/apiserver-etcd-client.cnf"
+
+# ---------- Front proxy CA ----------
+echo "Generating front proxy CA..."
+openssl ecparam -name prime256v1 -genkey -noout -out "$CERT_DIR/front-proxy-ca.key"
+openssl req -new -x509 -key "$CERT_DIR/front-proxy-ca.key" -out "$CERT_DIR/front-proxy-ca.crt" \
+    -days "$DAYS" \
+    -subj "/CN=front-proxy-ca" \
+    -addext "basicConstraints=critical,CA:TRUE" \
+    -addext "keyUsage=critical,digitalSignature,keyCertSign,cRLSign" \
+    -addext "extendedKeyUsage=serverAuth,clientAuth"
+
+# ---------- Front proxy client cert ----------
+echo "Generating front proxy client certificate..."
+openssl genrsa -out "$CERT_DIR/front-proxy-client.key" 2048
+openssl req -new -key "$CERT_DIR/front-proxy-client.key" \
+    -out "$CERT_DIR/front-proxy-client.csr" \
+    -subj "/CN=front-proxy-client"
+
+cat > "$CERT_DIR/front-proxy-client.cnf" << 'EOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=clientAuth
+EOF
+
+openssl x509 -req -in "$CERT_DIR/front-proxy-client.csr" \
+    -CA "$CERT_DIR/front-proxy-ca.crt" -CAkey "$CERT_DIR/front-proxy-ca.key" -CAcreateserial \
+    -out "$CERT_DIR/front-proxy-client.crt" -days "$DAYS" \
+    -extfile "$CERT_DIR/front-proxy-client.cnf"
+
+# ---------- API server cert ----------
+echo "Generating API server certificate..."
+openssl ecparam -name prime256v1 -genkey -noout -out "$CERT_DIR/apiserver.key"
+openssl req -new -key "$CERT_DIR/apiserver.key" -out "$CERT_DIR/apiserver.csr" \
+    -subj "/CN=kube-apiserver"
+
+cat > "$CERT_DIR/apiserver.cnf" << 'APISERVEREOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=@alt_names
+
+[alt_names]
+DNS.1 = *.{{ .Release.Namespace }}.svc.cluster.local
+DNS.2 = *.{{ .Release.Namespace }}.svc
+DNS.3 = localhost
+IP.1 = 127.0.0.1
+{{- $dnsIdx := 100 }}{{- $ipIdx := 2 }}
+{{- range .Values.apiserver.ipEndpoints }}
+IP.{{ $ipIdx }} = {{ . }} {{- $ipIdx = add $ipIdx 1 }}
+{{- end }}
+{{- range .Values.apiserver.dnsEndpoints }}
+DNS.{{ $dnsIdx }} = {{ . }} {{- $dnsIdx = add $dnsIdx 1 }}
+{{- end }}
+APISERVEREOF
+
+# Append discovered LoadBalancer endpoint to SANs
+if [ -f "$CERT_DIR/discovered-endpoint" ]; then
+  read TYPE ADDR < "$CERT_DIR/discovered-endpoint"
+  if [ "$TYPE" = "ip" ]; then
+    echo "Adding discovered LB IP to certificate SANs: $ADDR"
+    echo "IP.9000 = $ADDR" >> "$CERT_DIR/apiserver.cnf"
+  elif [ "$TYPE" = "dns" ]; then
+    echo "Adding discovered LB hostname to certificate SANs: $ADDR"
+    echo "DNS.9000 = $ADDR" >> "$CERT_DIR/apiserver.cnf"
+  fi
+fi
+
+openssl x509 -req -in "$CERT_DIR/apiserver.csr" \
+    -CA "$CERT_DIR/ca.crt" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -out "$CERT_DIR/apiserver.crt" -days "$DAYS" -extfile "$CERT_DIR/apiserver.cnf"
+
+# ---------- API server client cert (for admin access) ----------
+echo "Generating API server client certificate..."
+openssl genrsa -out "$CERT_DIR/apiserver-client.key" 2048
+openssl req -new -key "$CERT_DIR/apiserver-client.key" \
+    -out "$CERT_DIR/apiserver-client.csr" \
+    -subj "/CN=nova-admin/O=system:masters"
+
+cat > "$CERT_DIR/apiserver-client.cnf" << 'EOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=clientAuth
+EOF
+
+openssl x509 -req -in "$CERT_DIR/apiserver-client.csr" \
+    -CA "$CERT_DIR/ca.crt" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -out "$CERT_DIR/apiserver-client.crt" -days "$DAYS" \
+    -extfile "$CERT_DIR/apiserver-client.cnf"
+
+# ---------- SA key pair ----------
+echo "Generating service account key pair..."
+openssl genrsa -out "$CERT_DIR/sa.key" 2048
+openssl rsa -in "$CERT_DIR/sa.key" -pubout -out "$CERT_DIR/sa.pub"
+
+# ---------- Webhook TLS cert ----------
+echo "Generating webhook TLS certificate..."
+openssl genrsa -out "$CERT_DIR/webhook-tls.key" 2048
+openssl req -new -key "$CERT_DIR/webhook-tls.key" -out "$CERT_DIR/webhook-tls.csr" \
+    -subj "/CN=nova-webhook.{{ .Release.Namespace }}.svc"
+
+cat > "$CERT_DIR/webhook-tls.cnf" << 'EOF'
+authorityKeyIdentifier=keyid:always
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:nova-webhook.{{ .Release.Namespace }}.svc
+EOF
+
+openssl x509 -req -in "$CERT_DIR/webhook-tls.csr" \
+    -CA "$CERT_DIR/ca.crt" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -out "$CERT_DIR/webhook-tls.crt" -days "$DAYS" -extfile "$CERT_DIR/webhook-tls.cnf"
+
+# ---------- kubeconfig ----------
+echo "Generating kubeconfig..."
+cat > "$CERT_DIR/kubeconfig" << 'EOF'
+apiVersion: v1
+kind: Config
+clusters:
+- cluster:
+    certificate-authority: /etc/kubernetes/pki/ca.crt
+    server: https://apiserver.{{ .Release.Namespace }}.svc.cluster.local
+  name: local
+contexts:
+- context:
+    cluster: local
+    namespace: default
+    user: user
+  name: Default
+current-context: Default
+users:
+- name: user
+  user:
+    client-certificate: /etc/kubernetes/pki/apiserver-client.crt
+    client-key: /etc/kubernetes/pki/apiserver-client.key
+EOF
+
+echo "All certificates generated successfully"
+{{- end }}
+
+{{/*
+Secret creation script - creates etcd-cert and nova-cert Secrets from generated files.
+Only creates each secret if it does not already exist.
+*/}}
+{{- define "cert.create-secrets-script" }}
+#!/bin/bash
+set -e
+
+CERT_DIR="/etc/kubernetes/pki"
+ETCD_CERT_DIR="$CERT_DIR/etcd"
+NAMESPACE="{{ .Release.Namespace }}"
+
+create_secret_if_missing() {
+    local name="$1"
+    shift
+    if kubectl get secret "$name" -n "$NAMESPACE" > /dev/null 2>&1; then
+        echo "Secret $name already exists, skipping creation"
+        return
+    fi
+    echo "Creating Secret $name..."
+    kubectl create secret generic "$name" -n "$NAMESPACE" "$@"
+    echo "Secret $name created successfully"
+}
+
+# etcd-cert
+create_secret_if_missing "etcd-cert" \
+    --from-file=ca.crt="$CERT_DIR/ca.crt" \
+    --from-file=server.crt="$ETCD_CERT_DIR/server.crt" \
+    --from-file=server.key="$ETCD_CERT_DIR/server.key" \
+    --from-file=apiserver-etcd-client.crt="$ETCD_CERT_DIR/apiserver-etcd-client.crt" \
+    --from-file=apiserver-etcd-client.key="$ETCD_CERT_DIR/apiserver-etcd-client.key"
+
+# nova-cert
+create_secret_if_missing "nova-cert" \
+    --from-file=front-proxy-ca.crt="$CERT_DIR/front-proxy-ca.crt" \
+    --from-file=front-proxy-client.crt="$CERT_DIR/front-proxy-client.crt" \
+    --from-file=front-proxy-client.key="$CERT_DIR/front-proxy-client.key" \
+    --from-file=ca.crt="$CERT_DIR/ca.crt" \
+    --from-file=apiserver.crt="$CERT_DIR/apiserver.crt" \
+    --from-file=apiserver.key="$CERT_DIR/apiserver.key" \
+    --from-file=apiserver-etcd-client.crt="$ETCD_CERT_DIR/apiserver-etcd-client.crt" \
+    --from-file=apiserver-etcd-client.key="$ETCD_CERT_DIR/apiserver-etcd-client.key" \
+    --from-file=apiserver-client.crt="$CERT_DIR/apiserver-client.crt" \
+    --from-file=apiserver-client.key="$CERT_DIR/apiserver-client.key" \
+    --from-file=sa.key="$CERT_DIR/sa.key" \
+    --from-file=sa.pub="$CERT_DIR/sa.pub"
+
+# nova-webhook-tls
+create_secret_if_missing "nova-webhook-tls" \
+    --from-file=tls.crt="$CERT_DIR/webhook-tls.crt" \
+    --from-file=tls.key="$CERT_DIR/webhook-tls.key"
+
+# nova-webhook-ca
+create_secret_if_missing "nova-webhook-ca" \
+    --from-file=ca.crt="$CERT_DIR/ca.crt"
+
+# nova-kubeconfig
+create_secret_if_missing "nova-kubeconfig" \
+    --from-file=kubeconfig="$CERT_DIR/kubeconfig"
+{{- end }}
+
+{{/*
+Hook resources for generating all TLS certificates.
+Weights: SA+Role (-10) → RoleBinding (-5) → Job (-1)
+*/}}
+{{- $g := .Values.etcd.certs.generate -}}
+{{- if not (kindIs "bool" $g) }}{{- $g = true }}{{- end -}}
+{{- $existingSecret := .Values.etcd.certs.existingSecret -}}
+{{- if and (eq $g true) (not $existingSecret) }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cert-gen
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cert-gen
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["get", "create"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cert-gen
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cert-gen
+subjects:
+- kind: ServiceAccount
+  name: cert-gen
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cert-gen
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-1"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    kube-score/ignore: pod-networkpolicy, container-security-context-user-group-id
+spec:
+  template:
+    spec:
+      serviceAccountName: cert-gen
+      restartPolicy: Never
+      initContainers:
+      - name: endpoint-discovery
+        image: "{{ .Values.kubectl.image.repository }}:{{ .Values.kubectl.image.tag }}"
+        imagePullPolicy: {{ .Values.kubectl.image.pullPolicy }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - /bin/sh
+        - -c
+        - |
+          NAMESPACE="{{ .Release.Namespace }}"
+          for i in $(seq 1 36); do
+            IP=$(kubectl get service apiserver -n "$NAMESPACE" -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)
+            if [ -n "$IP" ]; then
+              echo "ip $IP" > /etc/kubernetes/pki/discovered-endpoint
+              echo "Discovered LB endpoint: $IP"
+              exit 0
+            fi
+            HOST=$(kubectl get service apiserver -n "$NAMESPACE" -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null)
+            if [ -n "$HOST" ]; then
+              echo "dns $HOST" > /etc/kubernetes/pki/discovered-endpoint
+              echo "Discovered LB endpoint: $HOST"
+              exit 0
+            fi
+            echo "Waiting for LoadBalancer endpoint... ($i/36)"
+            sleep 10
+          done
+          echo "WARNING: Timed out waiting for LoadBalancer endpoint" >&2
+        volumeMounts:
+        - name: certs
+          mountPath: /etc/kubernetes/pki
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+            ephemeral-storage: 1Mi
+          limits:
+            cpu: 400m
+            memory: 128Mi
+            ephemeral-storage: 64Mi
+      - name: cert-generator
+        image: alpine/openssl:3.5.6
+        imagePullPolicy: Always
+        command:
+        - /bin/sh
+        - -c
+        - |
+{{ include "cert.gen-script" . | indent 10 }}
+        volumeMounts:
+        - name: certs
+          mountPath: /etc/kubernetes/pki
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+            ephemeral-storage: 1Mi
+          limits:
+            cpu: 400m
+            memory: 128Mi
+            ephemeral-storage: 64Mi
+      containers:
+      - name: secret-creator
+        image: "{{ .Values.kubectl.image.repository }}:{{ .Values.kubectl.image.tag }}"
+        imagePullPolicy: {{ .Values.kubectl.image.pullPolicy }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - /bin/sh
+        - -c
+        - |
+{{ include "cert.create-secrets-script" . | indent 10 }}
+        volumeMounts:
+        - name: certs
+          mountPath: /etc/kubernetes/pki
+          readOnly: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+            ephemeral-storage: 1Mi
+          limits:
+            cpu: 400m
+            memory: 128Mi
+            ephemeral-storage: 64Mi
+      volumes:
+      - name: certs
+        emptyDir:
+          medium: Memory
+{{- end }}

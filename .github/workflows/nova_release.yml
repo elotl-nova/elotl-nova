@@ -1,0 +1,307 @@
+name: Build and release Nova
+
+on:
+  push:
+    tags:
+      - nova-v*
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+        required: true
+        default: 'nova-v0.0.0-rc0'
+
+permissions:
+  contents: read
+
+env:
+  # SBOM generator (https://github.com/anchore/syft), pinned by multi-arch digest.
+  SYFT_IMAGE: anchore/syft:v1.57.1@sha256:03215d0e98b661d0ecbc8575dbc14d65be1743b5de5df6410aecb7e80f95b060
+
+jobs:
+  e2e-tests-on-release:
+    uses: ./.github/workflows/nova_e2e_novactl_on_release.yml
+    secrets: inherit
+
+  release-images:
+    needs: [e2e-tests-on-release]
+    runs-on:
+      group: Default Larger Runners
+      labels: ubuntu-latest-8-cores
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+        - nova-agent
+        - nova-scheduler
+        - nova-scheduler-no-jit
+        include:
+        - target: nova-agent
+          build-args: MAKE_TARGET=nova-agent
+          dockerfile: Dockerfile.nova-agent
+          image: nova-agent
+        - target: nova-scheduler
+          build-args: NOVA_JIT_HELPERS=enabled
+          dockerfile: Dockerfile.nova-scheduler
+          image: nova-scheduler
+        - target: nova-scheduler-no-jit
+          build-args: NOVA_JIT_HELPERS=disabled
+          dockerfile: Dockerfile.nova-scheduler
+          image: nova-scheduler
+          image_tag_suffix: -no-jit
+
+    concurrency: nova-release-image-${{ matrix.target }}
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+    - uses: ./.github/actions/setup-go-build
+
+    - name: Set tag name
+      id: tag
+      run: |
+        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          echo "tag=${{ github.event.inputs.tags }}" >> $GITHUB_OUTPUT
+        elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+          echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        else
+          # For branch testing, create a test tag name
+          echo "tag=test-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Docker meta
+      id: meta
+      uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+      with:
+        flavor: |
+          latest=false
+        tags: |
+          type=match,pattern=nova-(.*),group=1,value=${{ steps.tag.outputs.tag }}
+
+    # NOVA_VERSION here is docker/metadata-action (from the tag); the e2e uses
+    # git describe. They match on a tag push, diverge only on dispatch.
+    - name: Set build metadata
+      id: build-meta
+      run: |
+        echo "nova_version=${VERSION}" >> $GITHUB_OUTPUT
+        echo "git_commit=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        echo "current_time=$(date +%Y%m%d%H%M%S)" >> $GITHUB_OUTPUT
+      env:
+        VERSION: ${{ steps.meta.outputs.version }}
+
+    - name: Set image name
+      id: image
+      run: echo "repo=$(make -s --no-print-directory print-NOVA_IMAGE_REGISTRY)/${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+
+    - uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+        platforms: linux/amd64,linux/arm64
+
+    - name: Build and push images
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        context: .
+        platforms: linux/amd64,linux/arm64
+        cache-from: type=gha,scope=${{ matrix.target }}
+        cache-to: type=gha,scope=${{ matrix.target }},mode=max
+        build-args: |
+          ${{ matrix.build-args }}
+          NOVA_VERSION=${{ steps.build-meta.outputs.nova_version }}
+          GIT_COMMIT=${{ steps.build-meta.outputs.git_commit }}
+          CURRENT_TIME=${{ steps.build-meta.outputs.current_time }}
+          GOFLAGS=-ldflags=-w -ldflags=-s
+          GOCACHE=/root/.cache/go-build
+          GOMODCACHE=/go/pkg/mod
+        push: true
+        tags: ${{ steps.image.outputs.repo }}:${{ steps.meta.outputs.tags }}${{ matrix.image_tag_suffix }}
+        file: ${{ matrix.dockerfile }}
+
+    # One SPDX SBOM per image and platform, attached to the GitHub release.
+    # syft pulls the pushed image using the registry login from setup-docker
+    # (the Docker Hub images are private), mounted read-only into the container.
+    - name: Generate image SBOMs
+      run: |
+        mkdir -p sbom
+        image="${{ steps.image.outputs.repo }}:${{ steps.meta.outputs.tags }}${{ matrix.image_tag_suffix }}"
+        for platform in linux/amd64 linux/arm64; do
+          out="${{ matrix.target }}-${{ steps.meta.outputs.version }}-${platform/\//-}.spdx.json"
+          docker run --rm \
+            -v "${HOME}/.docker:/dockercfg:ro" -e DOCKER_CONFIG=/dockercfg \
+            -v "${PWD}/sbom:/out" \
+            "${SYFT_IMAGE}" scan "registry:${image}" --platform "${platform}" \
+            -o "spdx-json=/out/${out}" -q
+          echo "generated ${out}"
+        done
+
+    - name: Upload image SBOMs
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: sbom-${{ matrix.target }}
+        path: sbom/*.spdx.json
+        if-no-files-found: error
+        retention-days: 1
+
+  release-packages:
+    runs-on: ubuntu-latest
+    needs: [release-images]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+          - goos: linux
+            goarch: arm64
+          - goos: darwin
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+
+    - name: Package nova artifacts
+      run: |
+        make package-nova
+        # fail here, not at release upload, if no tarball was produced
+        ls nova-${{ matrix.goos }}-${{ matrix.goarch }}-*.tar.gz
+      env:
+        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        GOOS: ${{ matrix.goos }}
+        GOARCH: ${{ matrix.goarch }}
+
+    # SPDX SBOM for the novactl binary, built from its embedded Go module info.
+    # It matches novactl-*, so it is uploaded below and published next to the
+    # binaries in both the Nova and elotl/novactl releases.
+    - name: Generate novactl SBOM
+      run: |
+        bin=$(ls novactl-${{ matrix.goos }}-${{ matrix.goarch }}-* | grep -v '\.spdx\.json$')
+        test "$(echo "$bin" | wc -l)" -eq 1
+        docker run --rm -v "${PWD}:/work" "${SYFT_IMAGE}" \
+          scan "file:/work/${bin}" -o "spdx-json=/work/${bin}.spdx.json" -q
+        echo "generated ${bin}.spdx.json"
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: nova-${{ matrix.goos }}-${{ matrix.goarch }}
+        path: |
+          nova-*-*-*.tar.gz
+          novactl-*
+        retention-days: 1
+
+  create-release:
+    runs-on: ubuntu-latest
+    needs: [release-packages, e2e-tests-on-release]
+    permissions:
+      # gh release create/upload uses GITHUB_TOKEN
+      contents: write
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+
+    - name: Set tag name
+      id: tag
+      run: |
+        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          echo "tag=${{ github.event.inputs.tags }}" >> $GITHUB_OUTPUT
+        elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+          echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        else
+          # For branch testing, create a test tag name
+          echo "tag=test-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Download all artifacts
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        pattern: nova-*
+        merge-multiple: true
+
+    - name: Download image SBOMs
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        pattern: sbom-*
+        merge-multiple: true
+
+    - name: Download supported-k8s-versions artifact
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: supported-k8s-versions
+        path: .
+
+    # The '$' anchor matches only stable tags — release notes intentionally diff
+    # against the last stable release, not the previous rc.
+    # Check the tag, not github.ref_name: on a dispatch ref_name is the branch.
+    - name: Set previous tag for release candidate
+      if: ${{ contains(steps.tag.outputs.tag, '-rc') }}
+      run: |
+        PREVIOUS_TAG=$(git tag --sort=-creatordate | grep -o 'nova-v[0-9]*\.[0-9]*\.[0-9]*$' | xargs | awk '{print $1}')
+        echo "previous_nova_tag=$PREVIOUS_TAG" >> "$GITHUB_ENV"
+
+    # Drop the current tag explicitly (on dispatch it isn't in the list yet), so
+    # the result is correct on both push and dispatch.
+    - name: Set previous tag for release
+      if: ${{ !contains(steps.tag.outputs.tag, '-rc') }}
+      run: |
+        PREVIOUS_TAG=$(git tag --sort=-creatordate \
+          | grep -o 'nova-v[0-9]*\.[0-9]*\.[0-9]*$' \
+          | grep -vxF "${{ steps.tag.outputs.tag }}" \
+          | head -n1)
+        echo "previous_nova_tag=$PREVIOUS_TAG" >> "$GITHUB_ENV"
+
+    - name: Create Nova release and upload artifacts
+      run: |
+        echo "previous tag ${{ env.previous_nova_tag }}"
+        echo "current tag ${{ steps.tag.outputs.tag }}"
+        echo "current ref_name ${{ github.ref_name }}"
+        # Check every asset before creating the release, so a failure leaves
+        # no half-filled release behind to block a re-run.
+        # One bare novactl binary per tarball (per build-matrix platform).
+        novactl_bins=$(ls novactl-*-*-* | grep -v '\.spdx\.json$')
+        test "$(echo "$novactl_bins" | wc -l)" -eq "$(ls nova-*-*-*.tar.gz | wc -l)"
+        sha256sum nova-*-*-*.tar.gz $novactl_bins supported-k8s-versions.txt *.spdx.json > sha256sums.txt
+        # A tag with a suffix (nova-v1.6.0-rc1) is a pre-release and never
+        # becomes "Latest" on this repo's releases. Stable tags leave "Latest"
+        # to GitHub, which picks the highest version, so a hotfix on an older
+        # line doesn't take it over.
+        case "${{ steps.tag.outputs.tag }}" in
+          nova-v*-*) prerelease=--prerelease ;;
+          *) prerelease= ;;
+        esac
+        # Create and upload in one command: gh keeps the release a draft while
+        # uploading, publishes it once every asset is in, and deletes the draft
+        # if an upload fails.
+        gh release create ${{ steps.tag.outputs.tag }} --notes-start-tag=${{ env.previous_nova_tag }} --generate-notes $prerelease \
+          nova-*-*-*.tar.gz $novactl_bins supported-k8s-versions.txt *.spdx.json sha256sums.txt
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Create release in elotl/novactl repo
+      # Publish to novactl only on a real non-rc tag push (a dispatch's ref_name
+      # is the branch, so guarding on event_name avoids running + 422 there).
+      if: ${{ github.event_name == 'push' && !contains(github.ref_name, '-rc') }}
+      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
+      with:
+        artifacts: "novactl-*"
+        repo: "novactl"
+        makeLatest: "true"
+        skipIfReleaseExists: "true"
+        tag: ${{ steps.tag.outputs.tag }}
+        # this is Github fine-grained Personal Access Token
+        # and it expires on Jan 23 2027.
+        # it has write access to this repo + to the elotl/novactl repo.
+        # Detailed permissions:
+        #  Read and Write access to actions, actions variables, code (called Contents), environments, pull requests, secrets, and workflows
+        #  Read access to administration, commit statuses, discussions, merge queues, metadata, and pages
+        #  Read access to organization actions variables, organization secrets, and organization self hosted runners
+        token: ${{ secrets.NOVACTL_RELEASER_PAT }}

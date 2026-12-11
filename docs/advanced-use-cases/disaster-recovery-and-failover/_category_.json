@@ -1,0 +1,8 @@
+{
+  "label": "Disaster Recovery and Failover",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "nova/advanced-use-cases/disaster-recovery-and-failover/index"
+  }
+}

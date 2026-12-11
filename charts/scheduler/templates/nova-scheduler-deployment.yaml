@@ -1,0 +1,226 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+{{- if .Values.scheduler.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nova-scheduler
+  namespace: {{ .Release.Namespace }}
+  labels:
+    component: nova-scheduler
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    prometheus.io/port: "7143"
+    prometheus.io/scrape: "true"
+    kube-score/ignore: pod-networkpolicy, deployment-strategy, deployment-replicas
+spec:
+  replicas: 1
+  minReadySeconds: 5
+  selector:
+    matchLabels:
+      component: nova-scheduler
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        component: nova-scheduler
+      {{- $wasJSON := include "nova-scheduler.workloadAwareScheduling" . }}
+      {{- $was := $wasJSON | fromJson }}
+      {{- if $was.enabled }}
+      annotations:
+        # nova-scheduler reads which Workload-Aware Scheduling APIs are served when it starts, so restart it when
+        # their settings change.
+        nova.elotl.co/workload-aware-scheduling-checksum: {{ $wasJSON | sha256sum | trunc 16 | quote }}
+      {{- end }}
+    spec:
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        fsGroup: 10001
+      serviceAccountName: default
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecret.name | default "elotl" }}
+      containers:
+      - name: scheduler
+        image: "{{ .Values.scheduler.image.repository }}:{{ .Values.scheduler.image.tag | default .Chart.AppVersion }}"
+        imagePullPolicy: {{ .Values.scheduler.image.pullPolicy | default "Always" }}
+        command:
+        - /bin/bash
+        - -c
+        - |
+          cp /etc/nova-config/kubeconfig /etc/nova/kubeconfig && /nova-scheduler \
+            --v=3 \
+            --rbac-controller-enabled \
+            {{ if .Values.scheduler.lunaManagementEnabled }}--luna-management-enabled=true{{ end }} \
+            {{ if .Values.scheduler.multiClusterCapacity }}--multi-cluster-capacity=true{{ end }}{{ if $was.enabled }} --workload-aware-scheduling=true{{ end }} \
+            {{ if .Values.scheduler.skipCapacityRelocate }}--skip-capacity-relocate=true{{ end }} \
+            {{ if .Values.scheduler.checkSingleClusterCapacity }}--check-single-cluster-capacity=true{{ end }} \
+            {{ with .Values.scheduler.capacityReservationTTL }}{{ if not (regexMatch "^[-+]?(0|(([0-9]+(\\.[0-9]*)?|\\.[0-9]+)(ns|us|µs|ms|s|m|h))+)$" (toString .)) }}{{ fail (printf "scheduler.capacityReservationTTL must be a duration with a unit, e.g. \"90s\", got %q" (toString .)) }}{{ end }}--capacity-reservation-ttl={{ . }}{{ end }} \
+            {{ with .Values.scheduler.draIgnoredDeviceClasses }}--dra-ignored-device-classes={{ join "," . | squote }}{{ end }} \
+            {{ if .Values.scheduler.agent.image.repository }}--agent-image-repo={{ .Values.scheduler.agent.image.repository }}{{ end }} \
+            {{ if .Values.scheduler.agent.image.tag }}--agent-image-tag={{ .Values.scheduler.agent.image.tag }}{{ end }} \
+            {{ if eq .Values.scheduler.jit.enterStandbyEnable "true" }}--standby-clusters=true{{ end }} \
+            {{ if .Values.scheduler.jit.enterStandbySecs }}--idle-enter-standby-secs={{ .Values.scheduler.jit.enterStandbySecs }}s{{ end }} \
+            {{ if eq .Values.scheduler.jit.deleteStandbyCluster "true" }}--delete-standby-cluster=true{{ end }} \
+            {{ if eq .Values.scheduler.jit.createClusterIfNeeded "true" }}--create-clusters=true{{ end }} \
+            {{ if .Values.scheduler.jit.maxCreatedClusters }}--max-created-clusters={{ .Values.scheduler.jit.maxCreatedClusters }}{{ end }} \
+            {{ if .Values.scheduler.apiserverEndpointPatch }}--apiserver-endpoint-patch={{ .Values.scheduler.apiserverEndpointPatch }}{{ end }} \
+            {{ with .Values.scheduler.rescheduleInitialDelay }}--reschedule-initial-delay={{ . }}{{ end }} \
+            {{ if .Values.scheduler.createCRDs }}--create-crds=true{{ end }} \
+            --kube-api-qps={{ .Values.scheduler.kubeAPIQPS }} \
+            --kube-api-burst={{ .Values.scheduler.kubeAPIBurst }}
+        env:
+        - name: KUBECONFIG
+          value: /etc/nova/kubeconfig
+        - name: AWS_ACCESS_KEY_ID
+          value: {{ .Values.scheduler.cloud.awsAccessKeyId | quote }}
+        - name: AWS_SECRET_ACCESS_KEY
+          value: {{ .Values.scheduler.cloud.awsSecretAccessKey | quote }}
+        - name: GCE_ACCESS_KEY
+          value: {{ .Values.scheduler.cloud.gceAccessKey | quote }}
+        - name: GCE_PROJECT_ID
+          value: {{ .Values.scheduler.cloud.gcpProjectId | quote }}
+        - name: AZURE_CLIENT_ID
+          value: {{ .Values.scheduler.cloud.azureClientId | quote }}
+        - name: AZURE_CLIENT_SECRET
+          value: {{ .Values.scheduler.cloud.azureClientSecret | quote }}
+        - name: AZURE_TENANT_ID
+          value: {{ .Values.scheduler.cloud.azureTenantId | quote }}
+        - name: CLOUDSDK_CONFIG
+          value: /etc/nova/gcloud
+        - name: CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE
+          value: /etc/nova/service-account.json
+        {{- if .Values.scheduler.jit.kindHostAddress }}
+        - name: KIND_HOST_ADDRESS
+          value: {{ .Values.scheduler.jit.kindHostAddress | quote }}
+        {{- end }}
+        {{- if .Values.scheduler.jit.helperAuthTokenExistingSecret }}
+        - name: HOST_EXECUTE_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.scheduler.jit.helperAuthTokenExistingSecret }}
+              key: {{ .Values.scheduler.jit.helperAuthTokenSecretKey | default "token" }}
+        {{- end }}
+        {{- if .Values.scheduler.alertWebhook.authTokenExistingSecret }}
+        - name: ALERT_WEBHOOK_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.scheduler.alertWebhook.authTokenExistingSecret }}
+              key: {{ .Values.scheduler.alertWebhook.authTokenSecretKey | default "token" }}
+        {{- end }}
+        - name: POD_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.uid
+        - name: LOCK_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        {{- with .Values.scheduler.pprofAddr }}
+        - name: NOVA_PPROF_ADDR
+          value: {{ . | quote }}
+        {{- end }}
+        ports:
+        - name: validation
+          containerPort: 8443
+        - name: recovery
+          containerPort: 7143
+        - name: healthz
+          containerPort: 8081
+        securityContext:
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 250m
+            memory: 64Mi
+            ephemeral-storage: 16Mi
+          limits:
+            cpu: "2"
+            memory: 4Gi
+            ephemeral-storage: 64Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8081
+        volumeMounts:
+        - mountPath: /etc/nova
+          name: nova-etc
+        - mountPath: /etc/kubernetes/pki
+          name: nova-cert
+          readOnly: true
+        - mountPath: /etc/nova-config/kubeconfig
+          name: nova-kubeconfig
+          subPath: kubeconfig
+        - mountPath: /var/serving-cert
+          name: nova-webhook-serving-cert
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /etc/nova/.azure
+          name: azure-config
+        {{- if and .Values.scheduler.cloud.gcpProjectId .Values.scheduler.cloud.gcpAccessKey }}
+        - mountPath: /etc/nova/service-account.json
+          name: gcp-service-account
+          subPath: service-account.json
+        {{- end }}
+      volumes:
+      - name: nova-etc
+        emptyDir:
+          sizeLimit: 8Mi
+      - name: nova-cert
+        secret:
+          secretName: nova-cert
+      - name: nova-kubeconfig
+        secret:
+          secretName: nova-kubeconfig
+      - name: nova-webhook-serving-cert
+        projected:
+          sources:
+          - secret:
+              name: nova-webhook-tls
+          - secret:
+              name: nova-webhook-ca
+              items:
+              - key: ca.crt
+                path: ca.crt/ca.crt
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: azure-config
+        emptyDir:
+          sizeLimit: 16Mi
+      {{- if and .Values.scheduler.cloud.gcpProjectId .Values.scheduler.cloud.gcpAccessKey }}
+      - name: gcp-service-account
+        secret:
+          secretName: {{ .Values.scheduler.cloud.gcpSecretName | default "nova-scheduler-access-key" }}
+      {{- end }}
+{{- end }}

@@ -1,0 +1,26 @@
+name: 'Set up Trivy'
+description: 'Set up the latest version of Trivy'
+inputs:
+  trivy-version:
+    description: 'The version of Trivy to install (optional)'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Trivy
+      shell: bash
+      run: |
+        if [ "${{ inputs.trivy-version }}" = "latest" ]; then
+          TRIVY_VERSION=$(curl -sSL "https://api.github.com/repos/aquasecurity/trivy/releases/latest" | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
+        else
+          TRIVY_VERSION="${{ inputs.trivy-version }}"
+        fi
+        
+        echo "Installing Trivy version $TRIVY_VERSION"
+        
+        curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" | tar xz -C ${HOME}
+        chmod +x ${HOME}/trivy
+        
+        echo "${HOME}" >> $GITHUB_PATH

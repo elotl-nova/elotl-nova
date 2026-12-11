@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-plugin-test
+  namespace: default
+  labels:
+    app: nginx-plugin-test
+  annotations:
+    nova.elotl.co/cluster: kind-workload-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-plugin-test
+  template:
+    metadata:
+      labels:
+        app: nginx-plugin-test
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable

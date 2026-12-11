@@ -1,0 +1,632 @@
+apiVersion: v1
+items:
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:21Z"
+      name: kube-root-ca.crt
+      namespace: default
+      resourceVersion: "412"
+      uid: 633c9209-1a55-4894-b9d6-5967ff133eaf
+  - apiVersion: v1
+    binaryData:
+      idle-node-deadlines: e30=
+      scale-requests: e30=
+      unavailable-node-type-deadlines: e30=
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2022-01-07T20:11:51Z"
+      name: luna-manager-state
+      namespace: default
+      resourceVersion: "10827988"
+      uid: 8348f84e-14f7-42b9-8ef5-fb6ed1177be9
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2022-02-17T20:32:31Z"
+      name: kube-root-ca.crt
+      namespace: demo
+      resourceVersion: "21231200"
+      uid: f9b7343f-367b-4d74-b16d-60780b6fdfd7
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2022-01-28T23:34:57Z"
+      name: kube-root-ca.crt
+      namespace: elotl-cluster-minikube
+      resourceVersion: "14591212"
+      uid: c716b527-3d7d-46b8-951a-82f7fc00e762
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2022-02-15T01:18:32Z"
+      name: kube-root-ca.crt
+      namespace: elotl
+      resourceVersion: "20053977"
+      uid: 8c75eeae-20da-4ddd-baac-836860fd6930
+  - apiVersion: v1
+    data:
+      zap-logger-config: |
+        {
+          "level": "info",
+          "development": false,
+          "disableStacktrace": true,
+          "disableCaller": true,
+          "sampling": {
+            "initial": 100,
+            "thereafter": 100
+          },
+          "outputPaths": ["stdout"],
+          "errorOutputPaths": ["stderr"],
+          "encoding": "console",
+          "encoderConfig": {
+            "timeKey": "time",
+            "levelKey": "level",
+            "nameKey": "logger",
+            "callerKey": "caller",
+            "messageKey": "message",
+            "stacktraceKey": "stacktrace",
+            "levelEncoder": "capital",
+            "timeEncoder": "iso8601"
+          }
+        }
+    kind: ConfigMap
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:53Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: config-logging
+      namespace: karpenter
+      resourceVersion: "16697561"
+      uid: 34835c58-b2f5-4acf-9995-ad1bd22bea62
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"karpenter-controller-6bd4fdbc48-mtq8x_2b823731-85ef-4fd0-a70b-3d10b6aaa210","leaseDurationSeconds":15,"acquireTime":"2022-02-07T21:25:57Z","renewTime":"2022-02-18T22:24:02Z","leaderTransitions":0}'
+      creationTimestamp: "2022-02-07T21:25:57Z"
+      name: karpenter-leader-election
+      namespace: karpenter
+      resourceVersion: "21683025"
+      uid: c8677774-7486-4d5f-a883-c0b8aa6a1e90
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2022-02-07T21:23:42Z"
+      name: kube-root-ca.crt
+      namespace: karpenter
+      resourceVersion: "16697224"
+      uid: 8374c222-7f21-40a0-8765-1d24264e4a8b
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:21Z"
+      name: kube-root-ca.crt
+      namespace: kube-node-lease
+      resourceVersion: "411"
+      uid: 05cda62c-d0e9-4d45-9a86-ecb7a0241ac1
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:21Z"
+      name: kube-root-ca.crt
+      namespace: kube-public
+      resourceVersion: "410"
+      uid: b9143235-9526-481f-aa7b-08a55da4dc0b
+  - apiVersion: v1
+    data:
+      mapAccounts: |
+        []
+      mapRoles: |
+        - groups:
+          - system:bootstrappers
+          - system:nodes
+          rolearn: arn:aws:iam::123456789012:role/example-systest20211126201344191400000010
+          username: system:node:{{EC2PrivateDNSName}}
+        - groups:
+          - system:bootstrappers
+          - system:nodes
+          rolearn: arn:aws:iam::123456789012:role/example-systest-worker-iam-role
+          username: system:node:{{EC2PrivateDNSName}}
+        - groups:
+          - system:bootstrappers
+          - system:nodes
+          rolearn: arn:aws:iam::123456789012:role/KarpenterNodeRole-example-systest
+          username: system:node:{{EC2PrivateDNSName}}
+      mapUsers: |
+        - groups:
+          - system:masters
+          userarn: arn:aws:iam::123456789012:user/dev1
+          username: dev1
+        - groups:
+          - system:masters
+          userarn: arn:aws:iam::123456789012:user/dev2
+          username: dev2
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:13:47Z"
+      labels:
+        app.kubernetes.io/managed-by: Terraform
+        terraform.io/module: terraform-aws-modules.eks.aws
+      name: aws-auth
+      namespace: kube-system
+      resourceVersion: "21602199"
+      uid: b338433c-8fe1-4eed-ab70-53d20d03d95a
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"cert-manager-cainjector-64c949654c-qch5r_ff632300-0c73-4956-813a-12608196a072","leaseDurationSeconds":15,"acquireTime":"2022-01-15T20:25:32Z","renewTime":"2022-02-15T01:21:24Z","leaderTransitions":4}'
+      creationTimestamp: "2021-11-26T20:36:30Z"
+      name: cert-manager-cainjector-leader-election
+      namespace: kube-system
+      resourceVersion: "20055011"
+      uid: 16f22d8e-61f6-4005-8740-f04f7df551d0
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"cert-manager-cainjector-68b467c55f-gz4kq_7a3a6985-53dd-4225-9c85-2b1b5d042731","leaseDurationSeconds":15,"acquireTime":"2021-11-26T20:36:29Z","renewTime":"2021-12-01T00:13:23Z","leaderTransitions":0}'
+      creationTimestamp: "2021-11-26T20:36:30Z"
+      name: cert-manager-cainjector-leader-election-core
+      namespace: kube-system
+      resourceVersion: "1038289"
+      uid: f397734e-edf1-4b7e-a398-05e1e604da35
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"cert-manager-7dd5854bb4-gz9hx-external-cert-manager-controller","leaseDurationSeconds":60,"acquireTime":"2021-12-01T00:14:18Z","renewTime":"2022-02-15T01:21:19Z","leaderTransitions":1}'
+      creationTimestamp: "2021-11-26T20:36:29Z"
+      name: cert-manager-controller
+      namespace: kube-system
+      resourceVersion: "20054987"
+      uid: c3d81dc9-9a22-40f6-8317-b21b497315eb
+  - apiVersion: v1
+    data:
+      Corefile: |
+        .:53 {
+            errors
+            health
+            kubernetes cluster.local in-addr.arpa ip6.arpa {
+              pods insecure
+              fallthrough in-addr.arpa ip6.arpa
+            }
+            prometheus :9153
+            forward . /etc/resolv.conf
+            cache 30
+            loop
+            reload
+            loadbalance
+        }
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+      name: coredns
+      namespace: kube-system
+      resourceVersion: "246"
+      uid: fc7d4720-8ff0-4ab5-8295-8d3f4fd2d13c
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"ip-172-16-37-184.ec2.internal_ac9da90e-8271-486c-9dd9-93f645ba9890","leaseDurationSeconds":30,"acquireTime":"2022-01-25T20:31:25Z","renewTime":"2022-02-18T22:23:57Z","leaderTransitions":3}'
+      creationTimestamp: "2021-11-26T20:08:26Z"
+      name: cp-vpc-resource-controller
+      namespace: kube-system
+      resourceVersion: "21683006"
+      uid: 63e338ca-fbca-4b89-a684-668c7ab2c7fb
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      annotations:
+        control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"ip-172-16-104-17.ec2.internal","leaseDurationSeconds":30,"acquireTime":"2022-01-25T20:19:29Z","renewTime":"2022-02-18T22:23:57Z","leaderTransitions":2}'
+      creationTimestamp: "2021-11-26T20:08:14Z"
+      name: eks-certificates-controller
+      namespace: kube-system
+      resourceVersion: "21683005"
+      uid: a8e12469-28b8-4152-b87e-ec015bc0971c
+  - apiVersion: v1
+    data:
+      client-ca-file: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYzNVoXDTMxMTEyNDIwMDYzNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKNG
+        oIDgeuK/Aw46RjvoXBRXgwHB//RG0GA8TDNBsS6kwYd6CzdhD6O198q8G1pZ1WUW
+        F+6tqDOoXdKKIJ4rfTuYfvro2ZITA7CO073pwHtFzgLAxUP9D+FvgmRDtuHOfDP2
+        NDC/gBj7H2jopq0TdQmNSGNQoHVjaMshz7BhWppLAwp5kCTyh1hIMHbKQ9qm10y8
+        gM3ScefNg0SrUwzSz9T8AwdDoMoGfQ3FQ/mMnyDfb/C0Y4zBuA4njILbTD9aeL+m
+        eQVkveTucZynKw9N1DHD2OBfXiuVw0JRIHgVnixkOOqWN4L1nqoX9TdVXNVgLcww
+        n0C2d403neSzm9P+XBECAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFCoMp5+7TSAC4CdpVp5v++lfrk8oMA0GCSqGSIb3
+        DQEBCwUAA4IBAQAK+H8tFWfhjPzwUHbyOne0uWcENud74E2zFPSffE41m2pIP2Tu
+        lbzHeKvFAHFdzahzugv6Fs/uS3mMcJBESvkN7LGDs1+Ms2oqpon8KX2IqhvCYKzr
+        3u1luhCQjXILdt2BkBlD5bwBKZykCDMYzZBkHI/Xi/TCDBj+RdOQ1WAV9dnV9dj9
+        /ptNCBPtZ0cyJMz1AMCBFrLkfdYj1VEfka+g1wRzNG5cwza0AqfzDElIpQXOkMn1
+        7O+LgX5oa8jV2V/TiDk8W07bmSOWcWvxSfGbXZDrYw2nopn5RBXzwAwV0WkBqdaD
+        8EzL3B0lzfVkzMZYxZalI+O24h1AixJM85nx
+        -----END CERTIFICATE-----
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMTUxNloXDTMxMTEyNDIwMTUxNlowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMFX
+        OE+oQdR3CVB/IqfBpV4TlCK1KwNfmppcSa91yV9pFYE5mCzs26STCQhvnJCbmpJJ
+        14N1xvAj8/P05UlxI/wI6n87whDUl77ZZZ6KNg+gyf2LAju/BG72zQpz9ygVweqW
+        Z4b80Rift1GfYmNvHxDVSFOSlUvmPxPDAlQqvd9ibbURZvZYFoes56OnuxeSJz0L
+        ivPldPJMMzcmcprxPo6tr9nb5TU9BAyEUc+0cI4g4jlXgGndxTgCsosReXACi9Ou
+        8BsZYCm+4TuR1RwYR2pPf8SX8CwSql4AcAkhnIN72Roybmo9Qp6kadCXa9CVOKXv
+        4FB/uxovZ/Wy1FdPoO8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFM9e+TT9voebdbt0x+hZrvjb33tvMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCtA8CLLYie5Z7ZxkLKAFPFrKjWUCUG+RU1oAB4Ot+tf8awuhKc
+        SSJ3cyjCmV/2m7LOHUJBiMQbTQ6VBA8xh0sJA+Px542KCc7bopCi8B/oTvf9HSNk
+        tspwz6++u0ljF7Q2YZFqjZYyuS4aLWgujp1DUJlWsFfaZPTXzc9/U0AItRonNhV7
+        bMtjWbl8lTtI6beXasnNGalec4Ry2J1C6Ya6taEOZWOB9OV+HYob9qQ1bKDOepdk
+        nBeAER1AAAaWzCpfBDc6815LidV4SmWy24Q1PV0KX3Zh8S8qH4M92uJJf9jsvwrD
+        9a4IzIMG35IDmj/hBV2X9eu/K9k7/G/+Xm76
+        -----END CERTIFICATE-----
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIyMDEyNTE5NDUxOFoXDTMyMDEyMzE5NDUxOFowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOpl
+        cO6dNNF4jykKlYbLCezKEkU5Im8Dbzl2eDN31s4lxGhWQV8RDpUmIwDze/JAlhYQ
+        /8C7CuI5PUGi6dP/Iqg9/vAQc6L2UDpWBjSWfu8PbwaaA5Atc15INlH97M88zDkb
+        eQjr4cTA+hCawNnBqFn6ADSONWJH8ub26zhWhvMRkRVs+p97uAxoJil1gMYwkbBW
+        DxJyiZqDDa14NxHC46fKOcnjVSmuWHLm3VvDUQMN5oXb9jimejXAm6eu6/1DERcS
+        DlLM146LmrWmqgNBwwpnBBYOMNKgokvYviXOTdsqWiSbRz1PJQ5u5q0dy3aLyIWh
+        q0sTSHvficbrbzQV6V0CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFA/xHlLkGFcJPK4AbNcvO7PejENIMA0GCSqGSIb3
+        DQEBCwUAA4IBAQBUUqfvzl2JyosEgmhGrkX5MrYCUn0YwAYll1b39oPqZ7pZ7vFX
+        d1ZHzupfjKQ6Ul9GYV46BL74oqU0j/C4heC0vfIvG89r2DpyWEe3sSYWFewOdDJl
+        KjKBU9c5k5QXs6jdsz1TVor/1JR8ow15Q/Sotndcxng6bgK1RcfrydMLwHokwi0z
+        NS4+N9j2pjKUMHkN187yRR28oTmPzdf5LsNofowLd6ZQruolUsYjwm7GH/Ak5Jpu
+        PT8BiTyQEq/c/0xsQv7KlOyY+Zsxa64yW4tgFDmc1mFGC7XoVLSsxWQdwJsQb0tW
+        ROBTmvCYhTtttcOEITm1Nkf+Pk0ABTXeGBLG
+        -----END CERTIFICATE-----
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIyMDEyNTE5NTg0NFoXDTMyMDEyMzE5NTg0NFowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPWO
+        lmgDas//n7ynpgMTzOYp/mEuYhEWeVLB8i5H9tQ0OYoBTu8TamBkuY1VJFJzkyGU
+        zUp79p+WaES22Wrhmy4OddPl9ACWs/zVab8fxcVQ6QLkuBPPokaYFgJQwJU+rxA2
+        CNZKKbP7+Sf+tuHsap17e/QRnOd1DJ5WCSKNVsgxA3W7Mn1O8miS5YmFeqtfFp8a
+        9aIqKifiBNgxIPi2wywBvLuhosEB2k6pINDmI7ewtolA4NlYkTlFe2lYyoDynzZR
+        kllFNbfzlRcufwJuFAyk1VhyRDNim7/18hSvlb5r9s/2Xld6HVX6u9woPXuBg7xZ
+        W9uR7t3CYDq0OCR1nWUCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFGyukajtM4xCvOewVYBnmR3HyR7/MA0GCSqGSIb3
+        DQEBCwUAA4IBAQC/FLZTKSL9lVpSoSTwwSo+yxZHRtqxjvrcSGm6xqc5kIFNrPxH
+        h1FglWTJV1gpk9g3W7wTBe6BGLKqBrd448VvXjp6yVSEBdtPjJe1jayYLhyqYLsl
+        qkpAuB3NoZg1OVasww6YT+RIt9g1Eyoo3tVFNAqEw4iDnHUrnN85y+HbScYsEgfS
+        osa7WC45CkuQoOaSXrNJMQdkNaRlQu5vPwjMQpVH88SfkRAKg2+4JVQADcJaYRh/
+        QF6BJi9U83z/iMtUZ1adrM8zHBszgQMBxK2GjgZGUHYEjq1cJQJJdD3+vQqQJX3D
+        6oKFgSxX7VfKPsWex/PogkKjls/2k9PCbnWo
+        -----END CERTIFICATE-----
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIyMDEyNTIwMDcwOFoXDTMyMDEyMzIwMDcwOFowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMlW
+        9BmQIFYbVR+WK5fYguintVTwf8fS6jQymL7tq/Nh21VHjqkxJzTJ3WPplc54Kyo5
+        SJPLPO8YIJO3DYRxoBSh15/XUtR+nIVSCkqmyfMvX/E7MTbWIGHvprWpEyB9T+ia
+        Qt8ghJoHmWjs+x+05dRMs3eJFi98sdjJgjTZ6iW1E0MAMQaKPo7M2pIg1D61Eb1s
+        qto7jfaUTTucZsOFmZohPrg4CLo8CcDh1Iy6OkS95IuiJ7w42kXJqFO9CcV/G3Ju
+        yqkhEoijDdVnc5aVJywH7GXlnFsaJVGgChPP/n1yINJbUtNqC+kzQ6mEuJFdrg5t
+        n7ncb6MYfF+47KQppxkCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFOsPu3hUipD/I8i7c/IZdb5x+aGkMA0GCSqGSIb3
+        DQEBCwUAA4IBAQACgumtXRldu8pLuU2pb5NScRSCnRrFun7rhIe2WLpOtmgxO4cA
+        /AeNdDLVDgr01xJUx8S+ouyQu0QtUxzZ5GavbB+gN3bi9OJvSfv41jXGbB66utN/
+        wYAIceZTmX3liQqVa8saGHTOinOQqnoTB7sAbMbK22tOfbiY1FcHNNLCVzzm7/W5
+        xPSKh2s2enVL1u8EfSlJbklBtylcVU389fFl38Xirvh3cQJN4QzFXUo73BekpfF5
+        cubJxrEfhYyATGhX/mlc8GjjZyr+6MFNwvZm0VKmR8dfFJBxAnLrMjhXWVYFFSg2
+        9E+c2OU7kbleJG4QJhNB3NgPGFj5+5AYS11j
+        -----END CERTIFICATE-----
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIyMDEyNTIwMTcwM1oXDTMyMDEyMzIwMTcwM1owFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAM/5
+        JYUcBjqnBxCwf7cXHRKeU3fBEOLTbDOTlU4sriUNIwW+8Iuoh93RMSRqIovRdxP6
+        25J9BFXgqOqX2ZCtw+eSv9gYwrYew2QB3mb+WvN6CrypSzmGn+8z9K3gWlCjk5UW
+        +lobfFT3f2VeeZ3SPyQWiH3yDJzajkR1Vd/sBjYUeyI7HnBJ4SFGDFhKmfIZvBV0
+        Gt2uOfXQLZVFJSwHOK4WnVT5gvEKng4YO9zrn9pnY0BXi2DjU2lK/fEL19XsdfRp
+        VJ63vckoAeLdse3QYDw0Bv3h5/AsC8Mc6HoWqDO9BNeRAXN3mQFTfczstyHyFyj5
+        aYKL2KLIMSlSy+si4AsCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFH3VY1/axxIHKcHKcnXH6vUFfzuUMA0GCSqGSIb3
+        DQEBCwUAA4IBAQA3rQzOeYyZlMSDVhkKV/xGERwMIcMG1f/l4I4/rfo11UrXTyoo
+        YdMT4H4jhRAhtqjtBzVecnh8UkZVREmKz7+Vuy6koTXJDXmTi1gDbLxrcM96s/0o
+        /FuTamzwk2+umzRFUgom8tyEexDKzAYxPlJxdg4o5MKg5pMdO/07GJzDkHoztJSe
+        Gcct5VaA0rHlECCqY3+0gsfJEA20Iiyvp7vgewl0uCHD+KvkA8PT7cx5CW5d8MO3
+        u41cjMQGZtmtefaEJrOzLttUv2ITNSHcxD8GD6rfsBfrgHOduJJpyggG1258itQ5
+        wAHrARXz9wy6YC+mIgAoenxPblmEUsW5XXUt
+        -----END CERTIFICATE-----
+      requestheader-allowed-names: '["front-proxy-client"]'
+      requestheader-client-ca-file: |
+        -----BEGIN CERTIFICATE-----
+        MIIC7zCCAdegAwIBAgIBADANBgkqhkiG9w0BAQsFADAZMRcwFQYDVQQDEw5mcm9u
+        dC1wcm94eS1jYTAeFw0yMTExMjYyMDA2MTZaFw0zMTExMjQyMDA2MTZaMBkxFzAV
+        BgNVBAMTDmZyb250LXByb3h5LWNhMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIB
+        CgKCAQEApDGwvWNh89gqA2ua8Ed8n9ohikRGzJbol9QkrP6IQMhAQ4LJhpguaTda
+        fFIRPqZbK0gppR52Q0Q7OTAPTXkHMyUL1UTpiOiTOkWoqF62njCIFeBukZNobW2E
+        q4JvDW73mZpjXVV/VFzeEsRAcLTikJM1RABl/RZfoU548mW/y5jltjcCsz+CNS1R
+        WhZxMjcaxOhY501z8tVfp8BSRYjbeRfm/xoIuA4FGugHmDcdbP4AvQGOE5K2Xz4C
+        3cQViwlFjzfrFPPmgfBZ48JK5b07TGpNVTuZY/MggQzXlz17pLwN7LrnXPxPnYS1
+        nuuYCGPKkE3HxzxPNwST6Z1owCHpqwIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQw
+        DwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUs7G2F3EywOjUVjGz6N3qEVPZEqww
+        DQYJKoZIhvcNAQELBQADggEBAI2axyFkH2XmTp0dX6IfQaKM/tTWeE74FjNS4uuL
+        zoOuDnoSXGKYoE8X4nFayR0souEWcDZZDeO7PV09f3NHerQMIc8hDBLutbrBOrto
+        Ag5xvPMFjVROxqU9kxIZgNZV3NypgaPo/70oizjVam6oifpxuP+S+ZDy2gsZcJOc
+        H1BJE8N4X5UYOHpRAs0/mKYnnWmeNIIheMVugtG1DLShf4QAQ2xfN+z7tsNUv+dp
+        u4C+Nvh7dwDrFZUgNTxAqz/SNrcotH8Pp/61YS3mEE+VzE2O/TOtCc/lvVjaflX4
+        x0KQismqGTGVFcdsfffB/6a4559N/oQaF3zz4gYDoW5SYVY=
+        -----END CERTIFICATE-----
+      requestheader-extra-headers-prefix: '["X-Remote-Extra-"]'
+      requestheader-group-headers: '["X-Remote-Group"]'
+      requestheader-username-headers: '["X-Remote-User"]'
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: extension-apiserver-authentication
+      namespace: kube-system
+      resourceVersion: "13924853"
+      uid: 140084e5-7f7d-4b44-80c8-3537e8e51a45
+  - apiVersion: v1
+    data:
+      kubeconfig: |-
+        kind: Config
+        apiVersion: v1
+        clusters:
+        - cluster:
+            certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            server: https://0123456789abcdef0123456789abcdef.gr7.us-east-1.eks.amazonaws.com
+          name: default
+        contexts:
+        - context:
+            cluster: default
+            namespace: default
+            user: default
+          name: default
+        current-context: default
+        users:
+        - name: default
+          user:
+            tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: kube-proxy
+        k8s-app: kube-proxy
+      name: kube-proxy
+      namespace: kube-system
+      resourceVersion: "258"
+      uid: 302a9e27-c28c-48c4-9485-97d272eb40dc
+  - apiVersion: v1
+    data:
+      config: |-
+        apiVersion: kubeproxy.config.k8s.io/v1alpha1
+        bindAddress: 0.0.0.0
+        clientConnection:
+          acceptContentTypes: ""
+          burst: 10
+          contentType: application/vnd.kubernetes.protobuf
+          kubeconfig: /var/lib/kube-proxy/kubeconfig
+          qps: 5
+        clusterCIDR: ""
+        configSyncPeriod: 15m0s
+        conntrack:
+          maxPerCore: 32768
+          min: 131072
+          tcpCloseWaitTimeout: 1h0m0s
+          tcpEstablishedTimeout: 24h0m0s
+        enableProfiling: false
+        healthzBindAddress: 0.0.0.0:10256
+        hostnameOverride: ""
+        iptables:
+          masqueradeAll: false
+          masqueradeBit: 14
+          minSyncPeriod: 0s
+          syncPeriod: 30s
+        ipvs:
+          excludeCIDRs: null
+          minSyncPeriod: 0s
+          scheduler: ""
+          syncPeriod: 30s
+        kind: KubeProxyConfiguration
+        metricsBindAddress: 127.0.0.1:10249
+        mode: "iptables"
+        nodePortAddresses: null
+        oomScoreAdj: -998
+        portRange: ""
+        udpIdleTimeout: 250ms
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: kube-proxy
+        k8s-app: kube-proxy
+      name: kube-proxy-config
+      namespace: kube-system
+      resourceVersion: "259"
+      uid: 4dc1f31d-3c46-4799-a928-b2ed130f39ba
+  - apiVersion: v1
+    data:
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        MIIC5zCCAc+gAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+        cm5ldGVzMB4XDTIxMTEyNjIwMDYxNVoXDTMxMTEyNDIwMDYxNVowFTETMBEGA1UE
+        AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1e
+        jprHBKeo4Bc3wHb1VSWf1syxsEfZKB5zncxF+Nqx8iNUbcQx1FNnplvOIpEgXazP
+        ML/jYFDN9E6CVzwKOj0abRdkMeUlIoX+VhshdplKiN8hg3qQopumcgOidPo7KpCt
+        9EV0OAXCIwodsZjWScdWCKfuAdDLbRJPEh0eYLkVsSmSdEAdZnlZgw4DKOykgFlr
+        aCUFUM0fi6SbJGFgXf9y3MBAdcbCuXazuOHDQkJwvHTRiaULVUaWZB0pof3W7e9C
+        e+QbOW5/zh3cv4xLsMPVAxP7zGM1B446aimYayAEjkAC6sTAdSVUT7N1PpwfO397
+        QTcUxGHEmdMRPGAC+B8CAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+        /wQFMAMBAf8wHQYDVR0OBBYEFJfDRfpty1wGc3kDCzy9bcmtz0AEMA0GCSqGSIb3
+        DQEBCwUAA4IBAQCV8rCezEmkOkxBrDn/NQ7wZyimNSyl5U4933nbj9Uv4Yk3zjdx
+        /jzW23Z5ii+jHhXLks2bEf7BtzPhVa4czyZ8jLn9ANW3xssPbQe7LWBGrUs4vEmO
+        TnsAOMQgLXHb0h878eH9E3Vvda6RxpqIQ5Q+F5BKm11sK2gFjeoXxeQZoeTD0TxH
+        37Ou3M6QQYEPLKiI4X+o81+bOmTMDcb2q9EwxYd4YJalYXxw0irzV/FTXavwAIC0
+        E5XwAKvpg92AKoTqZlvCzhL9rSPtRta99yg/fZgwk0vgE3ZGCgyAa8eubuSXP1in
+        qgIyUap74pU5WuqrZQ57r6s+aglBAuJcQz9K
+        -----END CERTIFICATE-----
+    kind: ConfigMap
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:21Z"
+      name: kube-root-ca.crt
+      namespace: kube-system
+      resourceVersion: "409"
+      uid: 8f238dff-6a9c-424b-8b43-5058b70d5218
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

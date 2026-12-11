@@ -1,0 +1,8 @@
+{
+  "label": "System Metadata",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "nova/Concepts/system-metadata/labels-and-annotations"
+  }
+}

@@ -1,0 +1,12 @@
+{{/*
+NOTES.txt - Guidance for using the nova-scheduler etcd chart
+*/}}
+The Nova scheduler etcd instance has been installed.
+
+{{- if .Values.etcd.certs.generate -}}
+Etcd certificates are automatically generated at pod startup using an init container.
+{{- end -}}
+
+Endpoints:
+  - Client: etcd-client.{{ .Release.Namespace }}.svc.cluster.local:2379
+  - Peer: etcd.{{ .Release.Namespace }}.svc.cluster.local:2380

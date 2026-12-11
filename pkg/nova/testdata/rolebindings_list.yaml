@@ -1,0 +1,382 @@
+apiVersion: v1
+items:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-controller
+      namespace: karpenter
+      resourceVersion: "16697570"
+      uid: f21599e4-3267-4bd1-98fa-693e5fd76302
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: karpenter-controller
+    subjects:
+      - kind: ServiceAccount
+        name: karpenter
+        namespace: karpenter
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-webhook
+      namespace: karpenter
+      resourceVersion: "16697571"
+      uid: 93cf5893-3f51-4cd6-a4e7-2f9853684d3d
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: karpenter-webhook
+    subjects:
+      - kind: ServiceAccount
+        name: karpenter
+        namespace: karpenter
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:bootstrap-signer
+      namespace: kube-public
+      resourceVersion: "220"
+      uid: b59b28ce-a817-4434-98d4-47940436ab1a
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system:controller:bootstrap-signer
+    subjects:
+      - kind: ServiceAccount
+        name: bootstrap-signer
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:23Z"
+      labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cainjector
+      name: cert-manager-cainjector:leaderelection
+      namespace: kube-system
+      resourceVersion: "3545"
+      uid: f4f44ba0-fa6b-4856-8077-0e15faafa528
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: cert-manager-cainjector:leaderelection
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager-cainjector
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:24Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager:leaderelection
+      namespace: kube-system
+      resourceVersion: "3546"
+      uid: 54eb0084-910d-436b-a563-c5ae014035de
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: cert-manager:leaderelection
+    subjects:
+      - kind: ServiceAccount
+        name: cert-manager
+        namespace: cert-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: eks-vpc-resource-controller-rolebinding
+      namespace: kube-system
+      resourceVersion: "289"
+      uid: a3af3b99-6ca3-4109-9d81-3dbbe4c95df0
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks-vpc-resource-controller-role
+    subjects:
+      - kind: ServiceAccount
+        name: eks-vpc-resource-controller
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:addon-manager
+      namespace: kube-system
+      resourceVersion: "268"
+      uid: 6042e3dd-6324-4fea-be0e-5f2fe7869421
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:addon-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:addon-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:authenticator
+      namespace: kube-system
+      resourceVersion: "84"
+      uid: b6a69042-839d-4a47-aa60-4794a46f8a0a
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:authenticator
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:authenticator
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:certificate-controller
+      namespace: kube-system
+      resourceVersion: "89"
+      uid: f6940433-3d39-4779-934b-481ed834ae81
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:certificate-controller
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:certificate-controller
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:fargate-manager
+      namespace: kube-system
+      resourceVersion: "253"
+      uid: 5dc80b66-1764-44af-b063-e66ada4968a4
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:fargate-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:fargate-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:k8s-metrics
+      namespace: kube-system
+      resourceVersion: "101"
+      uid: 01f49706-160a-45cf-9bf1-a5d4cc5c9b08
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:k8s-metrics
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:k8s-metrics
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:node-manager
+      namespace: kube-system
+      resourceVersion: "227"
+      uid: 6ae25f3b-4770-4376-9b71-5becf7a84748
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: eks:node-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: eks:node-manager
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system::extension-apiserver-authentication-reader
+      namespace: kube-system
+      resourceVersion: "214"
+      uid: 02b80ddb-a066-476a-ac0c-417a3a4574df
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: extension-apiserver-authentication-reader
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-controller-manager
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-scheduler
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system::leader-locking-kube-controller-manager
+      namespace: kube-system
+      resourceVersion: "215"
+      uid: 801aa8c0-3436-48b6-b3fb-dd751785f5e6
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system::leader-locking-kube-controller-manager
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-controller-manager
+      - kind: ServiceAccount
+        name: kube-controller-manager
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system::leader-locking-kube-scheduler
+      namespace: kube-system
+      resourceVersion: "216"
+      uid: 016359fa-feba-4c42-be2a-593a74cbf0d9
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system::leader-locking-kube-scheduler
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: system:kube-scheduler
+      - kind: ServiceAccount
+        name: kube-scheduler
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:bootstrap-signer
+      namespace: kube-system
+      resourceVersion: "217"
+      uid: d5bdc7b0-8a8c-407c-8159-4fb8a9dba314
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system:controller:bootstrap-signer
+    subjects:
+      - kind: ServiceAccount
+        name: bootstrap-signer
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:cloud-provider
+      namespace: kube-system
+      resourceVersion: "218"
+      uid: a5424a0d-ea66-4ec7-aba1-0bd90bbd0800
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system:controller:cloud-provider
+    subjects:
+      - kind: ServiceAccount
+        name: cloud-provider
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:09Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:token-cleaner
+      namespace: kube-system
+      resourceVersion: "219"
+      uid: 2ad07a64-b9b8-4d8c-af64-a70e77f819d4
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: system:controller:token-cleaner
+    subjects:
+      - kind: ServiceAccount
+        name: token-cleaner
+        namespace: kube-system
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: vpc-resource-controller-leader-election-rolebinding
+      namespace: kube-system
+      resourceVersion: "282"
+      uid: 618c2507-295d-4fe2-9087-c8fd19e27722
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: vpc-resource-controller-leader-election-role
+    subjects:
+      - kind: ServiceAccount
+        name: vpc-resource-controller
+        namespace: kube-system
+      - kind: ServiceAccount
+        name: eks-vpc-resource-controller
+        namespace: kube-system
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

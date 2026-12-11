@@ -1,0 +1,7 @@
+model_name: truss-demo
+python_version: py311
+requirements: []
+resources:
+  cpu: "500m"
+  memory: 512Mi
+  use_gpu: false

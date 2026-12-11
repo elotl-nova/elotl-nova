@@ -1,0 +1,5038 @@
+apiVersion: v1
+items:
+  - aggregationRule:
+      clusterRoleSelectors:
+        - matchLabels:
+            rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: admin
+      resourceVersion: "33093"
+      uid: 3daf3cec-1e8f-4c26-af9c-f93148f6227e
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+          - secrets
+          - services/proxy
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - impersonate
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - secrets
+          - serviceaccounts
+          - services
+          - services/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - replicasets
+          - replicasets/scale
+          - statefulsets
+          - statefulsets/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - jobs
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - ingresses
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicationcontrollers/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - networkpolicies
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - persistentvolumeclaims/status
+          - pods
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - serviceaccounts
+          - services
+          - services/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - bindings
+          - events
+          - limitranges
+          - namespaces/status
+          - pods/log
+          - pods/status
+          - replicationcontrollers/status
+          - resourcequotas
+          - resourcequotas/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - statefulsets
+          - statefulsets/scale
+          - statefulsets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+          - horizontalpodautoscalers/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - cronjobs/status
+          - jobs
+          - jobs/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - replicationcontrollers/scale
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+          - poddisruptionbudgets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - localsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - rbac.authorization.k8s.io
+        resources:
+          - rolebindings
+          - roles
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - get
+          - list
+          - patch
+          - update
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2022-02-15T01:18:33Z"
+      name: agent
+      resourceVersion: "20054001"
+      uid: 454d8fbb-9e2e-4585-be00-34303784ab7a
+    rules:
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets
+          - replicasets
+          - daemonsets
+          - deployments
+        verbs:
+          - list
+          - get
+          - watch
+          - create
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - list
+          - get
+          - watch
+          - create
+          - update
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+        verbs:
+          - list
+          - get
+          - watch
+          - create
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: aws-node
+      resourceVersion: "230"
+      uid: 8d231b22-e7cd-4153-be61-04aef98ae291
+    rules:
+      - apiGroups:
+          - crd.k8s.amazonaws.com
+        resources:
+          - eniconfigs
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - namespaces
+        verbs:
+          - list
+          - watch
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - list
+          - watch
+          - get
+          - update
+      - apiGroups:
+          - extensions
+        resources:
+          - '*'
+        verbs:
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:16Z"
+      labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cainjector
+      name: cert-manager-cainjector
+      resourceVersion: "3505"
+      uid: 35249f46-cd7a-4a6d-8643-98cf4038ecef
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - get
+          - create
+          - update
+          - patch
+      - apiGroups:
+          - admissionregistration.k8s.io
+        resources:
+          - validatingwebhookconfigurations
+          - mutatingwebhookconfigurations
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - apiregistration.k8s.io
+        resources:
+          - apiservices
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - apiextensions.k8s.io
+        resources:
+          - customresourcedefinitions
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - auditregistration.k8s.io
+        resources:
+          - auditsinks
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T23:08:54Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: cert-manager
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-approve:cert-manager-io
+      resourceVersion: "33094"
+      uid: b57bf749-9c88-47b4-a8d8-7006c65cbc0a
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resourceNames:
+          - issuers.cert-manager.io/*
+          - clusterissuers.cert-manager.io/*
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:17Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-certificates
+      resourceVersion: "3513"
+      uid: de0e726c-7c6f-4ec6-a61e-b813e5850971
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificates/status
+          - certificaterequests
+          - certificaterequests/status
+        verbs:
+          - update
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - clusterissuers
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates/finalizers
+          - certificaterequests/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - orders
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:17Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-challenges
+      resourceVersion: "33081"
+      uid: 04395646-6f0d-4ff2-9307-0a175b8cdac1
+    rules:
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - challenges/status
+        verbs:
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - issuers
+          - clusterissuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+          - update
+      - apiGroups:
+          - route.openshift.io
+        resources:
+          - routes/custom-host
+        verbs:
+          - create
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:16Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-clusterissuers
+      resourceVersion: "3512"
+      uid: ae608ea4-a0a8-4064-b495-e41859f234c0
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - clusterissuers
+          - clusterissuers/status
+        verbs:
+          - update
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - clusterissuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:18Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-ingress-shim
+      resourceVersion: "33082"
+      uid: ff48648d-b9f3-498d-a784-122f5149d857
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+        verbs:
+          - create
+          - update
+          - delete
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+          - clusterissuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:16Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-issuers
+      resourceVersion: "3507"
+      uid: 51a04744-de79-41ec-a4be-2a682f4d5937
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - issuers
+          - issuers/status
+        verbs:
+          - update
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:17Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+      name: cert-manager-controller-orders
+      resourceVersion: "3514"
+      uid: 16c84a53-37a9-48f6-82e0-0aed0a3283da
+    rules:
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - orders
+          - orders/status
+        verbs:
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - orders
+          - challenges
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - clusterissuers
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+        verbs:
+          - create
+          - delete
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - orders/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:19Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+        rbac.authorization.k8s.io/aggregate-to-admin: "true"
+        rbac.authorization.k8s.io/aggregate-to-edit: "true"
+      name: cert-manager-edit
+      resourceVersion: "33091"
+      uid: 3fec0303-c0fa-4927-bdee-e0e5cfc27b14
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:36:18Z"
+      labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: cert-manager
+        rbac.authorization.k8s.io/aggregate-to-admin: "true"
+        rbac.authorization.k8s.io/aggregate-to-edit: "true"
+        rbac.authorization.k8s.io/aggregate-to-view: "true"
+      name: cert-manager-view
+      resourceVersion: "33083"
+      uid: 426c1eda-03af-4d0b-a6f6-a1bcfcaf0bdc
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T23:08:54Z"
+      labels:
+        app: webhook
+        app.kubernetes.io/component: webhook
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/name: webhook
+      name: cert-manager-webhook:subjectaccessreviews
+      resourceVersion: "33096"
+      uid: 44154593-575a-4631-9c1c-d33853c4aa0c
+    rules:
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: cluster-admin
+      resourceVersion: "96"
+      uid: bc0bc2c8-da22-44a6-9492-cf71a75de718
+    rules:
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - '*'
+      - nonResourceURLs:
+          - '*'
+        verbs:
+          - '*'
+  - aggregationRule:
+      clusterRoleSelectors:
+        - matchLabels:
+            rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+        rbac.authorization.k8s.io/aggregate-to-admin: "true"
+      name: edit
+      resourceVersion: "33092"
+      uid: 8998f2a4-4a2e-4b50-8502-997966d8c7fd
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+          - secrets
+          - services/proxy
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - impersonate
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - secrets
+          - serviceaccounts
+          - services
+          - services/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - replicasets
+          - replicasets/scale
+          - statefulsets
+          - statefulsets/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - jobs
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - ingresses
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicationcontrollers/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - networkpolicies
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - persistentvolumeclaims/status
+          - pods
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - serviceaccounts
+          - services
+          - services/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - bindings
+          - events
+          - limitranges
+          - namespaces/status
+          - pods/log
+          - pods/status
+          - replicationcontrollers/status
+          - resourcequotas
+          - resourcequotas/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - statefulsets
+          - statefulsets/scale
+          - statefulsets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+          - horizontalpodautoscalers/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - cronjobs/status
+          - jobs
+          - jobs/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - replicationcontrollers/scale
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+          - poddisruptionbudgets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:addon-manager
+      resourceVersion: "241"
+      uid: 82144eea-2cdd-4c1e-bae1-f33cd0a9ed51
+    rules:
+      - apiGroups:
+          - crd.k8s.amazonaws.com
+        resources:
+          - eniconfigs
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - '*'
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - rbac.authorization.k8s.io
+        resourceNames:
+          - aws-node
+          - system:coredns
+          - eks:kube-proxy
+          - ebs-csi-provisioner-binding
+          - ebs-csi-node-binding
+          - ebs-csi-attacher-binding
+        resources:
+          - clusterrolebindings
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - rbac.authorization.k8s.io
+        resourceNames:
+          - aws-node
+          - system:coredns
+          - ebs-external-attacher-role
+          - ebs-csi-node-role
+          - ebs-external-provisioner-role
+        resources:
+          - clusterroles
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - apiextensions.k8s.io
+        resourceNames:
+          - eniconfigs.crd.k8s.amazonaws.com
+        resources:
+          - customresourcedefinitions
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - list
+          - watch
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - services
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - discovery.k8s.io
+        resources:
+          - endpointslices
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - list
+          - watch
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - replicasets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resourceNames:
+          - ebs.csi.aws.com
+        resources:
+          - csidrivers
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - watch
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - csi.storage.k8s.io
+        resources:
+          - csinodeinfos
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - volumeattachments
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+          - patch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - volumeattachments/status
+        verbs:
+          - patch
+      - apiGroups:
+          - snapshot.storage.k8s.io
+        resources:
+          - volumesnapshots
+        verbs:
+          - get
+          - list
+      - apiGroups:
+          - snapshot.storage.k8s.io
+        resources:
+          - volumesnapshotcontents
+        verbs:
+          - get
+          - list
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csinodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - get
+          - watch
+          - list
+          - delete
+          - update
+          - create
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - volumeattachments
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:certificate-controller-approver
+      resourceVersion: "85"
+      uid: 7b6b9c40-e8f5-4657-8935-4116955c45ed
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kubelet-serving
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:cluster-event-watcher
+      resourceVersion: "91"
+      uid: 860cd6f9-c1bf-42e7-bb25-31d6e458c0c1
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      name: eks:fargate-manager
+      resourceVersion: "257"
+      uid: 1cef8536-3809-4cf9-9bc6-457c5fc6ffe6
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/eviction
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      name: eks:fargate-scheduler
+      resourceVersion: "94"
+      uid: d22dccbb-def3-4c86-921d-eb3e54475e66
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - persistentvolumes
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/status
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+      - apiGroups:
+          - ""
+        resourceNames:
+          - fargate-scheduler
+        resources:
+          - configmaps
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods/binding
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+          - delete
+      - apiGroups:
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:k8s-metrics
+      resourceVersion: "103"
+      uid: ea901a8f-475f-498e-9858-74bf833364fe
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - pods
+          - nodes
+        verbs:
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+        verbs:
+          - list
+      - nonResourceURLs:
+          - /metrics
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: node
+      name: eks:node-bootstrapper
+      resourceVersion: "264"
+      uid: 1d7908e9-a615-4809-ac3c-5856f60ddba1
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests/selfnodeserver
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      name: eks:node-manager
+      resourceVersion: "239"
+      uid: bb63c674-0d22-4f4e-b0da-f221c51469fc
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/eviction
+        verbs:
+          - create
+      - apiGroups:
+          - apps
+        resourceNames:
+          - aws-node
+        resources:
+          - daemonsets
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:nodewatcher
+      resourceVersion: "107"
+      uid: 4775cf68-665b-44ec-9105-817197f314c0
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - watch
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      name: eks:pod-identity-mutating-webhook
+      resourceVersion: "111"
+      uid: e6fe6448-025a-45fa-b8cd-587bf71a7f41
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - get
+          - watch
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:13Z"
+      labels:
+        eks.amazonaws.com/component: pod-security-policy
+        kubernetes.io/cluster-service: "true"
+      name: eks:podsecuritypolicy:privileged
+      resourceVersion: "266"
+      uid: 486b838e-777d-458d-bd4a-e8e1fd5ac494
+    rules:
+      - apiGroups:
+          - policy
+        resourceNames:
+          - eks.privileged
+        resources:
+          - podsecuritypolicies
+        verbs:
+          - use
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2022-01-11T07:11:22Z"
+      name: karmada-controller-manager
+      resourceVersion: "10842598"
+      uid: 387b213e-dfce-4826-beed-ffbbb1547c04
+    rules:
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - get
+          - watch
+          - list
+          - create
+          - update
+          - delete
+      - nonResourceURLs:
+          - '*'
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-controller
+      resourceVersion: "16697563"
+      uid: 4de0c12e-445e-49ae-bebf-20643db60ef6
+    rules:
+      - apiGroups:
+          - karpenter.sh
+        resources:
+          - provisioners
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - karpenter.sh
+        resources:
+          - provisioners/status
+        verbs:
+          - create
+          - delete
+          - patch
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - watch
+          - update
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+          - patch
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - pods/binding
+          - pods/eviction
+        verbs:
+          - create
+      - apiGroups:
+          - apps
+        resources:
+          - daemonsets
+        verbs:
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+      name: karpenter-webhook
+      resourceVersion: "16697562"
+      uid: 660690c5-6510-4686-b129-022d80131f19
+    rules:
+      - apiGroups:
+          - admissionregistration.k8s.io
+        resources:
+          - validatingwebhookconfigurations
+          - mutatingwebhookconfigurations
+        verbs:
+          - get
+          - watch
+          - list
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2022-02-15T01:27:10Z"
+      name: nova-agent
+      resourceVersion: "20056778"
+      uid: e5a49445-3844-4989-84a0-32be29829516
+    rules:
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - '*'
+      - nonResourceURLs:
+          - '*'
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        helm.sh/hook: pre-install
+        helm.sh/hook-delete-policy: before-hook-creation
+      creationTimestamp: "2022-02-03T01:48:16Z"
+      name: selfsigned
+      resourceVersion: "15674404"
+      uid: da3ec5af-331c-4bbb-ad11-da66296d5723
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+        rbac.authorization.k8s.io/aggregate-to-admin: "true"
+      name: system:aggregate-to-admin
+      resourceVersion: "110"
+      uid: e9234eb0-3743-47a7-b5df-95092eec4e2b
+    rules:
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - localsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - rbac.authorization.k8s.io
+        resources:
+          - rolebindings
+          - roles
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - get
+          - list
+          - patch
+          - update
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+        rbac.authorization.k8s.io/aggregate-to-edit: "true"
+      name: system:aggregate-to-edit
+      resourceVersion: "112"
+      uid: 69effeb9-8ed5-47b2-ae0a-d8a4869eac3d
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+          - secrets
+          - services/proxy
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - impersonate
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - pods/attach
+          - pods/exec
+          - pods/portforward
+          - pods/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - secrets
+          - serviceaccounts
+          - services
+          - services/proxy
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - replicasets
+          - replicasets/scale
+          - statefulsets
+          - statefulsets/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - jobs
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - deployments
+          - deployments/rollback
+          - deployments/scale
+          - ingresses
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicationcontrollers/scale
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - networkpolicies
+        verbs:
+          - create
+          - delete
+          - deletecollection
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+        rbac.authorization.k8s.io/aggregate-to-view: "true"
+      name: system:aggregate-to-view
+      resourceVersion: "113"
+      uid: 8c766397-5af2-4c97-8967-be5564e4b3e5
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - persistentvolumeclaims/status
+          - pods
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - serviceaccounts
+          - services
+          - services/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - bindings
+          - events
+          - limitranges
+          - namespaces/status
+          - pods/log
+          - pods/status
+          - replicationcontrollers/status
+          - resourcequotas
+          - resourcequotas/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - statefulsets
+          - statefulsets/scale
+          - statefulsets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+          - horizontalpodautoscalers/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - cronjobs/status
+          - jobs
+          - jobs/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - replicationcontrollers/scale
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+          - poddisruptionbudgets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:auth-delegator
+      resourceVersion: "120"
+      uid: 8c313f70-b177-4b47-9dcc-92e93e99100c
+    rules:
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:basic-user
+      resourceVersion: "100"
+      uid: ada740f5-0a4d-4845-82a3-2f185d940970
+    rules:
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - selfsubjectaccessreviews
+          - selfsubjectrulesreviews
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:certificatesigningrequests:nodeclient
+      resourceVersion: "125"
+      uid: 3a5c9b26-8590-4865-961e-be3de4ccc722
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests/nodeclient
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:certificatesigningrequests:selfnodeclient
+      resourceVersion: "126"
+      uid: 991c57a4-d669-4665-acfe-c00a12805607
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests/selfnodeclient
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:kube-apiserver-client-approver
+      resourceVersion: "130"
+      uid: e078ba9f-9eec-4fe9-9a17-a3e9ef8f5c91
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kube-apiserver-client
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:kube-apiserver-client-kubelet-approver
+      resourceVersion: "131"
+      uid: 3f16c070-5c09-44a1-8636-68f234da6be2
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kube-apiserver-client-kubelet
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:kubelet-serving-approver
+      resourceVersion: "129"
+      uid: 702aa6bf-1316-4ac3-a088-2c54ca7498c6
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kubelet-serving
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:certificates.k8s.io:legacy-unknown-approver
+      resourceVersion: "128"
+      uid: 24121e54-c5a8-42b8-8ba4-393135a793f3
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/legacy-unknown
+        resources:
+          - signers
+        verbs:
+          - approve
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:attachdetach-controller
+      resourceVersion: "135"
+      uid: 2aaa1f5f-7bdb-4823-bb4f-a40ae158c621
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+          - persistentvolumes
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - volumeattachments
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csidrivers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csinodes
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:certificate-controller
+      resourceVersion: "160"
+      uid: d34f9362-6741-450b-8bd1-70f6a01d7d07
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests
+        verbs:
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests/approval
+          - certificatesigningrequests/status
+        verbs:
+          - update
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kube-apiserver-client-kubelet
+        resources:
+          - signers
+        verbs:
+          - approve
+      - apiGroups:
+          - certificates.k8s.io
+        resourceNames:
+          - kubernetes.io/kube-apiserver-client
+          - kubernetes.io/kube-apiserver-client-kubelet
+          - kubernetes.io/kubelet-serving
+          - kubernetes.io/legacy-unknown
+        resources:
+          - signers
+        verbs:
+          - sign
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:clusterrole-aggregation-controller
+      resourceVersion: "136"
+      uid: 8e2a8222-7c36-45b6-9b29-0f202cb5c85d
+    rules:
+      - apiGroups:
+          - rbac.authorization.k8s.io
+        resources:
+          - clusterroles
+        verbs:
+          - escalate
+          - get
+          - list
+          - patch
+          - update
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:cronjob-controller
+      resourceVersion: "137"
+      uid: fd7e2e86-f188-4b9a-8802-73e9b4e6e6a3
+    rules:
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - jobs
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs/status
+        verbs:
+          - update
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - delete
+          - list
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:daemon-set-controller
+      resourceVersion: "138"
+      uid: 854ef384-9e5b-4e47-81cb-0129c4303600
+    rules:
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - daemonsets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - daemonsets/status
+        verbs:
+          - update
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - daemonsets/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - list
+          - patch
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods/binding
+        verbs:
+          - create
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:deployment-controller
+      resourceVersion: "139"
+      uid: d7d33773-cd07-49c0-8c37-984a6066062a
+    rules:
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - deployments
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - deployments/status
+        verbs:
+          - update
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - deployments/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:disruption-controller
+      resourceVersion: "140"
+      uid: 021143a3-8b3c-4566-b2ee-efd68b6c2829
+    rules:
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - deployments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - replicationcontrollers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets/status
+        verbs:
+          - update
+      - apiGroups:
+          - '*'
+        resources:
+          - '*/scale'
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpoint-controller
+      resourceVersion: "141"
+      uid: 325dad0f-6ec4-4621-92be-896b03373005
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints/restricted
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpointslice-controller
+      resourceVersion: "142"
+      uid: ee579261-aaf0-4669-8aee-1136db1f2f59
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+          - pods
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - services/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - discovery.k8s.io
+        resources:
+          - endpointslices
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - update
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:endpointslicemirroring-controller
+      resourceVersion: "143"
+      uid: f4a449c4-e5e3-4a7e-9f9f-e8654c7db0f8
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - services/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - discovery.k8s.io
+        resources:
+          - endpointslices
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - update
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:expand-controller
+      resourceVersion: "144"
+      uid: 0ffc9b8d-0cfd-4dde-af1b-be21fdcd0f48
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:generic-garbage-collector
+      resourceVersion: "145"
+      uid: d750ed2e-d2d1-4135-b721-e6f9b49839e7
+    rules:
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:horizontal-pod-autoscaler
+      resourceVersion: "146"
+      uid: 65963b6f-e3ec-4a2c-a61a-493672104646
+    rules:
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers/status
+        verbs:
+          - update
+      - apiGroups:
+          - '*'
+        resources:
+          - '*/scale'
+        verbs:
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - list
+      - apiGroups:
+          - ""
+        resourceNames:
+          - 'http:heapster:'
+          - 'https:heapster:'
+        resources:
+          - services/proxy
+        verbs:
+          - get
+      - apiGroups:
+          - metrics.k8s.io
+        resources:
+          - pods
+        verbs:
+          - list
+      - apiGroups:
+          - custom.metrics.k8s.io
+        resources:
+          - '*'
+        verbs:
+          - get
+          - list
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:job-controller
+      resourceVersion: "147"
+      uid: 6a29e89f-f782-42f1-a1be-5b05878ed7b5
+    rules:
+      - apiGroups:
+          - batch
+        resources:
+          - jobs
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - jobs/status
+        verbs:
+          - update
+      - apiGroups:
+          - batch
+        resources:
+          - jobs/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - list
+          - patch
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:namespace-controller
+      resourceVersion: "148"
+      uid: 1322a3c0-97e6-445e-a2a6-89f34efa0d74
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces/finalize
+          - namespaces/status
+        verbs:
+          - update
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - delete
+          - deletecollection
+          - get
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:node-controller
+      resourceVersion: "149"
+      uid: 87a03013-7561-4bf2-b5b2-d1f5e583ef5e
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - delete
+          - get
+          - list
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods/status
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - delete
+          - list
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:persistent-volume-binder
+      resourceVersion: "150"
+      uid: 97125651-a5d0-40f4-9e06-ce10f64b96d2
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes/status
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims/status
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - create
+          - delete
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - services
+        verbs:
+          - create
+          - delete
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pod-garbage-collector
+      resourceVersion: "151"
+      uid: 3f7f7baf-166b-43a6-a13d-1f104b0cb260
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - delete
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pv-protection-controller
+      resourceVersion: "162"
+      uid: e42e1433-c0c6-4294-bb42-3070b11bd54e
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:pvc-protection-controller
+      resourceVersion: "161"
+      uid: 622d762f-43d2-44a3-8cff-794c22079da7
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:replicaset-controller
+      resourceVersion: "152"
+      uid: 9ac28999-9800-43d8-9b1e-ffe16e505e50
+    rules:
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets/status
+        verbs:
+          - update
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - list
+          - patch
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:replication-controller
+      resourceVersion: "153"
+      uid: be615629-6850-4200-93bd-69d9afad2c4e
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - replicationcontrollers
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - replicationcontrollers/status
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - replicationcontrollers/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - list
+          - patch
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:resourcequota-controller
+      resourceVersion: "154"
+      uid: 08d5ba69-f5c4-463f-bfe2-b78bb8d2fa39
+    rules:
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - resourcequotas/status
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:root-ca-cert-publisher
+      resourceVersion: "164"
+      uid: 4b19576c-4301-45a7-916b-02c821bb7bad
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+          - update
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:route-controller
+      resourceVersion: "155"
+      uid: cf1cd1be-2bc1-4b80-91f3-edbb053259c8
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - patch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:service-account-controller
+      resourceVersion: "156"
+      uid: 12a66141-3c82-40b2-bc12-0343595ee975
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:service-controller
+      resourceVersion: "157"
+      uid: d52f86a7-1007-428e-95aa-8ca7dbf00e5a
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - services/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:statefulset-controller
+      resourceVersion: "158"
+      uid: d0142da3-3442-4649-9b23-30340d58e479
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets/status
+        verbs:
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets/finalizers
+        verbs:
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+          - get
+          - patch
+          - update
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - create
+          - get
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:ttl-after-finished-controller
+      resourceVersion: "163"
+      uid: 3ffe1874-3b1e-463c-b873-80c9821b1f85
+    rules:
+      - apiGroups:
+          - batch
+        resources:
+          - jobs
+        verbs:
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:controller:ttl-controller
+      resourceVersion: "159"
+      uid: 2de5732a-6b67-49e2-8fe4-c43ca4aa20d5
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:12Z"
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:coredns
+      resourceVersion: "244"
+      uid: 3b8d1294-b6a7-49cf-899e-e03e388011b4
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+          - pods
+          - namespaces
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+      - apiGroups:
+          - discovery.k8s.io
+        resources:
+          - endpointslices
+        verbs:
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:discovery
+      resourceVersion: "97"
+      uid: 68e7d4db-05a5-449a-949e-fdab995d3af8
+    rules:
+      - nonResourceURLs:
+          - /api
+          - /api/*
+          - /apis
+          - /apis/*
+          - /healthz
+          - /livez
+          - /openapi
+          - /openapi/*
+          - /readyz
+          - /version
+          - /version/
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:heapster
+      resourceVersion: "115"
+      uid: 11f49a4b-f240-4167-a909-fc38b67aec89
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - events
+          - namespaces
+          - nodes
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - deployments
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-aggregator
+      resourceVersion: "121"
+      uid: f89d284d-27fe-479e-8b59-e49e92bfaa62
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-controller-manager
+      resourceVersion: "122"
+      uid: 3001ec00-d20d-4a5c-ae51-0efa05f13998
+    rules:
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - create
+      - apiGroups:
+          - coordination.k8s.io
+        resourceNames:
+          - kube-controller-manager
+        resources:
+          - leases
+        verbs:
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resourceNames:
+          - kube-controller-manager
+        resources:
+          - endpoints
+        verbs:
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+          - serviceaccounts
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - namespaces
+          - secrets
+          - serviceaccounts
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+          - serviceaccounts
+        verbs:
+          - update
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - '*'
+        resources:
+          - '*'
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts/token
+        verbs:
+          - create
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-dns
+      resourceVersion: "123"
+      uid: 1e700f96-7dad-42e4-a62c-5dbd242f3d46
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+        verbs:
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kube-scheduler
+      resourceVersion: "134"
+      uid: d236fc38-2706-411c-bd04-9f0e73ab3c9f
+    rules:
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - create
+      - apiGroups:
+          - coordination.k8s.io
+        resourceNames:
+          - kube-scheduler
+        resources:
+          - leases
+        verbs:
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resourceNames:
+          - kube-scheduler
+        resources:
+          - endpoints
+        verbs:
+          - get
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - bindings
+          - pods/binding
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - pods/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - replicationcontrollers
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+          - extensions
+        resources:
+          - replicasets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - statefulsets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+          - persistentvolumes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csinodes
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:kubelet-api-admin
+      resourceVersion: "118"
+      uid: 0b05547e-5716-4c9c-9b99-b0621390d701
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - proxy
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/log
+          - nodes/metrics
+          - nodes/proxy
+          - nodes/spec
+          - nodes/stats
+        verbs:
+          - '*'
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:07Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:monitoring
+      resourceVersion: "99"
+      uid: efb5c3ab-a364-4517-987f-a0b3470e5a5a
+    rules:
+      - nonResourceURLs:
+          - /healthz
+          - /healthz/*
+          - /livez
+          - /livez/*
+          - /metrics
+          - /readyz
+          - /readyz/*
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node
+      resourceVersion: "116"
+      uid: fef6b70b-101a-4b57-aaf3-9a1bf5b0f3d9
+    rules:
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - localsubjectaccessreviews
+          - subjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - services
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - create
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - create
+          - delete
+      - apiGroups:
+          - ""
+        resources:
+          - pods/status
+        verbs:
+          - patch
+          - update
+      - apiGroups:
+          - ""
+        resources:
+          - pods/eviction
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+          - persistentvolumes
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+        verbs:
+          - get
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests
+        verbs:
+          - create
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - coordination.k8s.io
+        resources:
+          - leases
+        verbs:
+          - create
+          - delete
+          - get
+          - patch
+          - update
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - volumeattachments
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts/token
+        verbs:
+          - create
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims/status
+        verbs:
+          - get
+          - patch
+          - update
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csidrivers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - csinodes
+        verbs:
+          - create
+          - delete
+          - get
+          - patch
+          - update
+      - apiGroups:
+          - node.k8s.io
+        resources:
+          - runtimeclasses
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node-bootstrapper
+      resourceVersion: "119"
+      uid: b12d92f8-c6e0-479b-80eb-b8179f51648d
+    rules:
+      - apiGroups:
+          - certificates.k8s.io
+        resources:
+          - certificatesigningrequests
+        verbs:
+          - create
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node-problem-detector
+      resourceVersion: "117"
+      uid: 487cc000-27b5-4c2b-869b-aea39fcb66cd
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - patch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:node-proxier
+      resourceVersion: "133"
+      uid: 1aecc049-47fc-4ba7-86a4-22d8aadf2452
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - endpoints
+          - services
+        verbs:
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+      - apiGroups:
+          - discovery.k8s.io
+        resources:
+          - endpointslices
+        verbs:
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:persistent-volume-provisioner
+      resourceVersion: "124"
+      uid: 271ef359-986e-4b37-9d95-9b68ee342cd3
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - create
+          - delete
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - update
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - watch
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        resources:
+          - events
+        verbs:
+          - create
+          - patch
+          - update
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:public-info-viewer
+      resourceVersion: "102"
+      uid: ac874ab9-c7a4-47cc-9e60-40df9021e2aa
+    rules:
+      - nonResourceURLs:
+          - /healthz
+          - /livez
+          - /readyz
+          - /version
+          - /version/
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:service-account-issuer-discovery
+      resourceVersion: "132"
+      uid: a61d1409-a1ea-4dd0-bb25-09f5840913c0
+    rules:
+      - nonResourceURLs:
+          - /.well-known/openid-configuration
+          - /openid/v1/jwks
+        verbs:
+          - get
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+      name: system:volume-scheduler
+      resourceVersion: "127"
+      uid: ccce3891-4512-4803-a9d0-3baeb8bcb184
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumes
+        verbs:
+          - get
+          - list
+          - patch
+          - update
+          - watch
+      - apiGroups:
+          - storage.k8s.io
+        resources:
+          - storageclasses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - persistentvolumeclaims
+        verbs:
+          - get
+          - list
+          - patch
+          - update
+          - watch
+  - aggregationRule:
+      clusterRoleSelectors:
+        - matchLabels:
+            rbac.authorization.k8s.io/aggregate-to-view: "true"
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      creationTimestamp: "2021-11-26T20:08:08Z"
+      labels:
+        kubernetes.io/bootstrapping: rbac-defaults
+        rbac.authorization.k8s.io/aggregate-to-edit: "true"
+      name: view
+      resourceVersion: "33085"
+      uid: 7b54b9df-efe1-4362-94f7-c464bb70d160
+    rules:
+      - apiGroups:
+          - cert-manager.io
+        resources:
+          - certificates
+          - certificaterequests
+          - issuers
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - acme.cert-manager.io
+        resources:
+          - challenges
+          - orders
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+          - endpoints
+          - persistentvolumeclaims
+          - persistentvolumeclaims/status
+          - pods
+          - replicationcontrollers
+          - replicationcontrollers/scale
+          - serviceaccounts
+          - services
+          - services/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - bindings
+          - events
+          - limitranges
+          - namespaces/status
+          - pods/log
+          - pods/status
+          - replicationcontrollers/status
+          - resourcequotas
+          - resourcequotas/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - statefulsets
+          - statefulsets/scale
+          - statefulsets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - autoscaling
+        resources:
+          - horizontalpodautoscalers
+          - horizontalpodautoscalers/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - batch
+        resources:
+          - cronjobs
+          - cronjobs/status
+          - jobs
+          - jobs/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - extensions
+        resources:
+          - daemonsets
+          - daemonsets/status
+          - deployments
+          - deployments/scale
+          - deployments/status
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+          - replicasets
+          - replicasets/scale
+          - replicasets/status
+          - replicationcontrollers/scale
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - policy
+        resources:
+          - poddisruptionbudgets
+          - poddisruptionbudgets/status
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - networking.k8s.io
+        resources:
+          - ingresses
+          - ingresses/status
+          - networkpolicies
+        verbs:
+          - get
+          - list
+          - watch
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      creationTimestamp: "2021-11-26T20:08:16Z"
+      name: vpc-resource-controller-role
+      resourceVersion: "280"
+      uid: 46c10f3d-34d9-488f-8b41-7d556d1a4d05
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - events
+        verbs:
+          - create
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - nodes/status
+        verbs:
+          - get
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+        verbs:
+          - get
+          - list
+          - patch
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - crd.k8s.amazonaws.com
+        resources:
+          - eniconfigs
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - vpcresources.k8s.aws
+        resources:
+          - securitygrouppolicies
+        verbs:
+          - get
+          - list
+          - watch
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

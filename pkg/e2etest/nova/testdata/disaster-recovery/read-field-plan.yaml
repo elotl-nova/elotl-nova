@@ -1,0 +1,17 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: node-readiness-check-plan
+spec:
+  alertLabels:
+    severity: info
+  steps:
+    - type: readField
+      title: "Check Node Readiness Status"
+      readField:
+        apiVersion: v1
+        resource: "nodes"
+        namespace: ""  # Namespace is empty for cluster-scoped resources like nodes
+        name: example-node
+        fieldPath: .status.conditions[?(@.type=='Ready')].status
+        outputKey: nodeReadyStatus

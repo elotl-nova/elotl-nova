@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cluster-autoscaler
+  namespace: default
+  labels:
+    app: cluster-autoscaler
+  annotations:
+    nova.elotl.co/cluster: kind-workload-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cluster-autoscaler
+  template:
+    metadata:
+      labels:
+        app: cluster-autoscaler
+    spec:
+      priorityClassName: system-cluster-critical
+      containers:
+        - image: busybox:stable
+          name: cluster-autoscaler
+          resources:
+            limits:
+              cpu: 100m
+              memory: 100Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          command: ["sleep", "inf"]
+          imagePullPolicy:  IfNotPresent

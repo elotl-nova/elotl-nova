@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: watched-gvrs-cm
+  namespace: watched-gvrs-test
+  labels:
+    watched-gvrs-policy: "matching"
+data:
+  foo: "before"

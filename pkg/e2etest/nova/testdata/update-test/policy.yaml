@@ -1,0 +1,20 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: watched-gvrs-policy
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - watched-gvrs-test
+  groupBy:
+    labelKey: watched-gvrs-policy
+  clusterSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kind-workload-1
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          watched-gvrs-policy: "matching"

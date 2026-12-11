@@ -1,0 +1,98 @@
+name: E2E kind
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "git reference to checkout"
+        type: "string"
+        default: ""
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'charts/**'
+      - 'cmd/nova/**'
+      - 'pkg/apis/**'
+      - 'pkg/e2etest/nova/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+      - 'systest/nova/**'
+      - 'Dockerfile.nova-**'
+      - 'Makefile'
+
+  # Run on every PR that touches the same paths. Draft PRs are skipped (see the job's `if`) and
+  # run once they are marked ready for review. This workflow uses no secrets.
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'charts/**'
+      - 'cmd/nova/**'
+      - 'pkg/apis/**'
+      - 'pkg/e2etest/nova/**'
+      - 'pkg/generated/**'
+      - 'pkg/kubernetes/**'
+      - 'pkg/nova/**'
+      - 'systest/nova/**'
+      - 'Dockerfile.nova-**'
+      - 'Makefile'
+      - '.github/workflows/e2e_kind.yaml'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-kind-${{ inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  all-steps:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    timeout-minutes: 60
+    runs-on:
+      group: Default Larger Runners
+      labels: ubuntu-latest-8-cores
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+        ref: ${{ inputs.ref || github.ref }}
+    - uses: ./.github/actions/setup-go-build
+
+    - name: Install kubectl plugin
+      # dir where plugin is copied must be added to $PATH
+      run: |
+        rm -f /usr/local/bin/kubectl-nova
+        make novactl
+        ./novactl-* kubectl-install
+
+    - name: Get NOVA_IMAGE_TAG
+      id: get-image-tag
+      run: |
+        echo "image_tag=$(make get-nova-image-tag)" >> $GITHUB_OUTPUT
+
+    - name: Build images
+      run: |
+        make image-nova-agent image-nova-scheduler-no-jit
+
+    - name: Run systests
+      run: |
+        export PATH=$PATH:/usr/local/bin
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        ./systest/nova/kind/run.sh -timeout=60m
+
+    - name: Show kind clusters state on failure
+      if: ${{ failure() }}
+      run: |
+        kind get clusters
+        for c in $(kind get clusters); do
+          echo "=== $c: pods ==="
+          kubectl --context "kind-$c" get pods -A || true
+        done

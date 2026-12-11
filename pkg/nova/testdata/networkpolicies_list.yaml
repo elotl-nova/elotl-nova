@@ -1,0 +1,72 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2022-02-18T07:09:08Z"
+    generation: 1
+    name: allow-all-ingress
+    namespace: default
+    resourceVersion: "21416734"
+    uid: 59139c7d-9ad0-404f-9578-b4f85b52bc4b
+  spec:
+    ingress:
+    - {}
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2022-02-18T07:08:49Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: default
+    resourceVersion: "21416638"
+    uid: 36b65bda-a88c-429c-a62d-f98f416f8fbe
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2022-02-18T07:08:32Z"
+    generation: 1
+    name: test-network-policy
+    namespace: default
+    resourceVersion: "21416557"
+    uid: 4218e75e-40f1-4a96-967c-1ca4d70802c9
+  spec:
+    egress:
+    - ports:
+      - port: 5978
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.0.0.0/24
+    ingress:
+    - from:
+      - ipBlock:
+          cidr: 172.17.0.0/16
+          except:
+          - 172.17.1.0/24
+      - namespaceSelector:
+          matchLabels:
+            project: myproject
+      - podSelector:
+          matchLabels:
+            role: frontend
+      ports:
+      - port: 6379
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        role: db
+    policyTypes:
+    - Ingress
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

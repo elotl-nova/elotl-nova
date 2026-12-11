@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod
+  namespace: default
+spec:
+  containers:
+  - name: test-container
+    image: nginx
+    resources:
+      requests:
+        cpu: "100"
+        memory: "1Gi"
+status:
+  phase: Pending
+  conditions:
+  - type: PodScheduled
+    status: "True"
+    reason: Scheduled
+    message: "Successfully assigned default/test-pod to node-1"
+    lastTransitionTime: "2022-09-09T12:04:44Z"

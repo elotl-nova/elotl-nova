@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reschedule-pod-2
+  namespace: default
+  labels:
+    rescheduleTestGroup: "true"
+spec:
+  containers:
+    - name: reschedule-pod-2
+      image: busybox:stable
+      command: ["sleep"]
+      args: ["inf"]
+

@@ -1,0 +1,8 @@
+{
+  "label": "Placement Lifecycle",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "nova/concepts/placement-lifecycle/workload-movement"
+  }
+}

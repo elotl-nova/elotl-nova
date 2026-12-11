@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-with-gpu-workload
+spec:
+  restartPolicy: OnFailure
+  containers:
+    - name: cuda-vector-add
+      image: docker.io/amd/amdgpu-sample:vectoradd-rocm
+      resources:
+        requests:
+          cpu: "1.5"
+          memory: "1G"
+        limits:
+          amd.com/gpu: "1"

@@ -1,0 +1,446 @@
+# Copyright The Nova Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: schedulepolicies.policy.elotl.co
+spec:
+  group: policy.elotl.co
+  names:
+    kind: SchedulePolicy
+    listKind: SchedulePolicyList
+    plural: schedulepolicies
+    singular: schedulepolicy
+  scope: Cluster
+  versions:
+  - name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: SchedulePolicy gives user a way to configure how and where the
+          resources matching this policy should be scheduled.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: |-
+              SchedulePolicySpec provides a configuration to define:
+              - which k8s resources should be managed by this policy (.spec.resourceSelectors, .spec.namespaceSelector)
+              - how they should be scheduled (.spec.groupBy, .spec.spreadConstraints)
+              - where they should be scheduled (.spec.clusterSelector)
+              should be scheduled via Nova.
+            properties:
+              clusterSelector:
+                description: |-
+                  Cluster selector provides a way to include/exclude Clusters from the workload cluster selection.
+                  By default, if cluster selector is empty, it matches all workload clusters connected to Nova.
+                  Label selection applies to labels on Nova's Cluster Custom Resource.
+                  You can list Clusters connected to Nova using kubectl get clusters
+                properties:
+                  matchExpressions:
+                    description: matchExpressions is a list of label selector requirements.
+                      The requirements are ANDed.
+                    items:
+                      description: |-
+                        A label selector requirement is a selector that contains values, a key, and an operator that
+                        relates the key and values.
+                      properties:
+                        key:
+                          description: key is the label key that the selector applies
+                            to.
+                          type: string
+                        operator:
+                          description: |-
+                            operator represents a key's relationship to a set of values.
+                            Valid operators are In, NotIn, Exists and DoesNotExist.
+                          type: string
+                        values:
+                          description: |-
+                            values is an array of string values. If the operator is In or NotIn,
+                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
+                            the values array must be empty. This array is replaced during a strategic
+                            merge patch.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: atomic
+                      required:
+                      - key
+                      - operator
+                      type: object
+                    type: array
+                    x-kubernetes-list-type: atomic
+                  matchLabels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+                      map is equivalent to an element of matchExpressions, whose key field is "key", the
+                      operator is "In", and the values array contains only "value". The requirements are ANDed.
+                    type: object
+                type: object
+                x-kubernetes-map-type: atomic
+              groupBy:
+                description: GroupBy provides a way to define whether the resources
+                  matched by this policy should be grouped and scheduled as a Group,
+                  or not.
+                properties:
+                  labelKey:
+                    description: |-
+                      LabelKey is used to determine group from matched resources.
+                      E.g. let's say your policy matches resources with foo=bar labels.
+                      You can set labelKey to "group".
+                      If you policy matches Deployment and ServiceAccount with group=A label and StatefulSet with group=B label,
+                      Nova will schedule your Deployment and ServiceAccount as a one group and your StatefulSet as another.
+                      This is useful if your app contains multiple resources,
+                      and you want to ensure that they always land in the same workload cluster.
+                    type: string
+                required:
+                - labelKey
+                type: object
+              namespaceSelector:
+                description: |-
+                  NamespaceSelector provides a way to restrict resource selection to the one or multiple namespaces.
+                  Namespaces starting with kube- or elotl- are ignored.
+                properties:
+                  matchExpressions:
+                    description: matchExpressions is a list of label selector requirements.
+                      The requirements are ANDed.
+                    items:
+                      description: |-
+                        A label selector requirement is a selector that contains values, a key, and an operator that
+                        relates the key and values.
+                      properties:
+                        key:
+                          description: key is the label key that the selector applies
+                            to.
+                          type: string
+                        operator:
+                          description: |-
+                            operator represents a key's relationship to a set of values.
+                            Valid operators are In, NotIn, Exists and DoesNotExist.
+                          type: string
+                        values:
+                          description: |-
+                            values is an array of string values. If the operator is In or NotIn,
+                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
+                            the values array must be empty. This array is replaced during a strategic
+                            merge patch.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: atomic
+                      required:
+                      - key
+                      - operator
+                      type: object
+                    type: array
+                    x-kubernetes-list-type: atomic
+                  matchLabels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+                      map is equivalent to an element of matchExpressions, whose key field is "key", the
+                      operator is "In", and the values array contains only "value". The requirements are ANDed.
+                    type: object
+                type: object
+                x-kubernetes-map-type: atomic
+              orderedClusterSelector:
+                description: |-
+                  OrderedClusterSelector provides a way to include a list of prioritized clusters from the workload clusters
+                  connected to the Nova control plane.
+                properties:
+                  matchExpressions:
+                    description: matchExpressions is a list of label selector requirements.
+                      The requirements are ANDed.
+                    items:
+                      description: |-
+                        A label selector requirement is a selector that contains values, a key, and an operator that
+                        relates the key and values.
+                      properties:
+                        key:
+                          description: key is the label key that the selector applies
+                            to.
+                          type: string
+                        operator:
+                          description: |-
+                            operator represents a key's relationship to a set of values.
+                            Valid operators are In, NotIn, Exists and DoesNotExist.
+                          type: string
+                        values:
+                          description: |-
+                            values is an array of string values. If the operator is In or NotIn,
+                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
+                            the values array must be empty. This array is replaced during a strategic
+                            merge patch.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: atomic
+                      required:
+                      - key
+                      - operator
+                      type: object
+                    type: array
+                    x-kubernetes-list-type: atomic
+                  matchLabels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+                      map is equivalent to an element of matchExpressions, whose key field is "key", the
+                      operator is "In", and the values array contains only "value". The requirements are ANDed.
+                    type: object
+                type: object
+                x-kubernetes-map-type: atomic
+              resourceSelectors:
+                description: |-
+                  ResourceSelectors provides a way to specify which k8s resources (e.g. Deployments, ServiceAccounts, ClusterRoles etc.)
+                  this policy should be applied to in the Nova's scheduling process.
+                  ResourceSelectors apply to Namespaced and Cluster Scope objects.
+                properties:
+                  kinds:
+                    items:
+                      description: |-
+                        GroupVersionKind unambiguously identifies a kind.  It doesn't anonymously include GroupVersion
+                        to avoid automatic coercion.  It doesn't use a GroupVersion to avoid custom marshalling
+                      properties:
+                        group:
+                          type: string
+                        kind:
+                          type: string
+                        version:
+                          type: string
+                      type: object
+                    type: array
+                  labelSelectors:
+                    items:
+                      description: |-
+                        A label selector is a label query over a set of resources. The result of matchLabels and
+                        matchExpressions are ANDed. An empty label selector matches all objects. A null
+                        label selector matches no objects.
+                      properties:
+                        matchExpressions:
+                          description: matchExpressions is a list of label selector
+                            requirements. The requirements are ANDed.
+                          items:
+                            description: |-
+                              A label selector requirement is a selector that contains values, a key, and an operator that
+                              relates the key and values.
+                            properties:
+                              key:
+                                description: key is the label key that the selector
+                                  applies to.
+                                type: string
+                              operator:
+                                description: |-
+                                  operator represents a key's relationship to a set of values.
+                                  Valid operators are In, NotIn, Exists and DoesNotExist.
+                                type: string
+                              values:
+                                description: |-
+                                  values is an array of string values. If the operator is In or NotIn,
+                                  the values array must be non-empty. If the operator is Exists or DoesNotExist,
+                                  the values array must be empty. This array is replaced during a strategic
+                                  merge patch.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: atomic
+                            required:
+                            - key
+                            - operator
+                            type: object
+                          type: array
+                          x-kubernetes-list-type: atomic
+                        matchLabels:
+                          additionalProperties:
+                            type: string
+                          description: |-
+                            matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+                            map is equivalent to an element of matchExpressions, whose key field is "key", the
+                            operator is "In", and the values array contains only "value". The requirements are ANDed.
+                          type: object
+                      type: object
+                      x-kubernetes-map-type: atomic
+                    type: array
+                required:
+                - labelSelectors
+                type: object
+              spreadConstraints:
+                description: SpreadConstraints provides controls over how the resources
+                  matched by this policy should be spread across workload clusters.
+                properties:
+                  overrides:
+                    description: |-
+                      You can use Overrides to configure customization of the particular objects managed by this policy, per each cluster.
+                      This is useful for cases when e.g. you want to have almost exactly the same namespace in each cluster - but each one has a different label key,
+                      or you need to spread a StatefulSet / Deployment across clusters and in each cluster you need to set up unique identifier as a e.g. command line argument.
+                      Here is an example how overrides can be used to create a same namespace in all clusters but each labeled with different istio network annotation.
+                      Original object need to have this label key set, with a placeholder value.
+                          overrides:
+                           - topologyValue: wlc-1
+                             resources:
+                               - kind: Namespace
+                                 apiVersion: v1
+                                 name: nginx-spread-3
+                                 override:
+                                   - fieldPath: metadata.labels['topology.istio.io/network']
+                                     value:
+                                       staticValue: network-1
+                           - topologyValue: wlc-2
+                             resources:
+                               - kind: Namespace
+                                 apiVersion: v1
+                                 name: nginx-spread-3
+                                 override:
+                                   - fieldPath: metadata.labels['topology.istio.io/network']
+                                     value:
+                                       staticValue: network-2
+                    items:
+                      properties:
+                        resources:
+                          items:
+                            properties:
+                              apiVersion:
+                                type: string
+                              kind:
+                                type: string
+                              name:
+                                type: string
+                              namespace:
+                                type: string
+                              override:
+                                items:
+                                  properties:
+                                    fieldPath:
+                                      description: |-
+                                        FieldPath is a jsonpath string.
+                                        Field paths reference a field within a Kubernetes object via a simple string. API conventions describe the syntax as "standard JavaScript syntax for accessing that field, assuming the JSON object was transformed into a JavaScript object, without the leading dot, such as metadata.name".
+                                        Valid examples:
+                                        * metadata.name * spec.containers[0].name * data[.config.yml] * metadata.annotations['crossplane.io/external-name'] * spec.items[0][8] * apiVersion * [42]
+                                        Invalid examples:
+                                        * .metadata.name - Leading period. * metadata..name - Double period. * metadata.name. - Trailing period. * spec.containers[] - Empty brackets. * spec.containers.[0].name - Period before open bracket.
+                                        https://github.com/kubernetes/community/blob/61f3d0/contributors/devel/sig-architecture/api-conventions.md#selecting-fields
+                                      type: string
+                                    value:
+                                      properties:
+                                        staticValue:
+                                          type: string
+                                      required:
+                                      - staticValue
+                                      type: object
+                                  required:
+                                  - fieldPath
+                                  - value
+                                  type: object
+                                type: array
+                            required:
+                            - apiVersion
+                            - kind
+                            - name
+                            - override
+                            type: object
+                          type: array
+                        topologyValue:
+                          description: TopologyValues have to match .spec.spreadConstraints.precentageSplit[].topologyValue
+                          type: string
+                      required:
+                      - resources
+                      - topologyValue
+                      type: object
+                    type: array
+                  percentageSplit:
+                    description: |-
+                      PercentageSplit lets user define how the resources (with replicas, so Deployments, StatefulSets, ReplicaSets etc.) matched by this SchedulePolicy will be spread
+                      onto selected workload clusters.
+                      E.g.: If you have a deployment A with 10 replicas, and 3 workload clusters connected to Nova:
+
+                       - wlc-1 (with group=A label)
+                       - wlc-2 (with group=B label)
+                       - wlc-3 (with group=B label)
+
+                      and you want to run 4 replicas in any cluster on group A and 6 replicas on any cluster in group B,
+                      use following SpreadConstraint:
+
+                      spreadConstraints:
+                        topologyKey: group
+                        percentageSplit:
+                        - topologyValue: A
+                          percentage: 40
+                        - topologyValue: B
+                          percentage: 60
+
+                      Resources which are not pod controllers (e.g. ServiceAccount, ClusterRole, ConfigMap, etc.)
+                      will be copied to each selected cluster.
+                    items:
+                      properties:
+                        percentage:
+                          format: int64
+                          maximum: 100
+                          minimum: 0
+                          type: integer
+                        topologyValue:
+                          type: string
+                      required:
+                      - percentage
+                      - topologyValue
+                      type: object
+                    type: array
+                  spreadMode:
+                    default: Divide
+                    description: |-
+                      SpreadMode defines how to deal with objects that has replicas or parallelism set.
+                      SpreadMode "Divide" will try to divide defined replica count either equally or based on PercentageSplit
+                      SpreadMode "Duplicate" will simply copy the object with unchanged replicas / parallelism count to the workload cluster.
+                    type: string
+                  topologyKey:
+                    description: |-
+                      TopologyKey is a label key on Nova's Cluster Custom Resources.
+                      E.g. if you have 3 workload clusters connected to Nova: wlc-1 (with label group=A), wlc-2 (with label group=A)
+                      and wlc-3 (with label group=B) and you want to ensure that resources matched by this SchedulePolicy will be spread into
+                      one cluster in each group, set topologyKey=group. Nova will then try to spread workloads onto cluster wlc-3 and one of wlc-1/wlc-2.
+                    type: string
+                required:
+                - spreadMode
+                - topologyKey
+                type: object
+            required:
+            - namespaceSelector
+            - resourceSelectors
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true

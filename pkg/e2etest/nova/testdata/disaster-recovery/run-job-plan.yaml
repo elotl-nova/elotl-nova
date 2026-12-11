@@ -1,0 +1,17 @@
+apiVersion: recovery.elotl.co/v1alpha1
+kind: RecoveryPlan
+metadata:
+  name: complex-job-plan
+spec:
+  alertLabels:
+    severity: critical
+  steps:
+    - type: job
+      title: "Analyze CPU Usage"
+      job:
+        template:
+          spec:
+            containers:
+            - name: cpu-analyzer
+              image: cpu-analyzer/image
+            restartPolicy: Never

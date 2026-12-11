@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-spread-2
+  namespace: default
+  labels:
+    app: nginx-spread-2
+    test: spread-policy-2
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nginx-spread-2
+  template:
+    metadata:
+      labels:
+        app: nginx-spread-2
+    spec:
+      serviceAccountName: nginx-sa-2
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80

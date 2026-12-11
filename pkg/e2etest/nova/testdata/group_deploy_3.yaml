@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-group-3
+  namespace: default
+  labels:
+    groupingFeatureTest2: "true"
+    test: "ScheduleDependentObjectsWithoutClusterAssigned"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-group-3
+  template:
+    metadata:
+      labels:
+        app: nginx-group-3
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "64Mi"

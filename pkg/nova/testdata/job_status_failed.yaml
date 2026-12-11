@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job
+  namespace: default
+  uid: 74f97b5c-36de-4c11-a8e6-718454c77ad5
+spec:
+  manualSelector: true
+  selector:
+    matchLabels:
+      app: job
+  parallelism: 1
+  completions: 1
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: job
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: job
+        image: perl:stable-slim
+status:
+  failed: 3
+  startTime: "2022-08-02T00:49:14Z"
+  conditions:
+  - type: Failed
+    status: "True"
+    reason: BackoffLimitExceeded
+    lastProbeTime: "2022-08-02T00:55:00Z"
+    lastTransitionTime: "2022-08-02T00:55:00Z"

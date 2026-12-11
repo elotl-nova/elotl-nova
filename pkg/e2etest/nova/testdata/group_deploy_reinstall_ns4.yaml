@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-group-1
+  namespace: namespace4
+  labels:
+    reinstallGroupTest: "true"
+    test: "ReinstallDependentObjectsWithSingleClusterAssigned"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-group-1
+  template:
+    metadata:
+      labels:
+        app: nginx-group-1
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80

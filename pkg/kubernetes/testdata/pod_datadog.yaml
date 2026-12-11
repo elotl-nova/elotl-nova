@@ -1,0 +1,413 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: datadog-gmtdj
+  namespace: default
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: datadog
+    uid: e3e922c8-8a92-47ce-9cfe-1301ff4c83b8
+  resourceVersion: "199396145"
+  selfLink: /api/v1/namespaces/default/pods/datadog-gmtdj
+  uid: e8db7bae-2224-4109-8c54-94b2f252313b
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchFields:
+          - key: metadata.name
+            operator: In
+            values:
+            - aks-devpool-67200407-vmss0000d3
+  containers:
+  - command:
+    - agent
+    - run
+    env:
+    - name: DD_API_KEY
+      valueFrom:
+        secretKeyRef:
+          key: api-key
+          name: datadog-secret
+    - name: DD_KUBERNETES_KUBELET_HOST
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: DD_TAGS
+      value: environment:dev
+    - name: DD_KUBERNETES_NODE_LABELS_AS_TAGS
+      value: '{"agentpool":"agentpool","beta.kubernetes.io/instance-type":"instance-type","kubernetes.azure.com/cluster":"azure-cluster","kubernetes.io/hostname":"hostname","kubernetes.io/role":"kube_role"}'
+    - name: DD_KUBERNETES_POD_LABELS_AS_TAGS
+      value: '{"app":"app","chart":"chart","component":"component","release":"helm_release","run":"run"}'
+    - name: KUBERNETES
+      value: "yes"
+    - name: DD_KUBELET_TLS_VERIFY
+      value: "false"
+    - name: DD_LOGS_CONFIG_LOGS_DD_URL
+      value: tcp-encrypted-intake.logs.datadoghq.com:10516
+    - name: DD_LOGS_CONFIG_LOGS_NO_SSL
+      value: "false"
+    - name: DD_AC_EXCLUDE
+      value: image:mcr.microsoft.com* image:datadog* image:darktrace*
+    - name: DOCKER_HOST
+      value: unix:///host/var/run/docker.sock
+    - name: DD_LOG_LEVEL
+      value: INFO
+    - name: DD_DOGSTATSD_PORT
+      value: "8125"
+    - name: DD_DOGSTATSD_NON_LOCAL_TRAFFIC
+      value: "true"
+    - name: DD_LEADER_ELECTION
+      value: "true"
+    - name: DD_COLLECT_KUBERNETES_EVENTS
+      value: "true"
+    - name: DD_APM_ENABLED
+      value: "false"
+    - name: DD_LOGS_ENABLED
+      value: "true"
+    - name: DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL
+      value: "true"
+    - name: DD_LOGS_CONFIG_K8S_CONTAINER_USE_FILE
+      value: "true"
+    - name: DD_HEALTH_PORT
+      value: "5555"
+    image: datadog/agent:7.74.0
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 6
+      httpGet:
+        path: /live
+        port: 5555
+        scheme: HTTP
+      initialDelaySeconds: 15
+      periodSeconds: 15
+      successThreshold: 1
+      timeoutSeconds: 5
+    name: agent
+    ports:
+    - containerPort: 8125
+      name: dogstatsdport
+      protocol: UDP
+    readinessProbe:
+      failureThreshold: 6
+      httpGet:
+        path: /ready
+        port: 5555
+        scheme: HTTP
+      initialDelaySeconds: 15
+      periodSeconds: 15
+      successThreshold: 1
+      timeoutSeconds: 5
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/datadog-agent
+      name: config
+    - mountPath: /host/var/run
+      name: runtimesocketdir
+      readOnly: true
+    - mountPath: /host/proc
+      name: procdir
+      readOnly: true
+    - mountPath: /host/sys/fs/cgroup
+      name: cgroups
+      readOnly: true
+    - mountPath: /opt/datadog-agent/run
+      name: pointerdir
+    - mountPath: /var/log/pods
+      name: logpodpath
+      readOnly: true
+    - mountPath: /var/lib/docker/containers
+      name: logdockercontainerpath
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: datadog-token-hqd4g
+      readOnly: true
+  - command:
+    - trace-agent
+    - -config=/etc/datadog-agent/datadog.yaml
+    env:
+    - name: DD_API_KEY
+      valueFrom:
+        secretKeyRef:
+          key: api-key
+          name: datadog-secret
+    - name: DD_KUBERNETES_KUBELET_HOST
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: DD_TAGS
+      value: environment:dev
+    - name: DD_KUBERNETES_NODE_LABELS_AS_TAGS
+      value: '{"agentpool":"agentpool","beta.kubernetes.io/instance-type":"instance-type","kubernetes.azure.com/cluster":"azure-cluster","kubernetes.io/hostname":"hostname","kubernetes.io/role":"kube_role"}'
+    - name: DD_KUBERNETES_POD_LABELS_AS_TAGS
+      value: '{"app":"app","chart":"chart","component":"component","release":"helm_release","run":"run"}'
+    - name: KUBERNETES
+      value: "yes"
+    - name: DD_KUBELET_TLS_VERIFY
+      value: "false"
+    - name: DD_LOGS_CONFIG_LOGS_DD_URL
+      value: tcp-encrypted-intake.logs.datadoghq.com:10516
+    - name: DD_LOGS_CONFIG_LOGS_NO_SSL
+      value: "false"
+    - name: DD_AC_EXCLUDE
+      value: image:mcr.microsoft.com* image:datadog* image:darktrace*
+    - name: DOCKER_HOST
+      value: unix:///host/var/run/docker.sock
+    - name: DD_LOG_LEVEL
+      value: INFO
+    - name: DD_APM_ENABLED
+      value: "true"
+    - name: DD_APM_NON_LOCAL_TRAFFIC
+      value: "true"
+    - name: DD_APM_RECEIVER_PORT
+      value: "8126"
+    image: datadog/agent:7.74.0
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      initialDelaySeconds: 15
+      periodSeconds: 15
+      successThreshold: 1
+      tcpSocket:
+        port: 8126
+      timeoutSeconds: 5
+    name: trace-agent
+    ports:
+    - containerPort: 8126
+      hostPort: 8126
+      name: traceport
+      protocol: TCP
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/datadog-agent
+      name: config
+    - mountPath: /host/var/run
+      name: runtimesocketdir
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: datadog-token-hqd4g
+      readOnly: true
+  - command:
+    - process-agent
+    - -config=/etc/datadog-agent/datadog.yaml
+    env:
+    - name: DD_API_KEY
+      valueFrom:
+        secretKeyRef:
+          key: api-key
+          name: datadog-secret
+    - name: DD_KUBERNETES_KUBELET_HOST
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: DD_TAGS
+      value: environment:dev
+    - name: DD_KUBERNETES_NODE_LABELS_AS_TAGS
+      value: '{"agentpool":"agentpool","beta.kubernetes.io/instance-type":"instance-type","kubernetes.azure.com/cluster":"azure-cluster","kubernetes.io/hostname":"hostname","kubernetes.io/role":"kube_role"}'
+    - name: DD_KUBERNETES_POD_LABELS_AS_TAGS
+      value: '{"app":"app","chart":"chart","component":"component","release":"helm_release","run":"run"}'
+    - name: KUBERNETES
+      value: "yes"
+    - name: DD_KUBELET_TLS_VERIFY
+      value: "false"
+    - name: DD_LOGS_CONFIG_LOGS_DD_URL
+      value: tcp-encrypted-intake.logs.datadoghq.com:10516
+    - name: DD_LOGS_CONFIG_LOGS_NO_SSL
+      value: "false"
+    - name: DD_AC_EXCLUDE
+      value: image:mcr.microsoft.com* image:datadog* image:darktrace*
+    - name: DOCKER_HOST
+      value: unix:///host/var/run/docker.sock
+    - name: DD_LOG_LEVEL
+      value: INFO
+    image: datadog/agent:7.74.0
+    imagePullPolicy: IfNotPresent
+    name: process-agent
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/datadog-agent
+      name: config
+    - mountPath: /host/var/run
+      name: runtimesocketdir
+      readOnly: true
+    - mountPath: /host/sys/fs/cgroup
+      name: cgroups
+      readOnly: true
+    - mountPath: /etc/passwd
+      name: passwd
+    - mountPath: /host/proc
+      name: procdir
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: datadog-token-hqd4g
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  initContainers:
+  - args:
+    - cp -r /etc/datadog-agent /opt
+    command:
+    - bash
+    - -c
+    image: datadog/agent:7.74.0
+    imagePullPolicy: IfNotPresent
+    name: init-volume
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /opt/datadog-agent
+      name: config
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: datadog-token-hqd4g
+      readOnly: true
+  - args:
+    - for script in $(find /etc/cont-init.d/ -type f -name '*.sh' | sort) ; do bash
+      $script ; done
+    command:
+    - bash
+    - -c
+    env:
+    - name: DD_API_KEY
+      valueFrom:
+        secretKeyRef:
+          key: api-key
+          name: datadog-secret
+    - name: DD_KUBERNETES_KUBELET_HOST
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.hostIP
+    - name: DD_TAGS
+      value: environment:dev
+    - name: DD_KUBERNETES_NODE_LABELS_AS_TAGS
+      value: '{"agentpool":"agentpool","beta.kubernetes.io/instance-type":"instance-type","kubernetes.azure.com/cluster":"azure-cluster","kubernetes.io/hostname":"hostname","kubernetes.io/role":"kube_role"}'
+    - name: DD_KUBERNETES_POD_LABELS_AS_TAGS
+      value: '{"app":"app","chart":"chart","component":"component","release":"helm_release","run":"run"}'
+    - name: KUBERNETES
+      value: "yes"
+    - name: DD_KUBELET_TLS_VERIFY
+      value: "false"
+    - name: DD_LOGS_CONFIG_LOGS_DD_URL
+      value: tcp-encrypted-intake.logs.datadoghq.com:10516
+    - name: DD_LOGS_CONFIG_LOGS_NO_SSL
+      value: "false"
+    - name: DD_AC_EXCLUDE
+      value: image:mcr.microsoft.com* image:datadog* image:darktrace*
+    - name: DOCKER_HOST
+      value: unix:///host/var/run/docker.sock
+    - name: DD_LEADER_ELECTION
+      value: "true"
+    image: datadog/agent:7.74.0
+    imagePullPolicy: IfNotPresent
+    name: init-config
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/datadog-agent
+      name: config
+    - mountPath: /conf.d
+      name: confd
+      readOnly: true
+    - mountPath: /host/proc
+      name: procdir
+      readOnly: true
+    - mountPath: /host/var/run
+      name: runtimesocketdir
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: datadog-token-hqd4g
+      readOnly: true
+  nodeName: aks-devpool-67200407-vmss0000d3
+  nodeSelector:
+    kubernetes.io/os: linux
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    seLinuxOptions:
+      level: s0
+      role: system_r
+      type: spc_t
+      user: system_u
+  serviceAccount: datadog
+  serviceAccountName: datadog
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/disk-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/pid-pressure
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/unschedulable
+    operator: Exists
+  volumes:
+  - emptyDir: {}
+    name: config
+  - hostPath:
+      path: /var/run
+      type: ""
+    name: runtimesocketdir
+  - hostPath:
+      path: /proc
+      type: ""
+    name: procdir
+  - hostPath:
+      path: /sys/fs/cgroup
+      type: ""
+    name: cgroups
+  - emptyDir: {}
+    name: s6-run
+  - configMap:
+      defaultMode: 420
+      name: datadog-confd-v003
+    name: confd
+  - hostPath:
+      path: /etc/passwd
+      type: ""
+    name: passwd
+  - hostPath:
+      path: /var/lib/datadog-agent/logs
+      type: ""
+    name: pointerdir
+  - hostPath:
+      path: /var/log/pods
+      type: ""
+    name: logpodpath
+  - hostPath:
+      path: /var/lib/docker/containers
+      type: ""
+    name: logdockercontainerpath
+  - name: datadog-token-hqd4g
+    secret:
+      defaultMode: 420
+      secretName: datadog-token-hqd4g
+  - name: task-pv-storage
+    persistentVolumeClaim:
+      claimName: task-pv-claim

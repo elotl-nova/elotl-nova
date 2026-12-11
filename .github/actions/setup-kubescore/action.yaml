@@ -1,0 +1,26 @@
+name: 'Set up Kube-score'
+description: 'Set up the latest version of Kube-score'
+inputs:
+  kubescore-version:
+    description: 'The version of Kube-score to install (optional)'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Kube-score
+      shell: bash
+      run: |
+        if [ "${{ inputs.kubescore-version }}" = "latest" ]; then
+          KUBESCORE_VERSION=$(curl -sSL "https://api.github.com/repos/zegl/kube-score/releases/latest" | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
+        else
+          KUBESCORE_VERSION="${{ inputs.kubescore-version }}"
+        fi
+        
+        echo "Installing Kube-score version $KUBESCORE_VERSION"
+        
+        curl -sSL "https://github.com/zegl/kube-score/releases/download/v${KUBESCORE_VERSION}/kube-score_${KUBESCORE_VERSION}_linux_amd64.tar.gz" | tar xz -C ${HOME}
+        chmod +x ${HOME}/kube-score
+        
+        echo "${HOME}" >> $GITHUB_PATH

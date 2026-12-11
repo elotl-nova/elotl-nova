@@ -1,0 +1,51 @@
+apiVersion: policy.elotl.co/v1alpha1
+kind: SchedulePolicy
+metadata:
+  name: invalid-policy-1
+spec:
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: default
+  groupBy:
+    labelKey: app
+  spreadConstraints:
+    spreadMode: Duplicate
+    topologyKey: kubernetes.io/metadata.name
+    overrides:
+      - topologyValue: kind-workload-1
+        resources:
+          - kind: Deployment
+            apiVersion: apps/v1
+            name: nginx-spread-3
+            namespace: default
+            override:
+              - fieldPath: spec.replicas
+                value:
+                  staticValue: "2"
+          - kind: ReplicaSet
+            apiVersion: apps/v1
+            name: nginx-spread-5
+            namespace: default
+            override:
+              - fieldPath: spec.replicas
+                value:
+                  staticValue: "2"
+          - kind: StatefulSet
+            apiVersion: apps/v1
+            name: nginx-spread-6
+            namespace: default
+            override:
+              - fieldPath: "spec.replicas"
+                value:
+                  staticValue: "2"
+          - kind: Job
+            apiVersion: batch/v1
+            name: nginx-spread-2
+            override:
+              - fieldPath: "spec.parallelism"
+                value:
+                  staticValue: "4"
+  resourceSelectors:
+    labelSelectors:
+      - matchLabels:
+          invalid-test: invalid-label-value

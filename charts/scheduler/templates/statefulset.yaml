@@ -1,0 +1,125 @@
+{{- /*
+Copyright The Nova Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+{{- $existingSecret := .Values.etcd.certs.existingSecret -}}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: etcd
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: etcd
+    {{- include "nova-scheduler.labels" . | nindent 4 }}
+  annotations:
+    kube-score/ignore: pod-networkpolicy, container-resources, container-security-context-readonlyrootfilesystem, container-security-context-user-group-id, container-image-pull-policy
+spec:
+  replicas: {{ .Values.etcd.replicaCount }}
+  serviceName: etcd
+  selector:
+    matchLabels:
+      app: etcd
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: etcd
+    spec:
+      securityContext:
+        {{- toYaml .Values.etcd.securityContext.pod | nindent 8 }}
+      containers:
+      - name: etcd
+        image: {{ .Values.etcd.image.repository }}:{{ .Values.etcd.image.tag }}
+        imagePullPolicy: {{ .Values.etcd.image.pullPolicy }}
+        command:
+        - /usr/local/bin/etcd
+        - --listen-peer-urls
+        - http://0.0.0.0:2380
+        - --listen-client-urls
+        - https://0.0.0.0:2379
+        - --advertise-client-urls
+        - https://etcd-client.{{ .Release.Namespace }}.svc.cluster.local:2379
+        - --initial-cluster-state
+        - new
+        - --cert-file=/etc/kubernetes/pki/etcd/server.crt
+        - --client-cert-auth=true
+        - --key-file=/etc/kubernetes/pki/etcd/server.key
+        - --trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
+        - --data-dir=/var/lib/etcd
+        ports:
+        - name: client
+          containerPort: 2379
+          protocol: TCP
+        - name: peer
+          containerPort: 2380
+          protocol: TCP
+        env:
+        - name: ETCD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -ec
+            - >
+              etcdctl --endpoints=127.0.0.1:2379
+              --cacert /etc/kubernetes/pki/etcd/ca.crt
+              --cert /etc/kubernetes/pki/etcd/server.crt
+              --key /etc/kubernetes/pki/etcd/server.key
+              --command-timeout=15s endpoint health
+          failureThreshold: {{ .Values.etcd.livenessProbe.failureThreshold }}
+          initialDelaySeconds: {{ .Values.etcd.livenessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .Values.etcd.livenessProbe.periodSeconds }}
+          successThreshold: {{ .Values.etcd.livenessProbe.successThreshold }}
+          timeoutSeconds: {{ .Values.etcd.livenessProbe.timeoutSeconds }}
+        readinessProbe:
+          tcpSocket:
+            port: 2379
+          initialDelaySeconds: 3
+          periodSeconds: 2
+          timeoutSeconds: 2
+          failureThreshold: 10
+        volumeMounts:
+        - name: etcd-data
+          mountPath: /var/lib/etcd
+        - name: etcd-cert
+          mountPath: /etc/kubernetes/pki/etcd
+          readOnly: true
+        resources:
+          {{- toYaml .Values.etcd.resources | nindent 10 }}
+        securityContext:
+          {{- toYaml .Values.etcd.securityContext.container | nindent 10 }}
+      volumes:
+      - name: etcd-cert
+        secret:
+          secretName: {{ $existingSecret | default "etcd-cert" }}
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecret.name }}
+  volumeClaimTemplates:
+  - metadata:
+      name: etcd-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      {{- if .Values.etcd.persistence.storageClass }}
+      storageClassName: {{ .Values.etcd.persistence.storageClass }}
+      {{- end }}
+      resources:
+        requests:
+          storage: {{ .Values.etcd.persistence.size }}

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-non-existent
+  namespace: default
+  labels:
+    app: nginx-non-existent
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nginx-non-existent
+  template:
+    metadata:
+      labels:
+        app: nginx-non-existent
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80

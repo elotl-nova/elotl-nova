@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reschedule-pod-3
+  namespace: default
+  labels:
+    rescheduleTestGroup: "true"
+    test: "ReschedulingTriggeredByUser_group"
+spec:
+  containers:
+    - name: reschedule-pod-3
+      image: busybox:stable
+      command: ["sleep"]
+      args: ["inf"]
+

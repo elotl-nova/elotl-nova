@@ -1,0 +1,1183 @@
+apiVersion: v1
+items:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "2"
+        deployment.kubernetes.io/revision: "1"
+      creationTimestamp: "2022-02-17T20:32:45Z"
+      generation: 1
+      labels:
+        component: apiserver
+        pod-template-hash: 6db49bd74f
+      name: apiserver-6db49bd74f
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: apiserver
+          uid: 62eaa6ba-12e2-491c-8cf9-675998f23274
+      resourceVersion: "21231422"
+      uid: cc993a1b-bc71-47d9-ac79-31d045971ae3
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          component: apiserver
+          pod-template-hash: 6db49bd74f
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            component: apiserver
+            pod-template-hash: 6db49bd74f
+        spec:
+          containers:
+            - command:
+                - kube-apiserver
+                - --authorization-mode=RBAC
+                - --client-ca-file=/etc/kubernetes/pki/ca.crt
+                - --enable-admission-plugins=NodeRestriction
+                - --enable-bootstrap-token-auth=true
+                - --etcd-cafile=/etc/etcd/pki/ca.crt
+                - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+                - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+                - --etcd-servers=https://etcd-client.demo.svc.cluster.local:2379
+                - --insecure-port=0
+                - --disable-admission-plugins=StorageObjectInUseProtection,ServiceAccount
+                - --runtime-config=
+                - --secure-port=6443
+                - --service-account-issuer=https://apiserver.demo.svc.cluster.local
+                - --service-account-key-file=/etc/kubernetes/pki/sa.key
+                - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+                - --service-cluster-ip-range=10.96.0.0/16
+                - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+                - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+                - --requestheader-allowed-names=front-proxy-client
+                - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+                - --requestheader-extra-headers-prefix=X-Remote-Extra-
+                - --requestheader-group-headers=X-Remote-Group
+                - --requestheader-username-headers=X-Remote-User
+                - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+                - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+                - --v=3
+              image: registry.k8s.io/kube-apiserver:v1.34.3
+              imagePullPolicy: IfNotPresent
+              livenessProbe:
+                failureThreshold: 8
+                httpGet:
+                  path: /livez
+                  port: 6443
+                  scheme: HTTPS
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 15
+              name: apiserver
+              ports:
+                - containerPort: 6443
+                  name: http
+                  protocol: TCP
+              readinessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /readyz
+                  port: 6443
+                  scheme: HTTPS
+                periodSeconds: 1
+                successThreshold: 1
+                timeoutSeconds: 15
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/kubernetes/pki
+                  name: nova-cert
+                  readOnly: true
+                - mountPath: /etc/etcd/pki
+                  name: etcd-cert
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          preemptionPolicy: PreemptLowerPriority
+          priority: 2000001000
+          priorityClassName: system-node-critical
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-cert
+              secret:
+                defaultMode: 420
+                secretName: nova-cert
+            - name: etcd-cert
+              secret:
+                defaultMode: 420
+                secretName: etcd-cert
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "2"
+        deployment.kubernetes.io/revision: "1"
+      creationTimestamp: "2022-02-17T20:32:46Z"
+      generation: 1
+      labels:
+        component: controller-manager
+        pod-template-hash: b8849c5b6
+      name: kube-controller-manager-b8849c5b6
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: kube-controller-manager
+          uid: 32b55166-c299-4010-8220-21f157bd038e
+      resourceVersion: "21231417"
+      uid: 07910efc-657c-41a1-9c1c-ca0daa9f94f4
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          component: controller-manager
+          pod-template-hash: b8849c5b6
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            component: controller-manager
+            pod-template-hash: b8849c5b6
+        spec:
+          containers:
+            - command:
+                - kube-controller-manager
+                - --authentication-kubeconfig=/etc/nova/kubeconfig
+                - --authorization-kubeconfig=/etc/nova/kubeconfig
+                - --client-ca-file=/etc/kubernetes/pki/ca.crt
+                - --controllers=garbagecollector,namespace,serviceaccount-token,ttl-after-finished
+                - --kubeconfig=/etc/nova/kubeconfig
+                - --root-ca-file=/etc/kubernetes/pki/ca.crt
+                - --service-account-private-key-file=/etc/kubernetes/pki/sa.key
+                - --service-cluster-ip-range=10.96.0.0/16
+                - --use-service-account-credentials=true
+                - --v=2
+              image: registry.k8s.io/kube-controller-manager:v1.34.3
+              imagePullPolicy: IfNotPresent
+              name: kube-controller-manager
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/kubernetes/pki
+                  name: nova-cert
+                  readOnly: true
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          priorityClassName: system-node-critical
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-cert
+              secret:
+                defaultMode: 420
+                secretName: nova-cert
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "1"
+      creationTimestamp: "2022-02-17T20:32:46Z"
+      generation: 1
+      labels:
+        component: nova-scheduler
+        pod-template-hash: 6fb58899b7
+      name: nova-scheduler-6fb58899b7
+      namespace: demo
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-scheduler
+          uid: 878d55ea-9483-4b27-a456-a71d67e65576
+      resourceVersion: "21231521"
+      uid: 311af64f-dcd5-43b1-adb3-bc3d4fdb485b
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          component: nova-scheduler
+          pod-template-hash: 6fb58899b7
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            component: nova-scheduler
+            pod-template-hash: 6fb58899b7
+        spec:
+          containers:
+            - command:
+                - /nova-scheduler
+                - --v=3
+              env:
+                - name: KUBECONFIG
+                  value: /etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-scheduler:v0.0.4-66-g3415e81
+              imagePullPolicy: IfNotPresent
+              name: agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/kubernetes/pki
+                  name: nova-cert
+                  readOnly: true
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-cert
+              secret:
+                defaultMode: 420
+                secretName: nova-cert
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "5"
+      creationTimestamp: "2022-02-15T08:04:04Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 554d8b8cc4
+      name: nova-agent-554d8b8cc4
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20176724"
+      uid: b2d34aed-5af7-4a35-9795-81d4f0c8707e
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 554d8b8cc4
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 554d8b8cc4
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=flare-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-gc1f3ed6
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "4"
+      creationTimestamp: "2022-02-15T07:17:14Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 65664dc844
+      name: nova-agent-65664dc844
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20172466"
+      uid: 6d22f4f1-72a3-4247-8b5c-0d3fab405dec
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 65664dc844
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 65664dc844
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=flare-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-65-g77b29b2
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "1"
+      creationTimestamp: "2022-02-15T01:18:32Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 65f48b9ffb
+      name: nova-agent-65f48b9ffb
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20056741"
+      uid: 2905477f-b1f6-49a0-9c87-827baa9a3e20
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 65f48b9ffb
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 65f48b9ffb
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=example-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: public.ecr.aws/o3t3x3j4/elotl/nova-agent:v0.0.4-65-g48ca5df
+              imagePullPolicy: IfNotPresent
+              name: agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "3"
+      creationTimestamp: "2022-02-15T06:27:49Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 688bfb6f69
+      name: nova-agent-688bfb6f69
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20158774"
+      uid: 9fa06264-4627-45a3-a819-4028f75d4408
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 688bfb6f69
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 688bfb6f69
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=flare-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-65-gf3e29e8
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "2"
+      creationTimestamp: "2022-02-15T01:27:10Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 69944fb8bc
+      name: nova-agent-69944fb8bc
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20144332"
+      uid: b7969c85-9a16-4608-af84-36e742fe7e5f
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 69944fb8bc
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 69944fb8bc
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=example-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: public.ecr.aws/o3t3x3j4/elotl/nova-agent:v0.0.4-65-g48ca5df
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "7"
+      creationTimestamp: "2022-02-15T16:57:44Z"
+      generation: 1
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 78d9c8649
+      name: nova-agent-78d9c8649
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20328241"
+      uid: 1c0dcbef-b13c-4218-99f9-e86a61b55d10
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 78d9c8649
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 78d9c8649
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=example-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-g3415e81
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "6"
+      creationTimestamp: "2022-02-15T08:18:04Z"
+      generation: 2
+      labels:
+        app.kubernetes.io/name: nova-agent
+        app.kubernetes.io/part-of: elotl-nova
+        pod-template-hash: 7fc446c5f6
+      name: nova-agent-7fc446c5f6
+      namespace: elotl
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: nova-agent
+          uid: 63fa48b3-43f0-413c-8713-200a88a0501c
+      resourceVersion: "20328142"
+      uid: c671c0b0-3ef5-423e-827f-de0556d08ef0
+    spec:
+      replicas: 0
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: nova-agent
+          app.kubernetes.io/part-of: elotl-nova
+          pod-template-hash: 7fc446c5f6
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/name: nova-agent
+            app.kubernetes.io/part-of: elotl-nova
+            pod-template-hash: 7fc446c5f6
+        spec:
+          containers:
+            - command:
+                - /nova-agent
+                - --cluster-name=example-test
+                - --control-plane-kubeconfig=/etc/nova/kubeconfig
+              image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/elotl-dev/nova-agent:v0.0.4-66-gc1f3ed6
+              imagePullPolicy: IfNotPresent
+              name: nova-agent
+              resources: {}
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/nova/
+                  name: nova-kubeconfig
+                  readOnly: true
+          dnsPolicy: ClusterFirst
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: nova-agent
+          serviceAccountName: nova-agent
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: nova-kubeconfig
+              secret:
+                defaultMode: 420
+                secretName: nova-kubeconfig
+    status:
+      observedGeneration: 2
+      replicas: 0
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "1"
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      generation: 1
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+        karpenter: controller
+        pod-template-hash: 6bd4fdbc48
+      name: karpenter-controller-6bd4fdbc48
+      namespace: karpenter
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: karpenter-controller
+          uid: 4e4f3662-733f-4703-a8d4-14ae035a8db2
+      resourceVersion: "16697673"
+      uid: 4f1c659e-0007-40dc-a467-8fc72c97144d
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          karpenter: controller
+          pod-template-hash: 6bd4fdbc48
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/component: karpenter
+            app.kubernetes.io/instance: karpenter
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/name: karpenter
+            app.kubernetes.io/part-of: karpenter
+            app.kubernetes.io/version: 0.6.1
+            helm.sh/chart: karpenter-0.6.1
+            karpenter: controller
+            pod-template-hash: 6bd4fdbc48
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/os
+                        operator: In
+                        values:
+                          - linux
+                      - key: karpenter.sh/provisioner-name
+                        operator: DoesNotExist
+          containers:
+            - env:
+                - name: CLUSTER_NAME
+                  value: example-systest
+                - name: CLUSTER_ENDPOINT
+                  value: https://0123456789ABCDEF0123456789ABCDEF.gr7.us-east-1.eks.amazonaws.com
+                - name: SYSTEM_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      apiVersion: v1
+                      fieldPath: metadata.namespace
+                - name: AWS_DEFAULT_INSTANCE_PROFILE
+                  value: KarpenterNodeInstanceProfile-example-systest
+              image: public.ecr.aws/karpenter/controller:v0.6.1@sha256:5a0bd78e2f7ada324677e2eb82e53b648593e9de1acf0a8fc84138a1a6be753c
+              imagePullPolicy: IfNotPresent
+              livenessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /healthz
+                  port: 8081
+                  scheme: HTTP
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              name: manager
+              ports:
+                - containerPort: 8080
+                  name: metrics
+                  protocol: TCP
+                - containerPort: 8081
+                  name: health-probe
+                  protocol: TCP
+              readinessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /readyz
+                  port: 8081
+                  scheme: HTTP
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              resources:
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+                requests:
+                  cpu: "1"
+                  memory: 1Gi
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          priorityClassName: system-cluster-critical
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext:
+            fsGroup: 1000
+          serviceAccount: karpenter
+          serviceAccountName: karpenter
+          terminationGracePeriodSeconds: 30
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "1"
+        deployment.kubernetes.io/max-replicas: "1"
+        deployment.kubernetes.io/revision: "1"
+        meta.helm.sh/release-name: karpenter
+        meta.helm.sh/release-namespace: karpenter
+      creationTimestamp: "2022-02-07T21:25:54Z"
+      generation: 1
+      labels:
+        app.kubernetes.io/component: karpenter
+        app.kubernetes.io/instance: karpenter
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: karpenter
+        app.kubernetes.io/part-of: karpenter
+        app.kubernetes.io/version: 0.6.1
+        helm.sh/chart: karpenter-0.6.1
+        karpenter: webhook
+        pod-template-hash: 5c65c9d4c7
+      name: karpenter-webhook-5c65c9d4c7
+      namespace: karpenter
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: karpenter-webhook
+          uid: 1099a5a1-ad89-417d-a333-bd9f56ba1e83
+      resourceVersion: "16697707"
+      uid: 04e8c810-e387-4d9d-bec7-7f1826455a96
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          karpenter: webhook
+          pod-template-hash: 5c65c9d4c7
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app.kubernetes.io/component: karpenter
+            app.kubernetes.io/instance: karpenter
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/name: karpenter
+            app.kubernetes.io/part-of: karpenter
+            app.kubernetes.io/version: 0.6.1
+            helm.sh/chart: karpenter-0.6.1
+            karpenter: webhook
+            pod-template-hash: 5c65c9d4c7
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/os
+                        operator: In
+                        values:
+                          - linux
+                      - key: karpenter.sh/provisioner-name
+                        operator: DoesNotExist
+          containers:
+            - args:
+                - -port=8443
+              env:
+                - name: CLUSTER_NAME
+                  value: example-systest
+                - name: CLUSTER_ENDPOINT
+                  value: https://0123456789ABCDEF0123456789ABCDEF.gr7.us-east-1.eks.amazonaws.com
+                - name: SYSTEM_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      apiVersion: v1
+                      fieldPath: metadata.namespace
+                - name: AWS_DEFAULT_INSTANCE_PROFILE
+                  value: KarpenterNodeInstanceProfile-example-systest
+              image: public.ecr.aws/karpenter/webhook:v0.6.1@sha256:7d75747caeb1ca63da1d68925b961c7a61f40faa76aa678320b2d3e090d1713f
+              imagePullPolicy: IfNotPresent
+              livenessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /
+                  port: 8443
+                  scheme: HTTPS
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              name: webhook
+              ports:
+                - containerPort: 8443
+                  name: webhook
+                  protocol: TCP
+              readinessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /
+                  port: 8443
+                  scheme: HTTPS
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              resources:
+                limits:
+                  cpu: 100m
+                  memory: 50Mi
+                requests:
+                  cpu: 100m
+                  memory: 50Mi
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          priorityClassName: system-cluster-critical
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext:
+            fsGroup: 1000
+          serviceAccount: karpenter
+          serviceAccountName: karpenter
+          terminationGracePeriodSeconds: 30
+    status:
+      availableReplicas: 1
+      fullyLabeledReplicas: 1
+      observedGeneration: 1
+      readyReplicas: 1
+      replicas: 1
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+      annotations:
+        deployment.kubernetes.io/desired-replicas: "2"
+        deployment.kubernetes.io/max-replicas: "3"
+        deployment.kubernetes.io/revision: "1"
+      creationTimestamp: "2021-11-26T20:08:21Z"
+      generation: 1
+      labels:
+        eks.amazonaws.com/component: coredns
+        k8s-app: kube-dns
+        pod-template-hash: 65bfc5645f
+      name: coredns-65bfc5645f
+      namespace: kube-system
+      ownerReferences:
+        - apiVersion: apps/v1
+          blockOwnerDeletion: true
+          controller: true
+          kind: Deployment
+          name: coredns
+          uid: 1dfba6f4-1c64-4406-9c87-ee496d1310f6
+      resourceVersion: "1038837"
+      uid: 885a3348-eb05-480e-b1da-6909cb37b33b
+    spec:
+      replicas: 2
+      selector:
+        matchLabels:
+          eks.amazonaws.com/component: coredns
+          k8s-app: kube-dns
+          pod-template-hash: 65bfc5645f
+      template:
+        metadata:
+          annotations:
+            eks.amazonaws.com/compute-type: ec2
+          creationTimestamp: null
+          labels:
+            eks.amazonaws.com/component: coredns
+            k8s-app: kube-dns
+            pod-template-hash: 65bfc5645f
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: beta.kubernetes.io/os
+                        operator: In
+                        values:
+                          - linux
+                      - key: beta.kubernetes.io/arch
+                        operator: In
+                        values:
+                          - amd64
+                          - arm64
+            podAntiAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - podAffinityTerm:
+                    labelSelector:
+                      matchExpressions:
+                        - key: k8s-app
+                          operator: In
+                          values:
+                            - kube-dns
+                    topologyKey: kubernetes.io/hostname
+                  weight: 100
+          containers:
+            - args:
+                - -conf
+                - /etc/coredns/Corefile
+              image: 602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.8.3-eksbuild.1
+              imagePullPolicy: IfNotPresent
+              livenessProbe:
+                failureThreshold: 5
+                httpGet:
+                  path: /health
+                  port: 8080
+                  scheme: HTTP
+                initialDelaySeconds: 60
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 5
+              name: coredns
+              ports:
+                - containerPort: 53
+                  name: dns
+                  protocol: UDP
+                - containerPort: 53
+                  name: dns-tcp
+                  protocol: TCP
+                - containerPort: 9153
+                  name: metrics
+                  protocol: TCP
+              readinessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /health
+                  port: 8080
+                  scheme: HTTP
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              resources:
+                limits:
+                  memory: 170Mi
+                requests:
+                  cpu: 100m
+                  memory: 70Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  add:
+                    - NET_BIND_SERVICE
+                  drop:
+                    - all
+                readOnlyRootFilesystem: true
+              terminationMessagePath: /dev/termination-log
+              terminationMessagePolicy: File
+              volumeMounts:
+                - mountPath: /etc/coredns
+                  name: config-volume
+                  readOnly: true
+                - mountPath: /tmp
+                  name: tmp
+          dnsPolicy: Default
+          priorityClassName: system-cluster-critical
+          restartPolicy: Always
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: coredns
+          serviceAccountName: coredns
+          terminationGracePeriodSeconds: 30
+          tolerations:
+            - effect: NoSchedule
+              key: node-role.kubernetes.io/master
+            - key: CriticalAddonsOnly
+              operator: Exists
+          volumes:
+            - emptyDir: {}
+              name: tmp
+            - configMap:
+                defaultMode: 420
+                items:
+                  - key: Corefile
+                    path: Corefile
+                name: coredns
+              name: config-volume
+    status:
+      availableReplicas: 2
+      fullyLabeledReplicas: 2
+      observedGeneration: 1
+      readyReplicas: 2
+      replicas: 2
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

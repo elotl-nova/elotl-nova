@@ -1,0 +1,165 @@
+name: Nova E2E tests [novactl] on release
+
+on:
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+jobs:
+  define-versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-versions.outputs.matrix }}
+      versions_string: ${{ steps.set-versions.outputs.versions_string }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - id: set-versions
+      run: |
+        # Versions come from k8s-versions.env (single source of truth).
+        source k8s-versions.env
+        echo "matrix=$(echo "$K8S_E2E_VERSIONS" | jq -Rc 'split(",")')" >> $GITHUB_OUTPUT
+        echo "versions_string=${K8S_E2E_VERSIONS//,/ }" >> $GITHUB_OUTPUT
+
+  generate-supported-versions:
+    runs-on: ubuntu-latest
+    needs: define-versions
+    steps:
+    - name: Create supported K8s versions file
+      run: |
+        echo "Supported Kubernetes Versions for Nova" > supported-k8s-versions.txt
+        echo "=======================================" >> supported-k8s-versions.txt
+        echo "" >> supported-k8s-versions.txt
+        echo "The following Kubernetes versions are tested and supported:" >> supported-k8s-versions.txt
+        echo "" >> supported-k8s-versions.txt
+        
+        for version in ${{ needs.define-versions.outputs.versions_string }}; do
+          echo "- $version" >> supported-k8s-versions.txt
+        done
+        
+        echo "" >> supported-k8s-versions.txt
+        echo "Last updated: $(date -u +"%Y-%m-%d %H:%M:%S UTC")" >> supported-k8s-versions.txt
+        echo "Build: ${{ github.sha }}" >> supported-k8s-versions.txt
+
+    - name: Upload supported versions artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: supported-k8s-versions
+        path: supported-k8s-versions.txt
+        retention-days: 1
+
+  all-steps:
+    runs-on:
+      group: Default Larger Runners
+      labels: ubuntu-latest-8-cores
+    needs: [define-versions, generate-supported-versions]
+    strategy:
+      fail-fast: false
+      matrix:
+        k8s-version: ${{ fromJSON(needs.define-versions.outputs.matrix) }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+    - uses: ./.github/actions/setup-go-build
+
+    - name: Set k8s version environment Variable
+      run: echo "NOVA_E2E_K8S_VERSION=${{ matrix.k8s-version }}" >> $GITHUB_ENV
+    
+    - name: Setup Docker Images Cache
+      uses: ./.github/actions/setup-docker-cache
+    
+    - name: Set up Docker
+      uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Install kubectl plugin
+      # dir where plugin is copied must be added to $PATH
+      run: |
+        rm -f /usr/local/bin/kubectl-nova
+        make novactl
+        cp novactl-* /usr/local/bin/kubectl-nova
+      env:
+        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+
+    - name: Get NOVA_IMAGE_TAG
+      id: get-image-tag
+      run: |
+        echo "image_tag=$(make get-nova-image-tag)" >> $GITHUB_OUTPUT
+
+    - name: Run systests
+      run: |
+        export PATH=$PATH:/usr/local/bin
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }} \
+        DOCKER_PASSWORD=${{ secrets.DOCKER_PASSWORD }} \
+        KEEP_CLUSTERS="yes" \
+        ./systest/nova/run_nova_e2e_novactl.sh -timeout=180m
+
+    - name: Save nova-agent kind-workload-1 logs before Nova JIT suspend/resume
+      run: |
+        KUBECONFIG="./kubeconfig-workload-1" kubectl logs -n elotl deployment/nova-agent
+      if: ${{ always() }}
+
+    - name: Run Nova JIT suspend/resume tests
+      run: |
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        cat ./systest/nova/scheduler-patch.yaml | envsubst > /tmp/scheduler-patch.yaml
+        KUBECONFIG="./kubeconfig-cp" kubectl patch -n elotl deployment/nova-scheduler --patch-file /tmp/scheduler-patch.yaml
+        NOVA_KUBECONFIG="${HOME}/.nova/nova/nova-kubeconfig" ./systest/nova/run_tests_novactl.sh -e2etest-jit=true -run DisconnectingAndStandbyCluster
+
+    - name: Save nova-scheduler logs
+      run: |
+        KUBECONFIG="./kubeconfig-cp" kubectl logs -n elotl deployment/nova-scheduler
+      if: ${{ always() }}
+
+    - name: Save nova-agent kind-workload-1 logs after Nova JIT suspend/resume
+      run: |
+        KUBECONFIG="./kubeconfig-workload-1" kubectl logs -n elotl deployment/nova-agent
+      if: ${{ always() }}
+
+    - name: Run Nova JIT delete/recreate tests
+      # deleted/recreated clusters workload-1 & workload-2 need their kubeconfig updated for subsequent test access
+      # NOTE: systest/nova/scheduler-patch-delete.yaml overrides KIND_HOST_ADDRESS for github/linux run.  Do not include that override for local mac run.
+      run: |
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        cat ./systest/nova/scheduler-patch-delete.yaml | envsubst > /tmp/scheduler-patch-delete.yaml
+        KUBECONFIG="./kubeconfig-cp" kubectl patch -n elotl deployment/nova-scheduler --patch-file /tmp/scheduler-patch-delete.yaml
+        ./systest/nova/run_tests_novactl.sh -e2etest-jit=true -run TestDeleteStandbyCluster
+        kind get kubeconfig --name=workload-1 >./kubeconfig-workload-1
+        kind get kubeconfig --name=workload-2 >./kubeconfig-workload-2
+
+    - name: Save nova-scheduler logs after Nova JIT delete/recreate tests
+      run: |
+        KUBECONFIG="./kubeconfig-cp" kubectl logs -n elotl deployment/nova-scheduler
+      if: ${{ always() }}
+
+    - name: Run Nova JIT create cluster tests
+      # NOTE: systest/nova/scheduler-patch-create.yaml overrides KIND_HOST_ADDRESS for github/linux run.  Do not include that override for local mac run.
+      run: |
+        export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
+        cat ./systest/nova/scheduler-patch-create.yaml | envsubst > /tmp/scheduler-patch-create.yaml
+        KUBECONFIG="./kubeconfig-cp" kubectl patch -n elotl deployment/nova-scheduler --patch-file /tmp/scheduler-patch-create.yaml
+        sleep 3
+        ./systest/nova/run_tests_novactl.sh -e2etest-jit=true -run TestCreateCluster
+
+    - name: Save nova-scheduler logs after Nova JIT create cluster tests
+      run: |
+        KUBECONFIG="./kubeconfig-cp" kubectl logs -n elotl deployment/nova-scheduler
+      if: ${{ always() }}
+
+    - name: Uninstall Nova cp and agents
+      run: |
+        ./systest/nova/uninstall_e2e_test_novactl.sh
+      if: ${{ always() }}
+
+    - name: Delete clusters
+      # augment normal delete with workload-3, which was created by non-default test TestCreateCluster
+      run: |
+        ./systest/nova/teardown_kind_cluster.sh
+        kind delete cluster --name workload-3
+      if: ${{ always() }}

@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job
+  namespace: default
+  uid: 74f97b5c-36de-4c11-a8e6-718454c77ad5
+spec:
+  manualSelector: true
+  selector:
+    matchLabels:
+      app: job
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        app: job
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: job
+        image: perl:stable-slim
+status:
+  succeeded: 1
+  startTime: "2022-08-02T00:49:14Z"
+  completionTime: "2022-08-02T00:50:00Z"
+  conditions:
+  - type: Complete
+    status: "True"
+    lastProbeTime: "2022-08-02T00:50:00Z"
+    lastTransitionTime: "2022-08-02T00:50:00Z"

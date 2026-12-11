@@ -1,0 +1,36 @@
+# gitleaks configuration: default rules plus narrowly scoped allowlists for
+# known, verified non-secrets. Run locally with `make scan-secrets`.
+#
+# Before adding an allowlist entry, confirm the value is fake (decode base64
+# values), and prefer matching the specific value over allowlisting a path.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Secret manifests in test fixtures and examples whose values are fake, MinIO defaults (minioadmin) or dummy test data"
+paths = [
+  '''(^|/)pkg/nova/testdata/secrets_list\.yaml$''',
+  '''(^|/)pkg/e2etest/nova/testdata/update-test/(initial|updated)/secret\.yaml$''',
+  '''(^|/)pkg/e2etest/nova/testdata/disaster-recovery/percona-minio/s3-access-secret-labeled\.yaml$''',
+  '''(^|/)try-nova-public-dir/examples/(percona|pgvector)-disaster-recovery/s3-access-secret-minio\.yaml$''',
+  '''(^|/)systest/nova/kube-burner/api-intensive/templates/secret\.yaml$''',
+]
+
+[[allowlists]]
+description = "Placeholder kubeconfig data in get_kubeconfig_test.go (base64 of 'apiserver-client-crt-key-data', 'apiserver-client-key-data', 'ca-crt-data')"
+targetRules = ["generic-api-key"]
+regexes = [
+  '''^YXBpc2VydmVyLWNsaWVudC1jcnQta2V5LWRhdGE=$''',
+  '''^YXBpc2VydmVyLWNsaWVudC1rZXktZGF0YQ==$''',
+  '''^Y2EtY3J0LWRhdGE=$''',
+]
+
+[[allowlists]]
+description = "Kubernetes identifiers that match generic-api-key but are not secrets"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = [
+  '''TopologyKey = v1\.LabelTopology''',
+  '''scheduling\.k8s\.io''',
+]

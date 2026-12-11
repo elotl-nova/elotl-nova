@@ -1,0 +1,189 @@
+name: Perf regression (pprof A/B)
+
+# A/B pprof comparison of two Nova refs on one runner (profiling/perf_ab.sh).
+# Weekly: main vs the latest release tag. Report-only; Slack when flagged or errored.
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'  # Mondays 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: 'Baseline ref (branch, tag or SHA). Empty = latest nova-v* release tag (no RCs) before the candidate.'
+        required: false
+        default: ''
+      candidate_ref:
+        description: 'Candidate ref (branch, tag or SHA)'
+        required: false
+        default: 'main'
+      tests:
+        description: 'Which tests to run'
+        type: choice
+        options: [both, load, fleet]
+        default: both
+      load_runs:
+        description: 'Object-load runs per side (~6 min each)'
+        required: false
+        default: '3'
+      fleet_runs:
+        description: 'Fleet runs per side (~26 min each)'
+        required: false
+        default: '2'
+
+concurrency:
+  group: perf-regression-${{ github.event.inputs.candidate_ref || 'main' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    outputs:
+      base: ${{ steps.resolve.outputs.base }}
+      base_sha: ${{ steps.resolve.outputs.base_sha }}
+      candidate: ${{ steps.resolve.outputs.candidate }}
+      candidate_sha: ${{ steps.resolve.outputs.candidate_sha }}
+      tests: ${{ steps.resolve.outputs.tests }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+    - id: resolve
+      env:
+        BASE_INPUT: ${{ github.event.inputs.base_ref }}
+        CAND_INPUT: ${{ github.event.inputs.candidate_ref || 'main' }}
+        TESTS_INPUT: ${{ github.event.inputs.tests || 'both' }}
+        LOAD_RUNS: ${{ github.event.inputs.load_runs || '3' }}
+        FLEET_RUNS: ${{ github.event.inputs.fleet_runs || '2' }}
+      run: |
+        fail() { echo "::error::$1"; echo "❌ $1" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+        for n in "$LOAD_RUNS" "$FLEET_RUNS"; do
+          [[ "$n" =~ ^[1-9][0-9]*$ ]] || fail "runs per side must be a positive integer, got '$n'"
+        done
+        case "$TESTS_INPUT" in
+          both) echo 'tests=["load","fleet"]' >> "$GITHUB_OUTPUT" ;;
+          *)    echo "tests=[\"${TESTS_INPUT}\"]" >> "$GITHUB_OUTPUT" ;;
+        esac
+        resolve() { git rev-parse --verify --quiet "origin/$1^{commit}" || git rev-parse --verify --quiet "$1^{commit}"; }
+        cand_sha=$(resolve "$CAND_INPUT") || fail "cannot resolve candidate_ref '${CAND_INPUT}'"
+        base="$BASE_INPUT"
+        if [ -z "$base" ]; then
+          # Release tag before the candidate (a tagged candidate isn't compared with itself).
+          # RCs excluded: compare against the last real release.
+          base=$(git describe --tags --abbrev=0 --match 'nova-v*' --exclude 'nova-v*-rc*' "${cand_sha}~1") \
+            || fail "no nova-v* release tag before ${CAND_INPUT}"
+        fi
+        base_sha=$(resolve "$base") || fail "cannot resolve base_ref '${base}'"
+        # SHAs are what perf runs test: resolved once here, so a moving branch
+        # can't make the summary and the tested commit disagree.
+        {
+          echo "base=${base}"
+          echo "base_sha=${base_sha}"
+          echo "candidate=${CAND_INPUT}"
+          echo "candidate_sha=${cand_sha}"
+        } >> "$GITHUB_OUTPUT"
+        echo "Comparing base=${base} (${base_sha}) vs candidate=${CAND_INPUT} (${cand_sha})" >> "$GITHUB_STEP_SUMMARY"
+
+  perf:
+    needs: [refs]
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.refs.outputs.tests) }}
+    runs-on:
+      group: Default Larger Runners
+      labels: ubuntu-latest-8-cores
+    timeout-minutes: 300
+    env:
+      OUT_DIR: ${{ github.workspace }}/perf-ab-${{ matrix.test }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+        fetch-tags: true
+    - uses: ./.github/actions/setup-go-build
+    - name: Set k8s version environment variable
+      # Pinned to K8S_VERSION so base and candidate capture on the same k8s.
+      run: |
+        source k8s-versions.env
+        echo "NOVA_E2E_K8S_VERSION=${K8S_VERSION}" >> $GITHUB_ENV
+    - name: Setup Docker Images Cache
+      uses: ./.github/actions/setup-docker-cache
+    - name: Set up Docker
+      uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Install vcluster CLI
+      # Pinned so a vcluster release can't shift results between runs.
+      if: matrix.test == 'fleet'
+      env:
+        VCLUSTER_VERSION: v0.33.1
+      run: |
+        curl -sfL -o /tmp/vcluster "https://github.com/loft-sh/vcluster/releases/download/${VCLUSTER_VERSION}/vcluster-linux-amd64"
+        chmod +x /tmp/vcluster
+        sudo mv /tmp/vcluster /usr/local/bin/vcluster
+        vcluster --version
+
+    - name: A/B pprof run
+      id: ab
+      env:
+        RUNS: ${{ matrix.test == 'load' && (github.event.inputs.load_runs || '3') || (github.event.inputs.fleet_runs || '2') }}
+        TEST: ${{ matrix.test }}
+        BASE_SHA: ${{ needs.refs.outputs.base_sha }}
+        CAND_SHA: ${{ needs.refs.outputs.candidate_sha }}
+        BASE_LABEL: ${{ needs.refs.outputs.base }}
+        CAND_LABEL: ${{ needs.refs.outputs.candidate }}
+      run: |
+        export PATH=$PATH:/usr/local/bin
+        ./profiling/perf_ab.sh "$TEST" "$BASE_SHA" "$CAND_SHA" "$RUNS"
+
+    - name: Publish report
+      if: always()
+      id: report
+      env:
+        TEST: ${{ matrix.test }}
+      run: |
+        if [ -f "$OUT_DIR/report.md" ]; then
+          cat "$OUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+        else
+          echo "No report produced for ${TEST} (see logs artifact)." >> "$GITHUB_STEP_SUMMARY"
+        fi
+        echo "verdict=$(cat "$OUT_DIR/verdict.txt" 2>/dev/null || echo error)" >> "$GITHUB_OUTPUT"
+
+    - name: Upload captures and report
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: perf-ab-${{ matrix.test }}-${{ github.run_id }}
+        path: ${{ env.OUT_DIR }}
+        if-no-files-found: warn
+        retention-days: 30
+
+    - name: Notify Slack on flagged change or error
+      if: always() && (steps.report.outputs.verdict == 'flagged' || steps.report.outputs.verdict == 'error')
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        TEST: ${{ matrix.test }}
+        VERDICT: ${{ steps.report.outputs.verdict }}
+        BASE: ${{ needs.refs.outputs.base }}
+        BASE_SHA: ${{ needs.refs.outputs.base_sha }}
+        CAND: ${{ needs.refs.outputs.candidate }}
+        CAND_SHA: ${{ needs.refs.outputs.candidate_sha }}
+      run: |
+        [ -n "$SLACK_WEBHOOK_URL" ] || { echo "SLACK_WEBHOOK_URL unset; skipping"; exit 0; }
+        if [ "$VERDICT" = error ]; then
+          line="❌ A/B run produced no verdict (build, install or all runs failed)."
+        else
+          line="$(grep -m1 -E '⚠️|✅' "$OUT_DIR/report.md")"
+        fi
+        text=$(printf '📊 nova perf (%s): `%s` (%s) vs `%s` (%s)\n%s\n\nFull report: %s' \
+          "$TEST" "$BASE" "${BASE_SHA:0:8}" "$CAND" "${CAND_SHA:0:8}" "$line" "$RUN_URL")
+        curl -sf -X POST -H 'Content-type: application/json' \
+          --data "$(jq -n --arg t "$text" '{text: $t}')" "$SLACK_WEBHOOK_URL" \
+          || echo "Slack post failed (ignored)"
