@@ -76,6 +76,15 @@ jobs:
       run: |
         echo "image_tag=$(make get-nova-image-tag)" >> $GITHUB_OUTPUT
 
+    # Standard runners have about 14 GB of free disk; Kind clusters with the Nova images
+    # need more. Remove preinstalled toolchains Nova doesn't use (about 20-30 GB).
+    - name: Free disk space
+      run: |
+        df -h /
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        sudo docker image prune --all --force
+        df -h /
+
     - name: Build images
       run: |
         make image-nova-agent image-nova-scheduler-no-jit
