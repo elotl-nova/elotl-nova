@@ -54,10 +54,8 @@ permissions:
 jobs:
   all-steps:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    timeout-minutes: 60
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    timeout-minutes: 120
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -86,7 +84,7 @@ jobs:
       run: |
         export PATH=$PATH:/usr/local/bin
         export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
-        ./systest/nova/kind/run.sh -timeout=60m
+        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -timeout=110m
 
     - name: Show kind clusters state on failure
       if: ${{ failure() }}

@@ -44,8 +44,7 @@ permissions:
 jobs:
   all-steps:
     timeout-minutes: 45
-    runs-on:
-      group: Default
+    runs-on: ubuntu-latest
     outputs:                                          
       job_status: ${{ job.status }}  
     steps:
