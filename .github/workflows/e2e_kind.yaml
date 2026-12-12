@@ -54,7 +54,7 @@ permissions:
 jobs:
   all-steps:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    timeout-minutes: 150
+    timeout-minutes: 210
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -95,7 +95,14 @@ jobs:
         export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
         # Up to 3 clusters per test, so 2 tests at a time fit the 6-cluster pool without
         # waiting on a lease (overrides -parallel 6 in test.sh, sized for 15 clusters).
-        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=2 -timeout=130m
+        # The heaviest stacks (Ray, Knative, Yugabyte) time out when they share the 4-vCPU
+        # runner with other tests, so they run afterwards on a fresh pool, one at a time.
+        # Both passes always run; the step fails if either fails.
+        heavy='^(TestSkyRay|TestKnativeStack|TestYugabyteStack)$'
+        rc=0
+        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=2 -skip="$heavy" -timeout=100m || rc=1
+        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=1 -run="$heavy" -timeout=70m || rc=1
+        exit $rc
 
     - name: Show kind clusters state on failure
       if: ${{ failure() }}
