@@ -26,6 +26,7 @@ jobs:
     permissions:
       contents: 'read'
       id-token: 'write'
+      packages: 'write'
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -52,9 +53,6 @@ jobs:
     
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
-      with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
 
     - name: Azure login (OIDC)
       uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
@@ -69,14 +67,14 @@ jobs:
         make novactl
         cp novactl-* /usr/local/bin/kubectl-nova
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        NOVA_DOCKER_USERNAME: ${{ github.actor }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Run systests
       run: |
         export PATH=$PATH:/usr/local/bin
-        DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }} \
-        DOCKER_PASSWORD=${{ secrets.DOCKER_PASSWORD }} \
+        DOCKER_USERNAME=${{ github.actor }} \
+        DOCKER_PASSWORD=${{ secrets.GITHUB_TOKEN }} \
         ./systest/nova/run_nova_e2e_aks.sh -timeout=75m
     
     - name: Delete clusters

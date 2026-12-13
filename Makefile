@@ -52,7 +52,7 @@ GOARCH=$(shell $(GOCMD) env GOARCH)
 # pushes, the novactl defaults, release packages, test scripts (which read it
 # with `make -s --no-print-directory print-<VARIABLE>`) and CI registry logins.
 # The chart defaults in charts/*/values.yaml must match it.
-NOVA_IMAGE_REGISTRY?=elotl
+NOVA_IMAGE_REGISTRY?=ghcr.io/elotl-nova
 # Registry host for logins and pull secrets: the first path element when it
 # names a host (contains "." or ":"), otherwise Docker Hub.
 NOVA_IMAGE_REGISTRY_FIRST=$(firstword $(subst /, ,$(NOVA_IMAGE_REGISTRY)))

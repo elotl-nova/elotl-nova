@@ -87,7 +87,7 @@ For detailed information about Nova and Kubernetes version compatibility, see th
 The `novactl` binary is included in the root directory of the Nova release tarball. If you don't have the release tarball, you can download the latest version of `novactl` for your operating system by running:
 
 ```bash
-curl -s https://api.github.com/repos/elotl/novactl/releases/latest | \
+curl -s https://api.github.com/repos/elotl-nova/elotl-nova/releases/latest | \
 jq -r '.assets[].browser_download_url' | \
 grep -E "/novactl-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')-v[0-9]+\.[0-9]+\.[0-9]+$" | \
 xargs -I {} curl -L {} -o novactl
