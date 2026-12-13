@@ -44,9 +44,7 @@ permissions:
 jobs:
   all-steps:
     timeout-minutes: 60
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest
     outputs:
       job_status: ${{ job.status }}
       jit_status: ${{ steps.set-jit-status.outputs.status }}

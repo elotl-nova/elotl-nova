@@ -188,7 +188,7 @@ Notes:
 
 * `./systest/nova/kind/run.sh` creates a pool of Kind clusters, 15 by default. On a laptop, lower it,
   for example `NOVA_POOL_SIZE=4 ./systest/nova/kind/run.sh -run TestPopulatingDeployment`. CI runs it on
-  8-core runners.
+  standard GitHub runners (4 vCPUs) with `NOVA_POOL_SIZE=6`.
 * Docker Hub limits anonymous image pulls. If Kind clusters hit pull-rate limits, run `docker login`
   with any Docker Hub account; CI does the same.
 

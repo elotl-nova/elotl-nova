@@ -54,10 +54,8 @@ permissions:
 jobs:
   all-steps:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    timeout-minutes: 60
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    timeout-minutes: 210
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -78,6 +76,15 @@ jobs:
       run: |
         echo "image_tag=$(make get-nova-image-tag)" >> $GITHUB_OUTPUT
 
+    # Standard runners have about 14 GB of free disk; Kind clusters with the Nova images
+    # need more. Remove preinstalled toolchains Nova doesn't use (about 20-30 GB).
+    - name: Free disk space
+      run: |
+        df -h /
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        sudo docker image prune --all --force
+        df -h /
+
     - name: Build images
       run: |
         make image-nova-agent image-nova-scheduler-no-jit
@@ -86,7 +93,16 @@ jobs:
       run: |
         export PATH=$PATH:/usr/local/bin
         export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
-        ./systest/nova/kind/run.sh -timeout=60m
+        # Up to 3 clusters per test, so 2 tests at a time fit the 6-cluster pool without
+        # waiting on a lease (overrides -parallel 6 in test.sh, sized for 15 clusters).
+        # The heaviest stacks (Ray, Knative, Yugabyte) time out when they share the 4-vCPU
+        # runner with other tests, so they run afterwards on a fresh pool, one at a time.
+        # Both passes always run; the step fails if either fails.
+        heavy='^(TestSkyRay|TestKnativeStack|TestYugabyteStack)$'
+        rc=0
+        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=2 -skip="$heavy" -timeout=100m || rc=1
+        NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=1 -run="$heavy" -timeout=70m || rc=1
+        exit $rc
 
     - name: Show kind clusters state on failure
       if: ${{ failure() }}

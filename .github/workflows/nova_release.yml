@@ -25,9 +25,7 @@ jobs:
 
   release-images:
     needs: [e2e-tests-on-release]
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
