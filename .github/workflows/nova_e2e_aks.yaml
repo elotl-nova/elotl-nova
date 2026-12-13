@@ -17,7 +17,9 @@ permissions:
 
 jobs:
   all-steps:
-    timeout-minutes: 90
+    # Building and pushing the images (~15 min on standard runners), creating the clusters
+    # (up to AKS_CREATE_TIMEOUT, 30 min) and the tests (-timeout=75m) must fit.
+    timeout-minutes: 120
     # Waits for a code owner's approval and holds the Azure secrets (the aks-e2e environment).
     environment: aks-e2e
     runs-on: ubuntu-latest

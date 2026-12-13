@@ -71,16 +71,30 @@ make nova-images push-nova-images
 
 az group create --name "${AKS_RESOURCE_GROUP}" --location "${AKS_LOCATION}" --output none
 
+# Fail fast when Azure never finishes a cluster create (one create has been seen to stay
+# "in progress" for over an hour while the other two finished in minutes). The e2e
+# workflow's teardown step deletes any cluster left behind. timeout(1) may be missing
+# on macOS; there the create runs without a limit.
+AKS_CREATE_TIMEOUT="${AKS_CREATE_TIMEOUT:-30m}"
+if command -v timeout >/dev/null 2>&1; then
+  create_limit=(timeout "${AKS_CREATE_TIMEOUT}")
+else
+  create_limit=()
+fi
+
 # Create all three clusters in parallel
 create_cluster() {
-  az aks create \
+  if ! "${create_limit[@]}" az aks create \
     --resource-group "${AKS_RESOURCE_GROUP}" \
     --name "$1" \
     --location "${AKS_LOCATION}" \
     --node-count 3 \
     --node-vm-size "${AKS_NODE_VM_SIZE}" \
     --no-ssh-key \
-    --output none
+    --output none; then
+    echo "--- creating AKS cluster $1 failed or did not finish within ${AKS_CREATE_TIMEOUT}" >&2
+    return 1
+  fi
 }
 
 create_cluster "${CP_NAME}" &
