@@ -99,8 +99,10 @@ jobs:
         # so they run afterwards on a fresh pool, one at a time.
         # Both passes always run; the step fails if either fails.
         heavy='^TestKnativeStack$'
-        # Temporarily skipped: TestSkyRay and TestYugabyteStack still time out on 4-vCPU
-        # standard runners, even one at a time. Move them back into heavy once fixed.
+        # Temporarily skipped: while the repository is private, standard runners have
+        # 2 vCPUs, so each Kind node has 2 CPUs. TestSkyRay's smallest RayCluster needs
+        # 2 CPUs and doesn't fit (Nova correctly leaves it pending), and TestYugabyteStack
+        # times out. Move them back into heavy once the repository is public (4 vCPUs).
         skipped='^(TestSkyRay|TestYugabyteStack)$'
         rc=0
         NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=2 -skip="$heavy|$skipped" -timeout=100m || rc=1
