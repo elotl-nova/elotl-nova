@@ -58,8 +58,38 @@ runs:
               comment_id: context.payload.comment.id,
               content: 'confused',
             });
+            core.setOutput("triggered", false);
+            return;
           }
-          core.setOutput("triggered", allowed);
+          // Only PRs from branches in this repository: these runs execute the PR's code
+          // with cloud credentials and a token that can push images, so code from a
+          // fork must first be reviewed and pushed to a branch here by a maintainer.
+          // (A fork whose repository was deleted has no head repo and is refused too.)
+          const { data: pr } = await github.rest.pulls.get({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            pull_number: context.payload.issue.number,
+          });
+          const baseRepo = `${context.repo.owner}/${context.repo.repo}`;
+          const headRepo = pr.head.repo ? pr.head.repo.full_name : '(deleted fork)';
+          if (headRepo !== baseRepo) {
+            core.notice(`Ignoring trigger "${triggerPhrase}" on a PR from ${headRepo}; only PRs from branches in ${baseRepo} can run these tests.`);
+            await github.rest.reactions.createForIssueComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              comment_id: context.payload.comment.id,
+              content: 'confused',
+            });
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: `\`${{ inputs.trigger-phrase }}\` only runs on pull requests from branches in ${baseRepo}, because these tests run the PR's code with project credentials. This PR comes from ${headRepo}. A maintainer can review the change, push it to a branch in ${baseRepo}, and run the tests on a PR from that branch.`,
+            });
+            core.setOutput("triggered", false);
+            return;
+          }
+          core.setOutput("triggered", true);
     - name: Add reaction
       if: steps.check.outputs.triggered == 'true'
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
