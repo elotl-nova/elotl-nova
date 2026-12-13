@@ -35,7 +35,18 @@ jobs:
     - name: Free disk space
       run: |
         df -h /
-        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        sudo rm -rf \
+          /usr/share/dotnet \
+          /usr/local/lib/android \
+          /opt/ghc /usr/local/.ghcup \
+          /opt/hostedtoolcache/CodeQL \
+          /usr/local/share/boost \
+          /usr/share/swift \
+          /usr/local/share/powershell \
+          /usr/local/share/chromium \
+          /usr/local/lib/node_modules \
+          /opt/hostedtoolcache/PyPy \
+          /opt/hostedtoolcache/Ruby
         sudo docker image prune --all --force
         df -h /
 
@@ -86,6 +97,7 @@ jobs:
         export PATH=$PATH:/usr/local/bin
         DOCKER_USERNAME=${{ github.actor }} \
         DOCKER_PASSWORD=${{ secrets.GITHUB_TOKEN }} \
+        E2E_PRUNE_DOCKER_AFTER_PUSH=true \
         ./systest/nova/run_nova_e2e_aks.sh -timeout=75m
     
     - name: Delete clusters
