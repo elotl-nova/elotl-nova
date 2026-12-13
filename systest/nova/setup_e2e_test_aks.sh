@@ -69,13 +69,13 @@ W2_NAME="${CLUSTER_NAME_PREFIX}-nova-w2"
 
 make nova-images push-nova-images
 # The clusters pull the images from the registry, so the local copies and the build cache
-# can go before the e2e tests are compiled. Opt-in: CI sets it; a developer's local Docker
-# is left alone.
+# can go before the e2e tests run. Opt-in: CI sets it; a developer's local Docker is left
+# alone.
 if [ "${E2E_PRUNE_DOCKER_AFTER_PUSH:-}" = "true" ]; then
   docker builder prune --all --force
   docker image prune --all --force
 fi
-# Disk left for compiling the e2e tests; a full disk kills the CI runner without a log.
+# Disk left for the e2e test run; a full disk kills the CI runner without a log.
 df -h / || true
 
 az group create --name "${AKS_RESOURCE_GROUP}" --location "${AKS_LOCATION}" --output none
