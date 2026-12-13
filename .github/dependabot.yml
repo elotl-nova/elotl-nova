@@ -13,3 +13,26 @@ updates:
           - "*"
     commit-message:
       prefix: "ci"
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    # Kubernetes library minor releases change API types and are upgraded
+    # deliberately; Dependabot only proposes their patch releases.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "sigs.k8s.io/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    # One PR for the Kubernetes libraries, one weekly PR for everything else
+    # (major updates still come one by one).
+    groups:
+      kubernetes:
+        patterns: ["k8s.io/*", "sigs.k8s.io/*"]
+      go-other:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "deps"
