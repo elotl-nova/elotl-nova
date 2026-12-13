@@ -116,8 +116,8 @@ Note:
   * DOCKER_BUILD_EXTRA_ARGS="--platform=linux/amd64" make nova-images; make push-nova-images
 * To build and push a multi-platform build, use DOCKER_BUILD_EXTRA_ARGS and DOCKER_LOAD, e.g.:
   * DOCKER_BUILD_EXTRA_ARGS="--platform=linux/amd64,linux/arm64" DOCKER_LOAD="--push" make nova-images
-* Image names come from `NOVA_IMAGE_REGISTRY` in the [Makefile](Makefile) (registry and namespace, e.g.
-  `elotl` for Docker Hub or `ghcr.io/<org>`). Set it to build and push to your own registry, e.g.
+* Image names come from `NOVA_IMAGE_REGISTRY` in the [Makefile](Makefile) (registry and namespace,
+  `ghcr.io/elotl-nova` by default). Set it to build and push to your own registry, e.g.
   `NOVA_IMAGE_REGISTRY=ghcr.io/<you> make nova-images push-nova-images`; the test scripts read the same value.
 
 ## Prerequisites
@@ -196,7 +196,7 @@ Notes:
 ## Push dev images
 
 To test images on remote clusters, build them and push them to a registry you can write to. Image
-names default to `elotl/nova-agent-dev` and `elotl/nova-scheduler-dev`; override them for your registry:
+names default to `ghcr.io/elotl-nova/nova-agent-dev` and `ghcr.io/elotl-nova/nova-scheduler-dev`; override them for your registry:
 
 ```shell
 make nova-images push-nova-images \

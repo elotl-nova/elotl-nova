@@ -138,7 +138,7 @@ func initInstallAgent(
 		&AgentDockerImageRepository,
 		"image-repository",
 		NovaAgentImageRepository,
-		"--image-repository elotl/nova-agent",
+		"--image-repository ghcr.io/elotl-nova/nova-agent",
 	)
 
 	f.StringVar(
