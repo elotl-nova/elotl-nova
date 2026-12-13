@@ -217,9 +217,8 @@ Flags:
       --gcp-access-key string     GCP access key JSON file path. Set for Nova Control Plane running in GKE.
       --gcp-project-id string     GCP Project ID. Set for Nova Control Plane running in GKE.
   -h, --help                      help for control-plane
-      --image-repository string    (default "elotl/nova-scheduler")
-      --image-tag string           (default "v1.3.6")
-      --version string             (default "v1.3.6")
+      --image-repository string    (default "ghcr.io/elotl-nova/nova-scheduler")
+      --image-tag string           (default "v1.6.0")
 
 Global Flags:
       --context string     
@@ -331,8 +330,8 @@ Examples:
 
 Flags:
   -h, --help                      help for agent
-      --image-repository string   --image-repository elotl/nova-agent (default "elotl/nova-agent")
-      --image-tag string          --image-tag v0.0.0 (default "v1.3.7")
+      --image-repository string   --image-repository ghcr.io/elotl-nova/nova-agent (default "ghcr.io/elotl-nova/nova-agent")
+      --image-tag string          --image-tag v0.0.0 (default "v1.6.0")
 
 Global Flags:
       --context string
