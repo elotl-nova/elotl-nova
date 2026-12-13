@@ -20,14 +20,18 @@ env:
 
 jobs:
   e2e-tests-on-release:
+    permissions:
+      contents: read
+      packages: write
     uses: ./.github/workflows/nova_e2e_novactl_on_release.yml
     secrets: inherit
 
   release-images:
     needs: [e2e-tests-on-release]
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -97,8 +101,6 @@ jobs:
 
     - uses: ./.github/actions/setup-docker
       with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
         platforms: linux/amd64,linux/arm64
 
     - name: Build and push images
@@ -172,14 +174,12 @@ jobs:
         # fail here, not at release upload, if no tarball was produced
         ls nova-${{ matrix.goos }}-${{ matrix.goarch }}-*.tar.gz
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
         GOOS: ${{ matrix.goos }}
         GOARCH: ${{ matrix.goarch }}
 
     # SPDX SBOM for the novactl binary, built from its embedded Go module info.
     # It matches novactl-*, so it is uploaded below and published next to the
-    # binaries in both the Nova and elotl/novactl releases.
+    # binaries in the Nova release.
     - name: Generate novactl SBOM
       run: |
         bin=$(ls novactl-${{ matrix.goos }}-${{ matrix.goarch }}-* | grep -v '\.spdx\.json$')
@@ -286,22 +286,3 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Create release in elotl/novactl repo
-      # Publish to novactl only on a real non-rc tag push (a dispatch's ref_name
-      # is the branch, so guarding on event_name avoids running + 422 there).
-      if: ${{ github.event_name == 'push' && !contains(github.ref_name, '-rc') }}
-      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
-      with:
-        artifacts: "novactl-*"
-        repo: "novactl"
-        makeLatest: "true"
-        skipIfReleaseExists: "true"
-        tag: ${{ steps.tag.outputs.tag }}
-        # this is Github fine-grained Personal Access Token
-        # and it expires on Jan 23 2027.
-        # it has write access to this repo + to the elotl/novactl repo.
-        # Detailed permissions:
-        #  Read and Write access to actions, actions variables, code (called Contents), environments, pull requests, secrets, and workflows
-        #  Read access to administration, commit statuses, discussions, merge queues, metadata, and pages
-        #  Read access to organization actions variables, organization secrets, and organization self hosted runners
-        token: ${{ secrets.NOVACTL_RELEASER_PAT }}

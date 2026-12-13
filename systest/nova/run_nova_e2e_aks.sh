@@ -47,7 +47,9 @@ done
 # Anything after -- is passed through to go test, e.g. -- -run TestFoo.
 shift $((OPTIND - 1))
 
-VERSION=$(git describe --dirty --tags --match "nova-v*" |  sed -e "s/^nova-//" )
+# The Makefile is the single source of the version (and so of the image tags); it falls
+# back to v0.0.0-dev-<commit> when no nova-v* tag is reachable, e.g. before the first release.
+VERSION=$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" print-NOVA_VERSION)
 CP_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-aks-cp"
 W1_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-aks-w1"
 W2_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-aks-w2"

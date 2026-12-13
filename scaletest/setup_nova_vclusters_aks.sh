@@ -134,7 +134,9 @@ REPO_ROOT=$(git rev-parse --show-toplevel)
 SCHEDULER_IMAGE_REPO="${SCHEDULER_IMAGE_REPO:-$(make -s --no-print-directory -C "${REPO_ROOT}" print-NOVA_SCHEDULER_REPO)}"
 
 if [[ -z "$VERSION" ]]; then
-  VERSION=$(git describe --tags --match "nova-v*" | sed -e "s/^nova-//")
+  # The Makefile is the single source of the version (and so of the image tags); it falls
+  # back to v0.0.0-dev-<commit> when no nova-v* tag is reachable, e.g. before the first release.
+  VERSION=$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" print-NOVA_VERSION)
 fi
 
 CP_NAME="${CLUSTER_NAME_PREFIX}-nova-cp"

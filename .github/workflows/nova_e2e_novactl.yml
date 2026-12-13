@@ -40,13 +40,12 @@ concurrency:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   all-steps:
     timeout-minutes: 60
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest
     outputs:
       job_status: ${{ job.status }}
       jit_status: ${{ steps.set-jit-status.outputs.status }}
@@ -81,9 +80,6 @@ jobs:
     
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
-      with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
 
     - name: Install kubectl plugin
       # dir where plugin is copied must be added to $PATH
@@ -92,8 +88,8 @@ jobs:
         make novactl
         ./novactl-* kubectl-install
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        NOVA_DOCKER_USERNAME: ${{ github.actor }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Setup Docker Images Cache
       uses: ./.github/actions/setup-docker-cache
@@ -123,8 +119,8 @@ jobs:
       if: ${{ failure() && steps.setup.outcome == 'failure' }}
       continue-on-error: true
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        NOVA_DOCKER_USERNAME: ${{ github.actor }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
       run: |
         export KUBECONFIG=./kubeconfig-cp
         echo "=== pods ==="

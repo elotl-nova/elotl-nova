@@ -92,7 +92,9 @@ NOVA_KUBECONFIG="${HOME}/.nova/gke_${GKE_PROJECT_ID}_${GKE_CLUSTER_ZONE}_${CP_NA
 ############################
 
 if [[ -z "$VERSION" ]]; then
-  VERSION=$(git describe --tags --match "nova-v*" | sed -e "s/^nova-//")
+  # The Makefile is the single source of the version (and so of the image tags); it falls
+  # back to v0.0.0-dev-<commit> when no nova-v* tag is reachable, e.g. before the first release.
+  VERSION=$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" print-NOVA_VERSION)
 fi
 
 ############################

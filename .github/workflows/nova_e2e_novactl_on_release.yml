@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   define-versions:
@@ -49,9 +50,7 @@ jobs:
         retention-days: 1
 
   all-steps:
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest
     needs: [define-versions, generate-supported-versions]
     strategy:
       fail-fast: false
@@ -72,9 +71,6 @@ jobs:
     
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
-      with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
 
     - name: Install kubectl plugin
       # dir where plugin is copied must be added to $PATH
@@ -83,8 +79,8 @@ jobs:
         make novactl
         cp novactl-* /usr/local/bin/kubectl-nova
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        NOVA_DOCKER_USERNAME: ${{ github.actor }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Get NOVA_IMAGE_TAG
       id: get-image-tag
@@ -95,8 +91,8 @@ jobs:
       run: |
         export PATH=$PATH:/usr/local/bin
         export IMAGE_TAG="${{ steps.get-image-tag.outputs.image_tag }}"
-        DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }} \
-        DOCKER_PASSWORD=${{ secrets.DOCKER_PASSWORD }} \
+        DOCKER_USERNAME=${{ github.actor }} \
+        DOCKER_PASSWORD=${{ secrets.GITHUB_TOKEN }} \
         KEEP_CLUSTERS="yes" \
         ./systest/nova/run_nova_e2e_novactl.sh -timeout=180m
 

@@ -36,6 +36,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   refs:
@@ -93,9 +94,7 @@ jobs:
       fail-fast: false
       matrix:
         test: ${{ fromJSON(needs.refs.outputs.tests) }}
-    runs-on:
-      group: Default Larger Runners
-      labels: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
       OUT_DIR: ${{ github.workspace }}/perf-ab-${{ matrix.test }}
@@ -114,9 +113,6 @@ jobs:
       uses: ./.github/actions/setup-docker-cache
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
-      with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
 
     - name: Install vcluster CLI
       # Pinned so a vcluster release can't shift results between runs.

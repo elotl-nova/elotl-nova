@@ -26,7 +26,7 @@ controlPlaneNamespace: ""  # Defaults to the chart's namespace
 image:
   # Default for a chart used straight from this repo; keep it in line with
   # NOVA_IMAGE_REGISTRY in the Makefile. Release packages and novactl set it.
-  repository: elotl/nova-agent
+  repository: ghcr.io/elotl-nova/nova-agent
   tag: ""  # Defaults to appVersion
   pullPolicy: Always
 
@@ -34,7 +34,7 @@ imagePullSecrets:
   # Set to true to create the docker registry secret
   create: true
   name: elotl
-  registry: docker.io
+  registry: ghcr.io
   # username and password are baked in by the packaging script
   username: ""
   password: ""

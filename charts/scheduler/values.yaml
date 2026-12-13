@@ -110,7 +110,7 @@ scheduler:
   image:
     # Default for a chart used straight from this repo; keep it in line with
     # NOVA_IMAGE_REGISTRY in the Makefile. Release packages and novactl set it.
-    repository: elotl/nova-scheduler
+    repository: ghcr.io/elotl-nova/nova-scheduler
     tag: ""  # Defaults to appVersion
     pullPolicy: Always
   agent:
@@ -250,7 +250,7 @@ apiserver:
 imagePullSecret:
   create: true
   name: elotl
-  registry: docker.io
+  registry: ghcr.io
   # username and password are baked in by the packaging script
   username: ""
   password: ""
