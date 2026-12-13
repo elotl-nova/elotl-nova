@@ -30,6 +30,15 @@ jobs:
       id-token: 'write'
       packages: 'write'
     steps:
+    # A fresh runner has about 12 GB free. Building the images and compiling the e2e
+    # tests need more, and a full disk kills the runner without a log or a teardown.
+    - name: Free disk space
+      run: |
+        df -h /
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        sudo docker image prune --all --force
+        df -h /
+
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: '0'
@@ -83,3 +92,31 @@ jobs:
       run: |
         ./systest/nova/teardown_aks_cluster.sh
       if: ${{ always() }}
+
+  cleanup:
+    # If the test runner dies (for example, out of disk or memory), its "Delete clusters"
+    # step never runs and the clusters keep running. Delete them from a fresh runner
+    # whenever the test job didn't succeed; deleting clusters that are already gone is a no-op.
+    needs: all-steps
+    if: ${{ always() && needs.all-steps.result != 'success' }}
+    timeout-minutes: 30
+    environment: aks-e2e
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ inputs.ref || github.ref }}
+
+    - name: Azure login (OIDC)
+      uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      with:
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+    - name: Delete clusters
+      run: |
+        ./systest/nova/teardown_aks_cluster.sh

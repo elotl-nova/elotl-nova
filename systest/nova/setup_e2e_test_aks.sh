@@ -68,6 +68,8 @@ W1_NAME="${CLUSTER_NAME_PREFIX}-nova-w1"
 W2_NAME="${CLUSTER_NAME_PREFIX}-nova-w2"
 
 make nova-images push-nova-images
+# Disk left for compiling the e2e tests; a full disk kills the CI runner without a log.
+df -h / || true
 
 az group create --name "${AKS_RESOURCE_GROUP}" --location "${AKS_LOCATION}" --output none
 
