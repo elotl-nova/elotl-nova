@@ -40,6 +40,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   all-steps:
@@ -77,9 +78,6 @@ jobs:
 
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
-      with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
 
     - name: Install cmctl
       uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
@@ -127,8 +125,8 @@ jobs:
         ./novactl-* kubectl-install
         kubectl nova --version
       env:
-        NOVA_DOCKER_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        NOVA_DOCKER_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+        NOVA_DOCKER_USERNAME: ${{ github.actor }}
+        NOVA_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Append to path
       run: echo "/usr/local/bin:$PWD/systest/nova/" >> $GITHUB_PATH
@@ -137,8 +135,8 @@ jobs:
       run: |
         ./systest/nova/run_tutorials.sh
       env:
-        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        DOCKER_USERNAME: ${{ github.actor }}
+        DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         KEEP_CLUSTERS: yes
 
     - name: Set up Trivy
@@ -212,5 +210,5 @@ jobs:
         NOVA_WORKLOAD_CLUSTER_1: kind-workload-1
         NOVA_WORKLOAD_CLUSTER_2: kind-workload-2
         K8S_HOSTING_CLUSTER: cp
-        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-        TRIVY_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        DOCKER_USERNAME: ${{ github.actor }}
+        TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}

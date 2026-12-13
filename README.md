@@ -31,7 +31,7 @@ and [FerretDB](https://docs.elotl.co/nova/AdvancedTutorials/ferretdb-percona-psq
 Try Nova on your laptop with three [Kind](https://kind.sigs.k8s.io/) clusters: one hosts the Nova control
 plane and two are workload clusters. You need Docker, kind, kubectl, jq and envsubst.
 
-1. Install `novactl` from the [latest release](https://github.com/elotl/novactl/releases/latest), make it
+1. Install `novactl` from the [latest release](https://github.com/elotl-nova/elotl-nova/releases/latest), make it
    executable, put it on your `PATH`, and install it as a kubectl plugin with `sudo novactl kubectl-install`.
 2. Create the clusters and install Nova (the same scripts are published as
    [elotl/try-nova](https://github.com/elotl/try-nova)):
