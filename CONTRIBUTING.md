@@ -165,9 +165,8 @@ A rocket emoji on the comment will confirm that the request is processed.
 After the run has completed a comment with the results and a link to the
 build will be posted in the pull request.
 
-Maintainers can also run the end-to-end tests on cloud clusters by commenting
-`test nova EKS`, `test nova GKE` or `test nova AKS`. These use the project's cloud
-accounts and are not required before merge, because of their cost.
+Maintainers can also run the end-to-end tests on AKS by commenting `test nova AKS`. This uses
+the project's Azure account and is not required before merge, because of its cost.
 
 ## What you can run without Elotl cloud accounts
 
@@ -182,7 +181,7 @@ images you build locally. No Elotl registry, cloud or Docker Hub account is need
 | End-to-end tests on Kind | `./systest/nova/kind/run.sh` (what CI runs) or `./systest/nova/run_nova_e2e_novactl.sh` | Docker, kind, kubectl, jq, envsubst; see [systest/README.md](systest/README.md) |
 | Just-in-Time (JIT) tests on Kind | `./systest/nova/setup_e2e_test_novactl.sh`, then `./systest/nova/run_tests_jit.sh` | Same as Kind end-to-end |
 | Tutorials on Kind | `./systest/nova/run_tutorials.sh` | Kind end-to-end tools plus `novactl`, [runme](https://docs.runme.dev/installation/cli), [cmctl](https://cert-manager.io/docs/reference/cmctl/) and [kubectl-argo-rollouts](https://argo-rollouts.readthedocs.io/en/stable/installation/) |
-| End-to-end tests on EKS/GKE/AKS | `test nova EKS` / `GKE` / `AKS` PR comment | Project cloud accounts (maintainers only) |
+| End-to-end tests on AKS | `test nova AKS` PR comment | Project Azure account (maintainers only) |
 
 Notes:
 
