@@ -98,7 +98,7 @@ cluster (control plane) plus workload cluster(s); see `systest/README.md` for ru
 clusters via `CP_KUBECONFIG` / `WORKLOAD_KUBECONFIG_*` / `NOVA_KUBECONFIG` env vars.
 
 On a PR, e2e/tutorial suites are triggered via PR comments: `/test kind`, `/test jit`,
-`/test tutorials`, `/test all` (runs all three), `test nova EKS`, `test nova GKE`.
+`/test tutorials`, `/test all` (runs all three), `test nova AKS`.
 
 Docker images:
 ```bash

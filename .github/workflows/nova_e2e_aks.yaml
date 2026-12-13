@@ -18,6 +18,8 @@ permissions:
 jobs:
   all-steps:
     timeout-minutes: 90
+    # Waits for a code owner's approval and holds the Azure secrets (the aks-e2e environment).
+    environment: aks-e2e
     runs-on: ubuntu-latest
     outputs:
       job_status: ${{ job.status }}
