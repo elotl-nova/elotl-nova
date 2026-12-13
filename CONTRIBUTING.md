@@ -46,6 +46,8 @@ git commit -s -m "Describe your change"
 The sign-off must use your real name and an email address you can be reached at. To sign off commits you
 already made on your branch, run `git rebase --signoff main` and force-push.
 
+The DCO check on each pull request fails until every commit in it is signed off.
+
 
 ## Nova components
 The two main components in Nova are as follows:
