@@ -91,7 +91,9 @@ az account show >/dev/null 2>&1 || {
 REPO_ROOT=$(git rev-parse --show-toplevel)
 
 if [[ -z "$VERSION" ]]; then
-  VERSION=$(git describe --tags --match "nova-v*" | sed -e "s/^nova-//")
+  # The Makefile is the single source of the version (and so of the image tags); it falls
+  # back to v0.0.0-dev-<commit> when no nova-v* tag is reachable, e.g. before the first release.
+  VERSION=$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" print-NOVA_VERSION)
 fi
 
 ############################
