@@ -20,6 +20,7 @@ import (
 	"context"
 	"fmt"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -42,6 +43,13 @@ import (
 func TestSkyRay(t *testing.T) {
 	skipOnCloudProvider(t)
 	f := NewKindFixture(t, 2)
+	// Deferred calls run before the t.Cleanup functions below (also after a
+	// require failure), so the Ray resources are still there to inspect.
+	defer func() {
+		if t.Failed() {
+			dumpSkyRayDiagnostics(t, f)
+		}
+	}()
 	cp := f.ControlPlane()
 	novaRuntimeClient := cp.RuntimeClient()
 	novaCPClusterCRDClient := cp.ClusterCRDClient()
@@ -410,5 +418,31 @@ func uninstallRayclusterIfExists(t *testing.T, namespace string, novaKubeconfig 
 	if err != nil && !strings.Contains(string(out), "release: not found") {
 		t.Logf("helm uninstall raycluster --namespace %s failed: %v\n%s",
 			namespace, err, out)
+	}
+}
+
+// dumpSkyRayDiagnostics logs the state of the clusters when TestSkyRay fails,
+// to show whether Ray's pods could not be scheduled or were slow to start: the
+// RayClusters on the Nova control plane, and on each workload cluster the pods
+// (with their node), recent events and the nodes' allocated resources.
+func dumpSkyRayDiagnostics(t *testing.T, f *KindFixture) {
+	t.Helper()
+	run := func(kubeconfig, what string, args ...string) {
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, "kubectl", args...)
+		cmd.Env = f.envWithKubeconfig(kubeconfig)
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Logf("diagnostics: %s (%s) failed: %v\n%s", what, filepath.Base(kubeconfig), err, out)
+			return
+		}
+		t.Logf("diagnostics: %s (%s):\n%s", what, filepath.Base(kubeconfig), out)
+	}
+	run(f.NovaKubeconfig(), "RayClusters on the Nova control plane", "get", "rayclusters", "-A", "-o", "wide")
+	for _, kc := range f.WorkloadKubeconfigs() {
+		run(kc, "pods", "get", "pods", "-A", "-o", "wide")
+		run(kc, "events", "get", "events", "-A", "--sort-by=.lastTimestamp")
+		run(kc, "nodes", "describe", "nodes")
 	}
 }

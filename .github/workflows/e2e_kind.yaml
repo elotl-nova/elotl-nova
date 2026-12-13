@@ -98,10 +98,10 @@ jobs:
         # The heaviest stacks time out when they share the 4-vCPU runner with other tests,
         # so they run afterwards on a fresh pool, one at a time.
         # Both passes always run; the step fails if either fails.
-        heavy='^TestKnativeStack$'
-        # Temporarily skipped: TestSkyRay and TestYugabyteStack still time out on 4-vCPU
-        # standard runners, even one at a time. Move them back into heavy once fixed.
-        skipped='^(TestSkyRay|TestYugabyteStack)$'
+        heavy='^(TestKnativeStack|TestSkyRay)$'
+        # Temporarily skipped: TestYugabyteStack still times out on 4-vCPU standard
+        # runners, even one at a time. Move it back into heavy once fixed.
+        skipped='^TestYugabyteStack$'
         rc=0
         NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=2 -skip="$heavy|$skipped" -timeout=100m || rc=1
         NOVA_POOL_SIZE=6 ./systest/nova/kind/run.sh -parallel=1 -run="$heavy" -timeout=70m || rc=1
