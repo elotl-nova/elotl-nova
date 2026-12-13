@@ -51,8 +51,9 @@ REPO_ROOT=$(git rev-parse --show-toplevel)
 # Nova image names come from the Makefile (NOVA_IMAGE_REGISTRY).
 SCHEDULER_IMAGE_REPO="${SCHEDULER_IMAGE_REPO:-$(make -s --no-print-directory -C "${REPO_ROOT}" print-NOVA_SCHEDULER_REPO)}"
 AGENT_IMAGE_REPO="${AGENT_IMAGE_REPO:-$(make -s --no-print-directory -C "${REPO_ROOT}" print-NOVA_AGENT_REPO)}"
-VERSION=$(git describe --dirty --tags --match "nova-v*" |  sed -e "s/^nova-//" )
-
+# The Makefile is the single source of the version (and so of the image tags); it falls
+# back to v0.0.0-dev-<commit> when no nova-v* tag is reachable, e.g. before the first release.
+VERSION=$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" print-NOVA_VERSION)
 CP_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-cp"
 W1_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-w1"
 W2_KUBECONFIG="${REPO_ROOT}/kubeconfig-e2e-test-eks-w2"
