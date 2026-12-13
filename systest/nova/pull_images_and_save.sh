@@ -19,17 +19,32 @@
 set -e
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
-testdata_dir="$REPO_ROOT/pkg/e2etest/nova/testdata"
-images=$(grep -Rw "${testdata_dir}" -e 'image:' | awk '{print $3}' |  sort -n | grep -v "image:" | grep -v "my-awesome-cron-image" | grep -v "alert-analyzer/image" | grep -v "cpu-analyzer/image" | uniq | xargs)
+images=$("${REPO_ROOT}/systest/nova/list_test_images.sh" | xargs)
 
 echo "trying to pull and save images: ${images}"
 imagesDir="/tmp/images-cache"
 mkdir -p $imagesDir
 
+# Best effort: an image that can't be pulled or saved is reported and skipped, so one
+# image removed from its registry doesn't stop the others from being cached. The test
+# clusters pull any missing image themselves when a test needs it.
+failed=()
 for imageName in ${images}
 do
-    docker pull --platform=linux/amd64 "$imageName"
     imageTarName="$(echo "$imageName" | md5sum | awk '{print $1}').tar"
+    if ! docker pull --platform=linux/amd64 "$imageName"; then
+        echo "WARNING: could not pull $imageName; not caching it" >&2
+        failed+=("$imageName")
+        continue
+    fi
     echo "saving $imageName to $imagesDir/$imageTarName"
-    docker save  -o "${imagesDir}/${imageTarName}" "${imageName}"
+    if ! docker save -o "${imagesDir}/${imageTarName}" "${imageName}"; then
+        echo "WARNING: could not save $imageName; not caching it" >&2
+        rm -f "${imagesDir}/${imageTarName}"
+        failed+=("$imageName")
+    fi
 done
+
+if [ "${#failed[@]}" -gt 0 ]; then
+    echo "WARNING: ${#failed[@]} image(s) not cached: ${failed[*]}" >&2
+fi

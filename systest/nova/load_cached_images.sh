@@ -19,15 +19,20 @@
 set -e
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
-testdata_dir="$REPO_ROOT/pkg/e2etest/nova/testdata"
-images=$(grep -Rw "${testdata_dir}" -e 'image:' | awk '{print $3}' |  sort -n | grep -v "image:" | grep -v "my-awesome-cron-image" | grep -v "alert-analyzer/image" | grep -v "cpu-analyzer/image" | uniq | xargs)
+images=$("${REPO_ROOT}/systest/nova/list_test_images.sh" | xargs)
 
 echo "trying to load images: ${images}"
 imagesDir="/tmp/images-cache"
 
+# Best effort, like pull_images_and_save.sh: an image that wasn't cached (or doesn't
+# load) is skipped; the test clusters pull it themselves when a test needs it.
 for imageName in ${images}
 do
     imageTarName="$(echo "$imageName" | md5sum | awk '{print $1}').tar"
+    if [ ! -f "${imagesDir}/${imageTarName}" ]; then
+        echo "WARNING: $imageName is not in the cache; skipping it" >&2
+        continue
+    fi
     echo "loading $imageName from $imagesDir/$imageTarName"
-    docker load  -i "${imagesDir}/${imageTarName}"
+    docker load -i "${imagesDir}/${imageTarName}" || echo "WARNING: could not load $imageName; skipping it" >&2
 done

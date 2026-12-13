@@ -30,18 +30,7 @@ docker_pull() {
 	docker pull --platform "$DOCKER_PLATFORM" "$@"
 }
 
-testdata_dir="$REPO_ROOT/pkg/e2etest/nova/testdata"
-images=$(
-	grep -Rw "${testdata_dir}" -e 'image:' |
-		awk '{print $3}' |
-		sort -n |
-		grep -v "image:" |
-		grep -v "my-awesome-cron-image" |
-		grep -v "alert-analyzer/image" |
-		grep -v "cpu-analyzer/image" |
-		uniq |
-		xargs
-)
+images=$("${REPO_ROOT}/systest/nova/list_test_images.sh" | xargs)
 
 echo "Trying to pre-load images: ${images}"
 
