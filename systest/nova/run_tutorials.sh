@@ -45,7 +45,10 @@ replace_repo_version() {
     local version="$2"
     local filename="./charts/$name/values.yaml"
 
-    perl -i -pe "s#repository: elotl/nova-$name#repository: elotl/nova-$name-dev#" "$filename"
+    # The dev image name comes from the Makefile (NOVA_IMAGE_REGISTRY), as the images are built.
+    local repoVar="NOVA_$(echo "$name" | tr '[:lower:]' '[:upper:]')_REPO"
+    local repo="$(make -s --no-print-directory "print-$repoVar")"
+    perl -i -pe "s#repository: \S+/nova-$name#repository: $repo#" "$filename"
     perl -i -pe "s/tag: \"\"/tag: $version/" "$filename"
     perl -i -pe 's/pullPolicy: Always/pullPolicy: IfNotPresent/' "$filename"
     perl -i -pe "s/lunaManagementEnabled: false/lunaManagementEnabled: true/" "$filename"
