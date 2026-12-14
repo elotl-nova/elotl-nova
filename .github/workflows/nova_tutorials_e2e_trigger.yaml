@@ -4,13 +4,14 @@ on:
         types: [created]
 
 permissions:
-  issues: write
-  pull-requests: write
   contents: read
-  packages: write
 
 jobs:
     trigger:
+        permissions:
+            contents: read
+            issues: write
+            pull-requests: write
         if: ${{ github.event.issue.pull_request && github.event.comment.body == '/test tutorials' }}
         runs-on: ubuntu-latest
         outputs:
@@ -30,6 +31,9 @@ jobs:
                 fetch-tags: true
                 ref: ${{ steps.trigger.outputs.pr-ref }}
     call_nova_e2e_tutorials_on_kind:
+        permissions:
+            contents: read
+            packages: write
         if: ${{ needs.trigger.outputs.triggered == 'true' }}
         needs: [trigger]
         uses: ./.github/workflows/nova_tutorials_e2e.yml

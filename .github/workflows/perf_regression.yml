@@ -36,7 +36,6 @@ concurrency:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   refs:
@@ -89,6 +88,9 @@ jobs:
         echo "Comparing base=${base} (${base_sha}) vs candidate=${CAND_INPUT} (${cand_sha})" >> "$GITHUB_STEP_SUMMARY"
 
   perf:
+    permissions:
+      contents: read
+      packages: write
     needs: [refs]
     strategy:
       fail-fast: false
