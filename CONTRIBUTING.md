@@ -164,8 +164,12 @@ write access to the repository can trigger them, and only on pull requests from
 branches in this repository; comments from other users get a confused emoji and
 are ignored. On a pull request from a fork, the trigger is refused with a comment
 explaining why: a maintainer reviews the change and pushes it to a branch here
-to run these tests. Pull requests from forks still get the lint, unit and Kind
-end-to-end checks, once a maintainer approves the workflow run.
+to run these tests. Pull requests from forks still get the lint and unit checks, once a
+maintainer approves the workflow run.
+
+The Kind end-to-end tests don't run automatically on pull requests: comment `/test kind`
+(or `/test all`) to run them. They also run after each merge to `main` that changes Nova
+code (`charts/`, `cmd/nova/`, `pkg/`, `systest/nova/`, the Dockerfiles or the Makefile).
 
 A rocket emoji on the comment will confirm that the request is processed.
 After the run has completed a comment with the results and a link to the
