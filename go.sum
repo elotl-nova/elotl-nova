@@ -22,8 +22,8 @@ github.com/Masterminds/sprig/v3 v3.3.0 h1:mQh0Yrg1XPo6vjYXgtf5OtijNAKJRNcTdOOGZe
 github.com/Masterminds/sprig/v3 v3.3.0/go.mod h1:Zy1iXRYNqNLUolqCpL4uhk6SHUMAOSCzdgBfDb35Lz0=
 github.com/Masterminds/squirrel v1.5.4 h1:uUcX/aBc8O7Fg9kaISIUsHXdKuqehiXAMQTYX8afzqM=
 github.com/Masterminds/squirrel v1.5.4/go.mod h1:NNaOrjSoIDfDA40n7sr2tPNZRfjzjA400rg+riTZj10=
-github.com/NVIDIA/k8s-nim-operator v1.0.1 h1:lhIbVLWvPl1HqVKrAHMFKHwzlOtodorS2zfivz7eQRE=
-github.com/NVIDIA/k8s-nim-operator v1.0.1/go.mod h1:HTvFR1qhh/sPdN+BYV3uZPeqpMk5SGn7lVOy5G4NOX0=
+github.com/NVIDIA/k8s-nim-operator v0.0.0-20250701062705-e5fc55c117c9 h1:OiK2aeJv3B4OnvyRrK9xhK/Cv8YvjYkyTKxdQ6xxr5k=
+github.com/NVIDIA/k8s-nim-operator v0.0.0-20250701062705-e5fc55c117c9/go.mod h1:i20V/yW/Y14SPFz0wUzFWqRkPmjgWzLT8VPi/k4ZBmw=
 github.com/NYTimes/gziphandler v1.1.1 h1:ZUDjpQae29j0ryrS0u/B8HZfJBtBQHjqw2rQ2cqUQ3I=
 github.com/NYTimes/gziphandler v1.1.1/go.mod h1:n/CVRwUEOgIxrgPvAQhUUr9oeUtvrhMomdKFjzJNB0c=
 github.com/ProtonMail/go-crypto v1.4.1 h1:9RfcZHqEQUvP8RzecWEUafnZVtEvrBVL9BiF67IQOfM=
