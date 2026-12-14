@@ -75,7 +75,7 @@ Users talk to the Nova API server as if it were a single Kubernetes cluster. `no
 resource against `SchedulePolicy` objects and picks the workload cluster(s) to place it on. A `nova-agent`
 in each workload cluster creates the placed objects locally and reports status back. Agents communicate
 with the control plane only through the Kubernetes API; there is no direct connection between the scheduler
-and the agents. See [Concepts](docs/Concepts/index.md) for details.
+and the agents. See [Concepts](docs/concepts/index.md) for details.
 
 ## Design and process notes
 
@@ -111,7 +111,7 @@ abstraction.
   * Adds [Fill-and-Spill Schedule Policy](https://docs.elotl.co/nova/Tutorials/fill-and-spill-scheduling/)
   * Adds updates to [Just-in-Time workload clusters](https://docs.elotl.co/nova/Tutorials/poc-standby-workload-cluster/) 
 
-* [Nova v1.0](https://docs.elotl.co/nova/v1.0/intro/)
+* Nova v1.0
   * Adds support for [Nova interoperation with Luna](https://www.elotl.co/blog/right-place-right-size-using-an-autoscaler-aware-multi-cluster-kubernetes-fleet-manager-for-mlai-workloads)
 
 * Nova <=v0.9.8
@@ -133,7 +133,7 @@ The documentation source lives in [docs/](docs/) and is published at
 | --- | --- | --- |
 | Introduction | [docs/intro.md](docs/intro.md) | [docs.elotl.co](https://docs.elotl.co/nova/intro/) |
 | Installation | [docs/installation_novactl.md](docs/installation_novactl.md) | [docs.elotl.co](https://docs.elotl.co/nova/installation_novactl/) |
-| Concepts | [docs/Concepts/](docs/Concepts/index.md) | [docs.elotl.co](https://docs.elotl.co/nova/concepts/) |
+| Concepts | [docs/concepts/](docs/concepts/index.md) | [docs.elotl.co](https://docs.elotl.co/nova/concepts/) |
 | Schedule Policy configuration | [docs/configuration.md](docs/configuration.md) | [docs.elotl.co](https://docs.elotl.co/nova/configuration/) |
 | Tutorials | [docs/Tutorials/](docs/Tutorials/) | [docs.elotl.co](https://docs.elotl.co/nova/Tutorials/poc-policy-based-scheduling/) |
 | `kubectl nova` reference | [docs/KubectlNovaReference/](docs/KubectlNovaReference/) | |
