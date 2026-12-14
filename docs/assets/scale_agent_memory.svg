@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Nova agent — memory (median per agent)">
+<style>
+  .bg { fill: #ffffff; }
+  .grid { stroke: #e3e1db; stroke-width: 1; }
+  .axis { stroke: #b8b5ad; stroke-width: 1; }
+  .tick { fill: #6b6862; font-size: 12px; }
+  .axlabel { fill: #6b6862; font-size: 13px; }
+  .title { fill: #1c1b19; font-size: 15px; font-weight: 600; }
+  .legend { fill: #1c1b19; font-size: 12px; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #1b1a18; }
+    .grid { stroke: #34322e; }
+    .axis { stroke: #4a4740; }
+    .tick, .axlabel { fill: #9c988e; }
+    .title, .legend { fill: #eae8e2; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="380"/>
+<text class="title" x="72" y="24">Nova agent — memory (median per agent)</text>
+<line class="grid" x1="72" y1="304.0" x2="736" y2="304.0"/>
+<text class="tick" x="62.0" y="308.0" text-anchor="end">0</text>
+<line class="grid" x1="72" y1="252.0" x2="736" y2="252.0"/>
+<text class="tick" x="62.0" y="256.0" text-anchor="end">30</text>
+<line class="grid" x1="72" y1="200.0" x2="736" y2="200.0"/>
+<text class="tick" x="62.0" y="204.0" text-anchor="end">60</text>
+<line class="grid" x1="72" y1="148.0" x2="736" y2="148.0"/>
+<text class="tick" x="62.0" y="152.0" text-anchor="end">90</text>
+<line class="grid" x1="72" y1="96.0" x2="736" y2="96.0"/>
+<text class="tick" x="62.0" y="100.0" text-anchor="end">120</text>
+<line class="grid" x1="72" y1="44.0" x2="736" y2="44.0"/>
+<text class="tick" x="62.0" y="48.0" text-anchor="end">150</text>
+<line class="axis" x1="72" y1="304.0" x2="736" y2="304.0"/>
+<text class="tick" x="72.0" y="324.0" text-anchor="middle">25</text>
+<text class="tick" x="166.9" y="324.0" text-anchor="middle">50</text>
+<text class="tick" x="261.7" y="324.0" text-anchor="middle">75</text>
+<text class="tick" x="356.6" y="324.0" text-anchor="middle">100</text>
+<text class="tick" x="451.4" y="324.0" text-anchor="middle">125</text>
+<text class="tick" x="546.3" y="324.0" text-anchor="middle">150</text>
+<text class="tick" x="641.1" y="324.0" text-anchor="middle">175</text>
+<text class="tick" x="736.0" y="324.0" text-anchor="middle">200</text>
+<text class="axlabel" x="18.0" y="174.0" text-anchor="middle" transform="rotate(-90 18.0 174.0)">Memory (Mi)</text>
+<text class="axlabel" x="404.0" y="348.0" text-anchor="middle">Active clusters</text>
+<polyline points="72.0,232.9 166.9,210.4 261.7,186.1 356.6,163.6 451.4,139.3 546.3,94.3 641.1,66.5 736.0,57.9" fill="none" stroke="#009E73" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="232.9" r="4" fill="#009E73"/>
+<circle cx="166.9" cy="210.4" r="4" fill="#009E73"/>
+<circle cx="261.7" cy="186.1" r="4" fill="#009E73"/>
+<circle cx="356.6" cy="163.6" r="4" fill="#009E73"/>
+<circle cx="451.4" cy="139.3" r="4" fill="#009E73"/>
+<circle cx="546.3" cy="94.3" r="4" fill="#009E73"/>
+<circle cx="641.1" cy="66.5" r="4" fill="#009E73"/>
+<circle cx="736.0" cy="57.9" r="4" fill="#009E73"/>
+<rect x="72" y="357" width="11" height="11" rx="2" fill="#009E73"/>
+<text class="legend" x="88" y="366">median per agent</text>
+</svg>
