@@ -329,7 +329,7 @@ In this tutorial, we will configure SchedulePolicy for spreading a group of work
 Our goal is to have cert-manager controllers running in every cluster that we specify in SchedulingPolicy. We will also see how the cert-manager deployment status is synced into one from multiple workload clusters.
 
 Prerequisites:
-- Nova control plane deployed with two workload clusters connected (You can follow [installation guide](../installation_novactl.md#install-nova-control-plane) if you don't have it.)
+- Nova control plane deployed with two workload clusters connected (You can follow [installation guide](../installation_novactl.md#deploy-nova) if you don't have it.)
 
 We will use official cert-manager manifests in version v1.11.0 with a few modifications:
 * we are going to add label to the cert-manager namespace, so it can be scheduled alongside everything else as one group
