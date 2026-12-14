@@ -1,0 +1,47 @@
+name: Go vulnerability check
+
+# govulncheck reports known vulnerabilities in the Go standard library and in
+# modules, limited to code Nova actually calls. Dependabot doesn't cover the
+# standard library, so the weekly run catches a new Go patch release that
+# fixes something Nova uses.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/govulncheck.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/govulncheck.yml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Go comes from go.mod's go line, as in the release build.
+      - uses: ./.github/actions/setup-go-build
+
+      # pkg/nova/ctl embeds the Helm chart archives; build them so the packages load.
+      - run: make pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
+
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
