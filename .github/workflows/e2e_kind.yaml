@@ -23,24 +23,9 @@ on:
       - 'Dockerfile.nova-**'
       - 'Makefile'
 
-  # Run on every PR that touches the same paths. Draft PRs are skipped (see the job's `if`) and
-  # run once they are marked ready for review. This workflow uses no secrets.
-  pull_request:
-    branches:
-      - main
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'charts/**'
-      - 'cmd/nova/**'
-      - 'pkg/apis/**'
-      - 'pkg/e2etest/nova/**'
-      - 'pkg/generated/**'
-      - 'pkg/kubernetes/**'
-      - 'pkg/nova/**'
-      - 'systest/nova/**'
-      - 'Dockerfile.nova-**'
-      - 'Makefile'
-      - '.github/workflows/e2e_kind.yaml'
+  # Not run automatically on PRs (the suite takes about an hour): comment `/test kind` or
+  # `/test all` on a PR to run it (see CONTRIBUTING.md). It still runs after each merge to
+  # main that touches the paths above.
 
   workflow_dispatch:
 
@@ -53,7 +38,6 @@ permissions:
 
 jobs:
   all-steps:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     timeout-minutes: 210
     runs-on: ubuntu-latest
     steps:
