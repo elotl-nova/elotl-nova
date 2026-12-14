@@ -1,3 +1,6 @@
+[![Lint and Unit Test](https://github.com/elotl-nova/elotl-nova/actions/workflows/unit_test.yml/badge.svg?branch=main)](https://github.com/elotl-nova/elotl-nova/actions/workflows/unit_test.yml?query=branch%3Amain)
+[![E2E kind](https://github.com/elotl-nova/elotl-nova/actions/workflows/e2e_kind.yaml/badge.svg?branch=main)](https://github.com/elotl-nova/elotl-nova/actions/workflows/e2e_kind.yaml?query=branch%3Amain)
+
 # Nova
 
 Nova is a policy-driven, cloud-agnostic, fleet manager for Kubernetes clusters. It enables users to schedule Kubernetes workloads across a fleet of clusters
