@@ -13,6 +13,7 @@ temp/
 !*.md
 !*.mdx
 !*/assets/*
+!assets/*
 !README.md
 !Makefile
 !AdvancedTutorials/.minio-deploy.yaml

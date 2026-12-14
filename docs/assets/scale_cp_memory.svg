@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Nova control plane — memory by component">
+<style>
+  .bg { fill: #ffffff; }
+  .grid { stroke: #e3e1db; stroke-width: 1; }
+  .axis { stroke: #b8b5ad; stroke-width: 1; }
+  .tick { fill: #6b6862; font-size: 12px; }
+  .axlabel { fill: #6b6862; font-size: 13px; }
+  .title { fill: #1c1b19; font-size: 15px; font-weight: 600; }
+  .legend { fill: #1c1b19; font-size: 12px; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #1b1a18; }
+    .grid { stroke: #34322e; }
+    .axis { stroke: #4a4740; }
+    .tick, .axlabel { fill: #9c988e; }
+    .title, .legend { fill: #eae8e2; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="380"/>
+<text class="title" x="72" y="24">Nova control plane — memory by component</text>
+<line class="grid" x1="72" y1="304.0" x2="736" y2="304.0"/>
+<text class="tick" x="62.0" y="308.0" text-anchor="end">0</text>
+<line class="grid" x1="72" y1="252.0" x2="736" y2="252.0"/>
+<text class="tick" x="62.0" y="256.0" text-anchor="end">240</text>
+<line class="grid" x1="72" y1="200.0" x2="736" y2="200.0"/>
+<text class="tick" x="62.0" y="204.0" text-anchor="end">480</text>
+<line class="grid" x1="72" y1="148.0" x2="736" y2="148.0"/>
+<text class="tick" x="62.0" y="152.0" text-anchor="end">720</text>
+<line class="grid" x1="72" y1="96.0" x2="736" y2="96.0"/>
+<text class="tick" x="62.0" y="100.0" text-anchor="end">960</text>
+<line class="grid" x1="72" y1="44.0" x2="736" y2="44.0"/>
+<text class="tick" x="62.0" y="48.0" text-anchor="end">1200</text>
+<line class="axis" x1="72" y1="304.0" x2="736" y2="304.0"/>
+<text class="tick" x="72.0" y="324.0" text-anchor="middle">25</text>
+<text class="tick" x="166.9" y="324.0" text-anchor="middle">50</text>
+<text class="tick" x="261.7" y="324.0" text-anchor="middle">75</text>
+<text class="tick" x="356.6" y="324.0" text-anchor="middle">100</text>
+<text class="tick" x="451.4" y="324.0" text-anchor="middle">125</text>
+<text class="tick" x="546.3" y="324.0" text-anchor="middle">150</text>
+<text class="tick" x="641.1" y="324.0" text-anchor="middle">175</text>
+<text class="tick" x="736.0" y="324.0" text-anchor="middle">200</text>
+<text class="axlabel" x="18.0" y="174.0" text-anchor="middle" transform="rotate(-90 18.0 174.0)">Memory (Mi)</text>
+<text class="axlabel" x="404.0" y="348.0" text-anchor="middle">Active clusters</text>
+<polyline points="72.0,224.9 166.9,214.3 261.7,186.3 356.6,163.4 451.4,126.8 546.3,73.5 641.1,48.5 736.0,65.2" fill="none" stroke="#0072B2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="224.9" r="4" fill="#0072B2"/>
+<circle cx="166.9" cy="214.3" r="4" fill="#0072B2"/>
+<circle cx="261.7" cy="186.3" r="4" fill="#0072B2"/>
+<circle cx="356.6" cy="163.4" r="4" fill="#0072B2"/>
+<circle cx="451.4" cy="126.8" r="4" fill="#0072B2"/>
+<circle cx="546.3" cy="73.5" r="4" fill="#0072B2"/>
+<circle cx="641.1" cy="48.5" r="4" fill="#0072B2"/>
+<circle cx="736.0" cy="65.2" r="4" fill="#0072B2"/>
+<polyline points="72.0,288.0 166.9,282.3 261.7,273.7 356.6,272.1 451.4,271.5 546.3,263.5 641.1,249.4 736.0,245.9" fill="none" stroke="#E69F00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="288.0" r="4" fill="#E69F00"/>
+<circle cx="166.9" cy="282.3" r="4" fill="#E69F00"/>
+<circle cx="261.7" cy="273.7" r="4" fill="#E69F00"/>
+<circle cx="356.6" cy="272.1" r="4" fill="#E69F00"/>
+<circle cx="451.4" cy="271.5" r="4" fill="#E69F00"/>
+<circle cx="546.3" cy="263.5" r="4" fill="#E69F00"/>
+<circle cx="641.1" cy="249.4" r="4" fill="#E69F00"/>
+<circle cx="736.0" cy="245.9" r="4" fill="#E69F00"/>
+<polyline points="72.0,294.7 166.9,292.3 261.7,289.3 356.6,286.0 451.4,284.3 546.3,281.0 641.1,275.0 736.0,272.8" fill="none" stroke="#009E73" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="294.7" r="4" fill="#009E73"/>
+<circle cx="166.9" cy="292.3" r="4" fill="#009E73"/>
+<circle cx="261.7" cy="289.3" r="4" fill="#009E73"/>
+<circle cx="356.6" cy="286.0" r="4" fill="#009E73"/>
+<circle cx="451.4" cy="284.3" r="4" fill="#009E73"/>
+<circle cx="546.3" cy="281.0" r="4" fill="#009E73"/>
+<circle cx="641.1" cy="275.0" r="4" fill="#009E73"/>
+<circle cx="736.0" cy="272.8" r="4" fill="#009E73"/>
+<polyline points="72.0,289.5 166.9,283.2 261.7,277.1 356.6,270.4 451.4,262.6 546.3,256.1 641.1,242.7 736.0,230.6" fill="none" stroke="#D55E00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="289.5" r="4" fill="#D55E00"/>
+<circle cx="166.9" cy="283.2" r="4" fill="#D55E00"/>
+<circle cx="261.7" cy="277.1" r="4" fill="#D55E00"/>
+<circle cx="356.6" cy="270.4" r="4" fill="#D55E00"/>
+<circle cx="451.4" cy="262.6" r="4" fill="#D55E00"/>
+<circle cx="546.3" cy="256.1" r="4" fill="#D55E00"/>
+<circle cx="641.1" cy="242.7" r="4" fill="#D55E00"/>
+<circle cx="736.0" cy="230.6" r="4" fill="#D55E00"/>
+<rect x="72" y="357" width="11" height="11" rx="2" fill="#0072B2"/>
+<text class="legend" x="88" y="366">API Server</text>
+<rect x="190" y="357" width="11" height="11" rx="2" fill="#E69F00"/>
+<text class="legend" x="206" y="366">etcd</text>
+<rect x="260" y="357" width="11" height="11" rx="2" fill="#009E73"/>
+<text class="legend" x="276" y="366">Controller Manager</text>
+<rect x="442" y="357" width="11" height="11" rx="2" fill="#D55E00"/>
+<text class="legend" x="458" y="366">Nova Scheduler</text>
+</svg>
