@@ -15,6 +15,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 GOCMD?=go
+# Go release from go.mod's go line; tests run on it (GOTOOLCHAIN) so they match CI.
+GO_VERSION := $(shell awk '/^go /{print $$2}' go.mod)
 DOCKER?=docker
 KUBECTL?=kubectl
 DOCKER_LOAD?=--load
@@ -167,16 +169,16 @@ clean: ## Clean build files
 ##@ Test
 
 test: pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
-	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -p 4 -v -cover ./...
+	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -p 4 -v -cover ./...
 
 test-asan: pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
-	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -p 4 -v -cover -asan ./...
+	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -p 4 -v -cover -asan ./...
 
 test-race: pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz
-	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -p 4 -v -cover -race -timeout=60s ./...
+	KUBE_FEATURE_WatchListClient=false GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -p 4 -v -cover -race -timeout=60s ./...
 
 bench-regression: pkg/nova/ctl/nova-agent.tgz pkg/nova/ctl/nova-scheduler.tgz ## Run benchmarks with allocation reporting (-benchmem)
-	KUBE_FEATURE_WatchListClient=false KLOG_LEVEL=0 GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -run=^$$ -bench=. -benchmem -count=6 ./pkg/nova/... 2>/dev/null | tee bench.txt
+	KUBE_FEATURE_WatchListClient=false KLOG_LEVEL=0 GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -run=^$$ -bench=. -benchmem -count=6 ./pkg/nova/... 2>/dev/null | tee bench.txt
 
 ##@ Envtest
 
@@ -190,13 +192,13 @@ setup-envtest: ## Install setup-envtest tool (binaries downloaded on first use b
 .PHONY: test-envtest
 test-envtest: ## Run envtest integration tests (Tier 1: logic tests)
 	@eval $$(setup-envtest use $(ENVTEST_K8S_VERSION) -p env --bin-dir $(ENVTEST_ASSETS_DIR)) && \
-	GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -tags envtest -v -count=1 -timeout=300s -run '^TestEnvtest_' ./pkg/nova
+	GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -tags envtest -v -count=1 -timeout=300s -run '^TestEnvtest_' ./pkg/nova
 
 .PHONY: test-envtest-pprof
 test-envtest-pprof: ## Run envtest benchmarks with pprof (Tier 2: profiling)
 	@mkdir -p test-results && \
 	eval $$(setup-envtest use $(ENVTEST_K8S_VERSION) -p env --bin-dir $(ENVTEST_ASSETS_DIR)) && \
-	GOTOOLCHAIN=go1.27.4+auto $(GOCMD) test -tags envtest -run='^$$' -bench='^BenchmarkEnvtest_' -benchmem \
+	GOTOOLCHAIN=go$(GO_VERSION)+auto $(GOCMD) test -tags envtest -run='^$$' -bench='^BenchmarkEnvtest_' -benchmem \
 		-cpuprofile test-results/envtest-cpu.prof \
 		-memprofile test-results/envtest-mem.prof \
 		-timeout=600s ./pkg/nova

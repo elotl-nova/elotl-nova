@@ -1,6 +1,6 @@
 module github.com/elotl-nova/elotl-nova
 
-go 1.27.4
+go 1.27.5
 
 // The k8s-nim-operator is using the commit associated with v2.0.1, which includes support for grpcPort.
 // Nova could not use any v3 version, because they include a KServe version that does not work w/K8s 1.34.
