@@ -266,7 +266,7 @@ To interact with Nova, run:
 
 Thank you for deploying and using Nova! Your participation is invaluable to us.
 If you have any feedback, questions, or simply want to engage further:
-Please join our Slack channel: http://tinyurl.com/slack-elotl
+Please join #elotl-nova on the CNCF Slack: https://slack.cncf.io
 Or email us at info@elotl.co
 Your input helps us improve our product for you. Thank you!
 ```
@@ -361,7 +361,7 @@ If you don’t see your newly added workload cluster listed, please visit https:
 
 Thank you for deploying and using Nova! Your participation is invaluable to us.
 If you have any feedback, questions, or simply want to engage further:
-Please join our Slack channel: http://tinyurl.com/slack-elotl
+Please join #elotl-nova on the CNCF Slack: https://slack.cncf.io
 Or email us at info@elotl.co
 Your input helps us improve our product for you. Thank you!
 ```
