@@ -26,6 +26,10 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "sigs.k8s.io/*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # cel-go moved to cel.dev/cel-go in v0.32.0, which Dependabot reports as an
+      # error. Nova must use the same path as k8s.io/apiserver, which moves in
+      # v0.38: change Nova's imports in that upgrade, then remove this entry.
+      - dependency-name: "github.com/google/cel-go"
     # One PR for the Kubernetes libraries, one weekly PR for everything else
     # (major updates still come one by one).
     groups:
