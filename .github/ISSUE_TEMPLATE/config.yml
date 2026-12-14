@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Questions and help
-    url: https://join.slack.com/t/elotl-nova/shared_invite/zt-2vdckvb41-mgSvqFU_r4nETdU9R1DQhw
-    about: Ask questions about installing or using Nova in the Nova Slack workspace.
+    url: https://slack.cncf.io
+    about: Ask questions about installing or using Nova in #elotl-nova on the CNCF Slack.
   - name: Documentation
     url: https://docs.elotl.co/nova/intro
     about: Read the Nova documentation.
