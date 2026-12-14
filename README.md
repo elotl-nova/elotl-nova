@@ -162,7 +162,8 @@ reporting vulnerabilities, [SECURITY.md](SECURITY.md).
 
 ## Support, Discussion, and Community
 
-If you have questions about Nova and/or need help with installation or usage, please join us in `#elotl-nova` on the [CNCF Slack](https://slack.cncf.io).
+If you have questions about Nova and/or need help with installation or usage, please join us in `#elotl-nova` on the [CNCF Slack](https://slack.cncf.io). [SUPPORT.md](SUPPORT.md) explains how to get help, report a bug and which
+releases are supported.
 
 
 ## License
