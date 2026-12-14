@@ -267,12 +267,21 @@ Makefile. Then open a PR with the changes as usual.
 
 ### Tagging the release
 
-Tag the release commit with `nova-vX.Y.Z` and push the tag:
+Tag the release commit with `nova-vX.Y.Z` and push the tag. Only repository admins can create, move or
+delete `nova-v*` tags (the "release tags" ruleset). Release a candidate first: a tag with a suffix, such
+as `nova-v1.6.0-rc1`, is published as a pre-release and never becomes "Latest". Then tag the same commit
+as the release:
 
 ```bash
-git tag -m 'Nova version v1.5.16' nova-v1.5.16
-git push origin nova-v1.5.16
+git tag -a nova-v1.6.0-rc1 origin/main -m 'Nova version v1.6.0-rc1'
+git push origin nova-v1.6.0-rc1
+# after checking the release candidate:
+git tag -a nova-v1.6.0 'nova-v1.6.0-rc1^{}' -m 'Nova version v1.6.0'
+git push origin nova-v1.6.0
 ```
+
+Don't move or delete a tag that has been pushed: if a release candidate needs a fix, tag the next one
+(`-rc2`).
 
 The [release workflow](https://github.com/elotl-nova/elotl-nova/actions/workflows/nova_release.yml) builds and
 publishes the images, packages and novactl binaries; release artifacts appear on the
@@ -283,32 +292,34 @@ novactl binary.
 ### Publishing the docs
 
 The docs at [docs.elotl.co](https://docs.elotl.co/) are built from the public
-[elotl/docs](https://github.com/elotl/docs) repository, which takes the Nova docs from this repo's
-`nova-vX.Y` release branches. After a release, publish its docs in two steps.
+[elotl/docs](https://github.com/elotl/docs) repository. Its `dino-files/build.sh` takes the docs of each
+Nova version from 1.6 on from that version's newest release tag in this repository
+(`nova-vX.Y.<patch>`; release candidates are skipped), so there is nothing to push here: tag the release
+first, then publish its docs from a clone of `elotl/docs`. (Nova 1.5 and earlier come from the
+`nova-vX.Y` release branches in the old `elotl/nova` repository.)
 
-1. In this repo, fast-forward the release branch to `main` and push it. Replace `1.5` with the release's
-   major and minor version:
+1. For a new minor version, for example 1.7, add `"v1.7"` at the top of `dino-files/nova_versions.json`,
+   add its sidebar in `dino-files/nova_versioned_sidebars` and update `dino-files/sidebarsNova.js` (see
+   `dino-files/README.md`). A patch release (1.6.1) needs no change here: the build picks up the newest
+   `nova-v1.6.<patch>` tag.
 
-   ```bash
-   git checkout main && git pull
-   git checkout nova-v1.5
-   git merge --ff-only origin/main
-   git push origin nova-v1.5
-   ```
-
-2. In a clone of `elotl/docs`, build the docs on a new branch, check them locally, and open a PR. Replace
-   `1.5.16` with the release version, and update the sidebars or the list of Nova versions if needed:
+2. Build the docs on a new branch, check them locally, and open a PR. Run this in the `elotl/docs`
+   clone, whose default branch is `master` (not `main`). Replace `1.6.0` with the release version:
 
    ```bash
-   git checkout -b nova-v1.5.16
+   cd docs           # your clone of https://github.com/elotl/docs
+   git checkout master && git pull
+   git checkout -b nova-v1.6.0
    cd dino-files
    ./build.sh
    ./serve.sh        # check the rendered docs in a local browser
    cd ..
-   git add docs
-   git commit -s -m "Update docs for Nova v1.5.16"
-   git push origin nova-v1.5.16
+   git add docs dino-files
+   git commit -s -m "Update docs for Nova v1.6.0"
+   git push origin nova-v1.6.0
    ```
 
-   See [elotl/docs#179](https://github.com/elotl/docs/pull/179) for an example PR. Merging it runs the
+   See [elotl/docs#228](https://github.com/elotl/docs/pull/228) (a patch release) and
+   [elotl/docs#232](https://github.com/elotl/docs/pull/232) (Luna's new minor version, with the version
+   list and sidebar) for example PRs. Merging it runs the
    "pages build and deployment" workflow, and the updated docs appear on docs.elotl.co when it finishes.
