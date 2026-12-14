@@ -20,7 +20,10 @@ set -e
 
 readonly imagetag="$1"; shift
 readonly app="$1"; shift
-readonly imageName=elotl/nova-$app-dev:$imagetag
+# The image name comes from the Makefile (NOVA_IMAGE_REGISTRY), as make image-nova-$app builds it.
+repoVar="NOVA_$(echo "$app" | tr '[:lower:]' '[:upper:]')_REPO"
+imageRepo="$(make -s --no-print-directory -C "$(git rev-parse --show-toplevel)" "print-$repoVar")"
+readonly imageName="$imageRepo:$imagetag"
 
 env NOVA_VERSION=$imagetag make "image-nova-$app"
 for target in $@
