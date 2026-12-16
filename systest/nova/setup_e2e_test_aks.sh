@@ -72,6 +72,7 @@ make nova-images push-nova-images
 # can go before the e2e tests run. Opt-in: CI sets it; a developer's local Docker is left
 # alone.
 if [ "${E2E_PRUNE_DOCKER_AFTER_PUSH:-}" = "true" ]; then
+  df -h / || true # with the df below, shows how much the prune frees
   docker builder prune --all --force
   docker image prune --all --force
 fi
