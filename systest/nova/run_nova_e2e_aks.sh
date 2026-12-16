@@ -58,7 +58,12 @@ W1_NAME="${CLUSTER_NAME_PREFIX}-nova-w1"
 W2_NAME="${CLUSTER_NAME_PREFIX}-nova-w2"
 
 # The tests name the Kind workload clusters; point them at the AKS clusters. Restore the
-# files on exit, also when setup or the tests fail.
+# files on exit, also when setup or the tests fail. The restore discards unstaged edits, so
+# refuse to start when there are any.
+if ! git -C "${REPO_ROOT}" diff --quiet -- pkg/e2etest/nova; then
+  echo "ERROR: pkg/e2etest/nova has unstaged edits, which this script would discard; stage, commit or stash them first" >&2
+  exit 1
+fi
 trap 'git -C "${REPO_ROOT}" checkout -- pkg/e2etest/nova' EXIT
 if [[ "$OSTYPE" == "darwin"* ]]; then
   # macOS
