@@ -40,10 +40,12 @@ concurrency:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   all-steps:
+    permissions:
+      contents: read
+      packages: write
     timeout-minutes: 45
     runs-on: ubuntu-latest
     outputs:                                          

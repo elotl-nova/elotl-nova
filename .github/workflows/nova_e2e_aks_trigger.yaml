@@ -4,14 +4,14 @@ on:
         types: [created]
 
 permissions:
-  issues: write
-  pull-requests: write
   contents: read
-  packages: write
-  id-token: write
 
 jobs:
     trigger:
+        permissions:
+            contents: read
+            issues: write
+            pull-requests: write
         if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test nova AKS') }}
         runs-on: ubuntu-latest
         outputs:
@@ -31,6 +31,10 @@ jobs:
                 fetch-tags: true
                 ref: ${{ steps.trigger.outputs.pr-ref }}
     call_nova_e2e:
+        permissions:
+            contents: read
+            packages: write
+            id-token: write
         if: ${{ needs.trigger.outputs.triggered == 'true' }}
         needs: [trigger]
         uses: ./.github/workflows/nova_e2e_aks.yaml
