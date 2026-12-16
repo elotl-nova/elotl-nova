@@ -30,8 +30,9 @@ jobs:
       id-token: 'write'
       packages: 'write'
     steps:
-    # A fresh runner has about 12 GB free. Building the images and compiling the e2e
-    # tests need more, and a full disk kills the runner without a log or a teardown.
+    # Free disk on a fresh runner varies: about 12 GB was seen while the repo was private,
+    # 87 GB since it is public. Building the images and compiling the e2e tests can need
+    # more than 12 GB, and a full disk kills the runner without a log or a teardown.
     - name: Free disk space
       run: |
         df -h /
