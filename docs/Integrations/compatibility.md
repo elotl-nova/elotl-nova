@@ -12,6 +12,7 @@ This document outlines the supported Kubernetes versions for each Nova release. 
 
 | Nova Version | Kubernetes Versions Supported |
 |--------------|-------------------------------|
+| v1.6         | v1.35, v1.36, v1.37           |
 | v1.5.13      | v1.35, v1.36, v1.37           |
 | v1.5         | v1.34, v1.35, v1.36           |
 | v1.4         | v1.33, v1.34, v1.35           |
