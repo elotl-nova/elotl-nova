@@ -1,0 +1,83 @@
+name: Image vulnerability scan
+
+# Scans the images of the latest Nova release: OS packages, Nova's binaries and
+# the tools bundled in nova-scheduler. New vulnerabilities are found after a
+# release ships, so this runs weekly.
+#
+# Vulnerabilities that have a fix go to the Security tab. A weekly or manual
+# run fails if one is high or critical, except in the bundled tools:
+# that usually means it's time for a new release.
+on:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+  # Only to test changes to the scan itself: vulnerabilities in the release are a
+  # warning here, but a scan that doesn't work still fails.
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/image_scan.yml'
+      - 'scripts/scan-image.sh'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: scan (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # upload the results to code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: nova-agent
+            image: nova-agent
+          - target: nova-scheduler
+            image: nova-scheduler
+          - target: nova-scheduler-no-jit
+            image: nova-scheduler
+            image_tag_suffix: -no-jit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Grype
+        id: grype
+        uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+
+      - name: Scan the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRYPE: ${{ steps.grype.outputs.cmd }}
+          IMAGE: ${{ matrix.image }}
+          SUFFIX: ${{ matrix.image_tag_suffix }}
+        run: |
+          TAG=$(gh release view --json tagName --jq .tagName)
+          REGISTRY=$(make -s --no-print-directory print-NOVA_IMAGE_REGISTRY)
+          rc=0
+          scripts/scan-image.sh "registry:${REGISTRY}/${IMAGE}:${TAG#nova-}${SUFFIX}" results.sarif || rc=$?
+          # 10 means the scan worked and found vulnerabilities. A pull request
+          # can't fix a published image, so only warn there.
+          if [ "$rc" -eq 10 ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "::warning::The latest release has fixable high or critical vulnerabilities; see the scan output."
+            rc=0
+          fi
+          exit "$rc"
+
+      # Also when the scan found something that fails the run. Pull requests from
+      # forks can't upload.
+      - name: Upload to code scanning
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && hashFiles('results.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: results.sarif
+          category: image-${{ matrix.target }}
