@@ -131,7 +131,8 @@ Note:
 * [goimports](https://pkg.go.dev/golang.org/x/tools/cmd/goimports): `go install golang.org/x/tools/cmd/goimports@latest`
 * [golangci-lint](https://golangci-lint.run/usage/install/)
 * For end-to-end tests: [kind](https://kind.sigs.k8s.io/), `kubectl`, `jq` and `envsubst`
-* [trivy](https://github.com/aquasecurity/trivy#get-trivy) in case you want to run security scan of docker images (`make scan-nova-images`)
+* [grype](https://github.com/anchore/grype#installation) and `jq` to scan the Docker images for known vulnerabilities
+  (`make scan-nova-images`). A weekly workflow runs the same scan on the latest release's images.
 
 ## Local testing
 

@@ -344,9 +344,10 @@ endif
 nova-images: ## Build nova images
 nova-images: image-nova-agent image-nova-scheduler
 
+scan-nova-images: ## Build nova images and scan them for vulnerabilities (needs grype and jq)
 scan-nova-images: nova-images
-	trivy image --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed $(NOVA_AGENT_REPO):$(NOVA_IMAGE_TAG)
-	trivy image --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed $(NOVA_SCHEDULER_REPO):$(NOVA_IMAGE_TAG)
+	./scripts/scan-image.sh $(NOVA_AGENT_REPO):$(NOVA_IMAGE_TAG)
+	./scripts/scan-image.sh $(NOVA_SCHEDULER_REPO):$(NOVA_IMAGE_TAG)
 
 ##@ Docker push
 

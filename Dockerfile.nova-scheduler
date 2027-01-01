@@ -89,7 +89,9 @@ RUN addgroup -g 10001 atlas && \
 # https://github.com/kubernetes/kubectl/issues/1338#issuecomment-1366096719
 ENV USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
-RUN apk add --no-cache \
+# The pinned base image can lag Alpine's fixes, so upgrade its packages too.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
         ca-certificates \
         iptables \
         curl \
@@ -100,10 +102,10 @@ RUN apk add --no-cache \
 # Separate stage for downloading tools - only rebuilds when versions change
 FROM base2 AS tool-downloader
 
-ARG GCLOUD_VERSION=587.0.0
-ARG EKSCTL_VERSION=0.231.0
-ARG AWS_IAM_AUTH_VERSION=0.7.20
-ARG KUBECTL_VERSION=1.36.4
+ARG GCLOUD_VERSION=596.0.2
+ARG EKSCTL_VERSION=0.234.0
+ARG AWS_IAM_AUTH_VERSION=0.7.25
+ARG KUBECTL_VERSION=1.36.8
 ARG AZURE_CLI_VERSION=2.91.0
 
 RUN mkdir -p /downloads
